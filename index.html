@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сказочный мир</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #49365f;
+  background: #fff9f1;
+}
+header {
+  background: linear-gradient(120deg,#b9a2ed,#f4c5df,#ffe3a8);
+  text-align: center;
+  padding: 55px 20px;
+}
+header h1 {
+  font-size: clamp(34px,6vw,58px);
+  margin: 10px 0;
+  color: #513477;
+}
+header p { font-size: 19px; }
+nav {
+  background: white;
+  padding: 17px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  box-shadow: 0 2px 10px #ddd;
+  z-index: 5;
+}
+nav a {
+  display: inline-block;
+  color: #694b91;
+  text-decoration: none;
+  margin: 7px 13px;
+  font-weight: bold;
+}
+nav a:hover { color: #e27aa9; }
+section {
+  max-width: 1050px;
+  margin: 35px auto;
+  padding: 25px;
+}
+h2 {
+  text-align: center;
+  color: #8056a5;
+  font-size: 30px;
+}
+.intro {
+  background: white;
+  border-radius: 25px;
+  padding: 35px;
+  text-align: center;
+  box-shadow: 0 5px 20px #eadff0;
+  font-size: 19px;
+  line-height: 1.7;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 5px 18px #eadff0;
+  transition: transform .2s;
+}
+.card:hover { transform: translateY(-5px); }
+.card .emoji { font-size: 48px; }
+.card h3 { color: #8056a5; }
+.card p { line-height: 1.6; }
+.parent {
+  background: linear-gradient(120deg,#e8dafa,#ffe2ed);
+  border-radius: 25px;
+  padding: 35px;
+  text-align: center;
+  line-height: 1.8;
+}
+.button {
+  display: inline-block;
+  background: #8056a5;
+  color: white;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  margin-top: 12px;
+}
+.button:hover { background: #67418b; }
+footer {
+  background: #594474;
+  color: white;
+  text-align: center;
+  padding: 28px;
+  line-height: 1.8;
+}
+@media(max-width:600px) {
+  nav a { margin: 6px; font-size: 14px; }
+  section { padding: 15px; }
+  .intro,.parent { padding: 23px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="font-size:65px">🏰 ✨ 🦋</div>
+  <h1>Сказочный мир</h1>
+  <p>Территория детства, творчества и удивительных открытий!</p>
+  <div style="font-size:35px">🌈 ⭐ 🌸 ⭐ 🌈</div>
+</header>
+
+<nav>
+  <a href="#home">Главная</a>
+  <a href="#world">Наш мир</a>
+  <a href="#games">Игры</a>
+  <a href="#parents">Родителям</a>
+</nav>
+
+<section id="home">
+  <div class="intro">
+    <div style="font-size:55px">🧚‍♀️</div>
+    <h2>Добро пожаловать!</h2>
+    <p>
+      Здесь начинается настоящее волшебство!
+      Вас ждут интересные занятия, творческие идеи,
+      увлекательные игры и маленькие открытия.
+    </p>
+    <p>Каждый день — новая сказка и новое приключение!</p>
+  </div>
+</section>
+
+<section id="world">
+  <h2>✨ Открой двери в наш мир</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">📚</div>
+      <h3>Мир знаний</h3>
+      <p>Учимся новому, узнаём интересное и открываем секреты окружающего мира.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎨</div>
+      <h3>Творческая мастерская</h3>
+      <p>Рисуем, фантазируем, мастерим и создаём необыкновенные вещи.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌟</div>
+      <h3>Наши открытия</h3>
+      <p>Исследуем, задаём вопросы и находим удивительные ответы.</p>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <h2>🎠 Игровая страна</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🧩</div>
+      <h3>Загадки</h3>
+      <p>Развиваем смекалку и учимся находить решения.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🖍️</div>
+      <h3>Раскраски</h3>
+      <p>Добавляем яркие краски в наш сказочный мир.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🪄</div>
+      <h3>Волшебные задания</h3>
+      <p>Выполняем интересные задания и развиваем воображение.</p>
+    </div>
+  </div>
+</section>
+
+<section id="parents">
+  <div class="parent">
+    <div style="font-size:55px">💌</div>
+    <h2>Дорогие родители!</h2>
+    <p>
+      Добро пожаловать в наше пространство общения!
+      Здесь будут размещаться важные объявления,
+      новости, полезные материалы и информация
+      о занятиях и мероприятиях.
+    </p>
+    <p><strong>Вместе создаём счастливое детство!</strong></p>
+  </div>
+</section>
+
+<footer>
+  <div style="font-size:35px">🌙 ⭐ 🏰 ⭐ 🌙</div>
+  <p>Сказочный мир — место, где живёт волшебство!</p>
+  <p>© 2026. Все права защищены.</p>
+</footer>
+
+</body>
+</html>
+
