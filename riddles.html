@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Загадки Лисёнка</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .riddle {
+      background: white;
+      border-radius: 22px;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 650px;
+      text-align: center;
+      box-shadow: 0 5px 18px #0000000b;
+    }
+    .answers button {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: 2px solid #d9eedf;
+      border-radius: 15px;
+      background: #f5fbf6;
+      color: #51445d;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .answers button:hover {
+      background: #e5f3e9;
+    }
+    #result {
+      font-weight: bold;
+      min-height: 30px;
+      margin-top: 15px;
+    }
+    .next {
+      padding: 12px 25px;
+      border: 0;
+      border-radius: 25px;
+      background: #d9eedf;
+      color: #477b67;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🦊 Загадки Лисёнка</h1>
+  <p>Отгадай загадки и собери звёздочки!</p>
+</header>
+
+<nav>
+  <a href="index.html">Главная</a>
+  <a href="world.html">Наш мир</a>
+  <a href="games.html">Игры и задания</a>
+  <a href="parents.html">Родителям</a>
+</nav>
+
+<main class="container">
+  <section class="riddle">
+    <div class="emoji">🦊 🌟</div>
+    <h2 id="number">Загадка 1 из 5</h2>
+    <h3 id="question">Кто зимой в берлоге спит?</h3>
+
+    <div class="answers" id="answers"></div>
+
+    <p id="result">Выбери правильный ответ!</p>
+    <p id="score">Правильных ответов: 0</p>
+
+    <button class="next" id="next" onclick="nextQuestion()" hidden>
+      Следующая загадка
+    </button>
+  </section>
+
+  <p style="text-align:center;">
+    <a class="button" href="games.html">Вернуться к играм</a>
+  </p>
+</main>
+
+<footer>
+  🌷 Молодец! Продолжай путешествие по миру знаний! 🌷
+</footer>
+
+<script>
+const riddles = [
+  {
+    question: "Кто зимой в берлоге спит?",
+    answers: ["Лиса", "Медведь", "Заяц"],
+    correct: 1
+  },
+  {
+    question: "Кто даёт нам молоко?",
+    answers: ["Корова", "Кошка", "Белка"],
+    correct: 0
+  },
+  {
+    question: "Какое время года приходит после зимы?",
+    answers: ["Осень", "Лето", "Весна"],
+    correct: 2
+  },
+  {
+    question: "Кто живёт в дупле и собирает орешки?",
+    answers: ["Белка", "Волк", "Ёж"],
+    correct: 0
+  },
+  {
+    question: "Сколько лап у зайца?",
+    answers: ["Две", "Четыре", "Шесть"],
+    correct: 1
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+  answered = false;
+  const item = riddles[current];
+
+  document.getElementById("number").textContent =
+    "Загадка " + (current + 1) + " из " + riddles.length;
+
+  document.getElementById("question").textContent = item.question;
+  document.getElementById("result").textContent = "Выбери правильный ответ!";
+  document.getElementById("score").textContent =
+    "Правильных ответов: " + score;
+  document.getElementById("next").hidden = true;
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  item.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.textContent = answer;
+    button.onclick = () => checkAnswer(index);
+    area.appendChild(button);
+  });
+}
+
+function checkAnswer(index) {
+  if (answered) return;
+  answered = true;
+
+  const correct = riddles[current].correct;
+  const buttons = document.querySelectorAll(".answers button");
+
+  if (index === correct) {
+    score++;
+    document.getElementById("result").textContent =
+      "🌟 Правильно! Молодец!";
+  } else {
+    document.getElementById("result").textContent =
+      "Почти! Правильный ответ: " +
+      riddles[current].answers[correct];
+  }
+
+  buttons.forEach(button => button.disabled = true);
+
+  document.getElementById("score").textContent =
+    "Правильных ответов: " + score;
+
+  document.getElementById("next").hidden = false;
+
+  if (current === riddles.length - 1) {
+    document.getElementById("next").textContent = "Посмотреть результат";
+  }
+}
+
+function nextQuestion() {
+  if (current < riddles.length - 1) {
+    current++;
+    showQuestion();
+  } else {
+    document.querySelector(".riddle").innerHTML =
+      "<div class='emoji'>🏆 🦊 🌟</div>" +
+      "<h2>Игра окончена!</h2>" +
+      "<h3>Ты ответил правильно на " + score +
+      " загадок из " + riddles.length + "!</h3>" +
+      "<p>Спасибо за игру! Ты большой молодец!</p>" +
+      "<button class='next' onclick='location.reload()'>Играть ещё раз</button>";
+  }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
