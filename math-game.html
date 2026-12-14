@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Математическая полянка</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.game {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 5px 18px #00000012;
+}
+.objects {
+  font-size: 45px;
+  line-height: 1.8;
+  margin: 20px;
+}
+.answers button, .next {
+  padding: 13px 25px;
+  margin: 8px;
+  border: 0;
+  border-radius: 18px;
+  background: #e5f3e9;
+  color: #477b67;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.answers button:hover, .next:hover {
+  background: #d3eadb;
+}
+.answers button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+#result {
+  min-height: 35px;
+  font-weight: bold;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌸 Математическая полянка 🌸</h1>
+  <p>Помоги Лисёнку и Совёнку посчитать предметы!</p>
+</header>
+
+<nav>
+  <a href="index.html">Главная</a>
+  <a href="world.html">Наш мир</a>
+  <a href="games.html">Игры</a>
+  <a href="parents.html">Родителям</a>
+</nav>
+
+<main class="container">
+  <section class="game" id="game">
+    <div style="font-size:55px">🦊 🦉</div>
+    <h2 id="number">Задание 1 из 5</h2>
+    <h3 id="question">Сколько яблок на полянке?</h3>
+    <div class="objects" id="objects">🍎 🍎</div>
+    <div class="answers" id="answers"></div>
+    <p id="result">Выбери правильную цифру!</p>
+    <p id="score">Правильных ответов: 0</p>
+    <button class="next" id="next" onclick="nextTask()" hidden>
+      Следующее задание
+    </button>
+  </section>
+
+  <p style="text-align:center">
+    <a class="button" href="games.html">Вернуться к играм</a>
+  </p>
+</main>
+
+<footer>
+  🌷 Молодец! Ты настоящий математик! 🌷
+</footer>
+
+<script>
+const tasks = [
+  { question: "Сколько яблок на полянке?", objects: "🍎 🍎", correct: 2 },
+  { question: "Сколько бабочек прилетело?", objects: "🦋 🦋 🦋", correct: 3 },
+  { question: "Сколько цветочков выросло?", objects: "🌸 🌸 🌸 🌸", correct: 4 },
+  { question: "Сколько грибочков нашёл Лисёнок?", objects: "🍄 🍄 🍄 🍄 🍄", correct: 5 },
+  { question: "Сколько зайчиков спряталось?", objects: "🐰", correct: 1 }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showTask() {
+  answered = false;
+  const task = tasks[current];
+
+  document.getElementById("number").textContent =
+    "Задание " + (current + 1) + " из " + tasks.length;
+  document.getElementById("question").textContent = task.question;
+  document.getElementById("objects").textContent = task.objects;
+  document.getElementById("result").textContent =
+    "Выбери правильную цифру!";
+  document.getElementById("score").textContent =
+    "Правильных ответов: " + score;
+  document.getElementById("next").hidden = true;
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  [1, 2, 3, 4, 5].forEach(number => {
+    const button = document.createElement("button");
+    button.textContent = number;
+    button.onclick = () => checkAnswer(number);
+    area.appendChild(button);
+  });
+}
+
+function checkAnswer(number) {
+  if (answered) return;
+  answered = true;
+
+  const correct = tasks[current].correct;
+  const buttons = document.querySelectorAll(".answers button");
+
+  if (number === correct) {
+    score++;
+    document.getElementById("result").textContent =
+      "🌟 Правильно! Ты молодец!";
+  } else {
+    document.getElementById("result").textContent =
+      "Почти! Правильный ответ: " + correct;
+  }
+
+  buttons.forEach(button => button.disabled = true);
+  document.getElementById("score").textContent =
+    "Правильных ответов: " + score;
+
+  document.getElementById("next").hidden = false;
+
+  if (current === tasks.length - 1) {
+    document.getElementById("next").textContent = "Мой результат";
+  }
+}
+
+function nextTask() {
+  if (current < tasks.length - 1) {
+    current++;
+    showTask();
+  } else {
+    document.getElementById("game").innerHTML =
+      "<div style='font-size:60px'>🏆 🦊 🦉</div>" +
+      "<h2>Путешествие окончено!</h2>" +
+      "<h3>Ты ответил правильно на " + score +
+      " заданий из " + tasks.length + "!</h3>" +
+      "<p>Спасибо за игру! Продолжай учиться!</p>" +
+      "<button class='next' onclick='location.reload()'>Играть ещё раз</button>";
+  }
+}
+
+showTask();
+</script>
+
+</body>
+</html>
