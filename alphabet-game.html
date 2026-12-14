@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Буквенная полянка</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#e9f8ff, #f4ffe9);
+  color: #385b4b;
+  text-align: center;
+}
+header {
+  padding: 25px 15px;
+  background: #d7f0dc;
+}
+h1 { color: #397b60; margin: 8px; }
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+.owl { font-size: 75px; }
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 25px 18px;
+  margin: 18px auto;
+  box-shadow: 0 5px 16px #b8d7c5;
+}
+.question { font-size: 23px; margin: 15px; }
+.picture { font-size: 65px; margin: 15px; }
+.options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+button {
+  border: 0;
+  border-radius: 18px;
+  padding: 13px 22px;
+  font-size: 23px;
+  background: #e2f2d9;
+  color: #38664e;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover { background: #c8e8bd; }
+.letter { min-width: 65px; }
+#feedback {
+  min-height: 35px;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 18px;
+}
+#next {
+  background: #ffdf9e;
+  display: none;
+  font-size: 18px;
+}
+.score { font-size: 18px; color: #64836d; }
+.back {
+  display: inline-block;
+  margin: 20px;
+  color: #397b60;
+  text-decoration: none;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="owl">🦉</div>
+  <h1>Буквенная полянка</h1>
+  <p>Помоги Совушке собрать волшебные буквы!</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <div class="score" id="progress">Задание 1 из 10</div>
+    <div class="question" id="question"></div>
+    <div class="picture" id="picture"></div>
+    <div class="options" id="options"></div>
+    <div id="feedback"></div>
+    <button id="next" onclick="nextQuestion()">Следующее задание ➜</button>
+    <div class="score" id="score">Звёздочки: 0 ⭐</div>
+  </div>
+  <a class="back" href="games.html">← Вернуться к играм</a>
+</div>
+
+<script>
+const tasks = [
+ {q:"Найди букву А",p:"🍉",a:"А",o:["А","О","У"]},
+ {q:"С какой буквы начинается слово БЕЛКА?",p:"🐿️",a:"Б",o:["В","Б","Д"]},
+ {q:"Найди первую букву слова ВОЛК",p:"🐺",a:"В",o:["В","Л","М"]},
+ {q:"С какой буквы начинается слово ГРИБ?",p:"🍄",a:"Г",o:["К","Г","Р"]},
+ {q:"Найди букву, с которой начинается слово ДОМ",p:"🏠",a:"Д",o:["Б","Д","Т"]},
+ {q:"Какая буква первая в слове ЗАЯЦ?",p:"🐰",a:"З",o:["С","З","Ж"]},
+ {q:"Найди первую букву слова КОТ",p:"🐱",a:"К",o:["К","Т","П"]},
+ {q:"С какой буквы начинается слово ЛИСА?",p:"🦊",a:"Л",o:["М","Л","Н"]},
+ {q:"Найди гласную букву",p:"🎵",a:"О",o:["Б","О","М"]},
+ {q:"Найди согласную букву",p:"🌳",a:"М",o:["А","У","М"]}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+ const t = tasks[current];
+ answered = false;
+ document.getElementById("progress").textContent =
+   "Задание " + (current+1) + " из " + tasks.length;
+ document.getElementById("question").textContent = t.q;
+ document.getElementById("picture").textContent = t.p;
+ document.getElementById("feedback").textContent = "";
+ document.getElementById("next").style.display = "none";
+ document.getElementById("options").innerHTML = "";
+
+ t.o.forEach(letter => {
+   const b = document.createElement("button");
+   b.className = "letter";
+   b.textContent = letter;
+   b.onclick = () => checkAnswer(letter);
+   document.getElementById("options").appendChild(b);
+ });
+}
+
+function checkAnswer(letter) {
+ if (answered) return;
+ answered = true;
+ if (letter === tasks[current].a) {
+   score++;
+   document.getElementById("feedback").textContent = "Правильно! Молодец! ⭐";
+ } else {
+   document.getElementById("feedback").textContent =
+     "Попробуй ещё раз в следующий раз! Правильный ответ: " + tasks[current].a;
+ }
+ document.getElementById("score").textContent = "Звёздочки: " + score + " ⭐";
+ document.getElementById("next").style.display = "inline-block";
+ document.getElementById("next").textContent =
+   current === tasks.length - 1 ? "Посмотреть результат 🌟" : "Следующее задание ➜";
+}
+
+function nextQuestion() {
+ if (current < tasks.length - 1) {
+   current++;
+   showQuestion();
+ } else {
+   document.querySelector(".card").innerHTML =
+    "<div class='owl'>🦉</div><h2>Путешествие завершено!</h2>" +
+    "<p style='font-size:24px'>Ты собрал(а) " + score +
+    " из " + tasks.length + " звёздочек! ⭐</p>" +
+    "<button onclick='restart()'>Играть ещё раз</button>";
+ }
+}
+
+function restart() {
+ current = 0;
+ score = 0;
+ document.querySelector(".card").innerHTML =
+  "<div class='score' id='progress'></div>" +
+  "<div class='question' id='question'></div>" +
+  "<div class='picture' id='picture'></div>" +
+  "<div class='options' id='options'></div>" +
+  "<div id='feedback'></div>" +
+  "<button id='next' onclick='nextQuestion()'>Следующее задание ➜</button>" +
+  "<div class='score' id='score'>Звёздочки: 0 ⭐</div>";
+ showQuestion();
+}
+showQuestion();
+</script>
+</body>
+</html>
