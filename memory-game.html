@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Волшебная полянка памяти</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #526b55;
+  background: linear-gradient(135deg, #eff9e9, #fff4df);
+}
+
+.container {
+  max-width: 760px;
+  margin: 20px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 28px;
+  box-shadow: 0 5px 20px #b6cbb0;
+}
+
+h1 {
+  color: #55876a;
+  font-size: 30px;
+}
+
+.friends {
+  font-size: 45px;
+  margin: 12px;
+}
+
+.description {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.info {
+  margin: 18px 0;
+  font-size: 18px;
+  color: #779477;
+  font-weight: bold;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px auto;
+  max-width: 500px;
+}
+
+.card {
+  min-height: 100px;
+  border: 3px solid #c5dfbd;
+  border-radius: 18px;
+  background: #e6f3df;
+  font-size: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.card:hover {
+  background: #d3ebca;
+}
+
+.card.hidden {
+  background: #b8d8ae;
+  color: white;
+  font-size: 35px;
+}
+
+.card.selected {
+  background: #fff0bd;
+  border-color: #e8c66c;
+}
+
+.card.correct {
+  background: #c9efc8;
+  border-color: #65ad69;
+}
+
+.card.wrong {
+  background: #ffe0d9;
+  border-color: #e69b8c;
+}
+
+button.main {
+  background: #78aa80;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 14px 26px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 10px 5px;
+}
+
+button.main:hover {
+  background: #5e9369;
+}
+
+.message {
+  min-height: 35px;
+  margin: 18px 0;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  color: #55876a;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+@media(max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+
+  .card {
+    min-height: 80px;
+    font-size: 34px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🌸 Волшебная полянка памяти 🌸</h1>
+
+  <div class="friends">🦊 🦉 🐻</div>
+
+  <p class="description">
+    Лесные друзья приготовили для тебя игру!
+    Запомни картинки, а потом попробуй найти их снова.
+  </p>
+
+  <div class="info" id="level"></div>
+  <div class="info" id="instruction">
+    Нажми «Начать игру»!
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="message" id="message"></div>
+
+  <button class="main" id="start" onclick="startGame()">
+    Начать игру 🌿
+  </button>
+
+  <button class="main" id="check" onclick="checkAnswers()" hidden>
+    Проверить ответы
+  </button>
+
+  <a class="back" href="games.html">
+    ← Вернуться в Игровую страну
+  </a>
+
+</div>
+
+<script>
+const levels = [
+  {
+    count: 3,
+    pictures: ["🐰", "🦊", "🐻", "🦉", "🐿️", "🦔"]
+  },
+  {
+    count: 4,
+    pictures: ["🐸", "🦋", "🐞", "🐝", "🌸", "🍄", "🌻", "🐌"]
+  },
+  {
+    count: 5,
+    pictures: ["🍎", "🍐", "🍓", "🍒", "🥕", "🌽", "🍇", "🍋", "🍉"]
+  }
+];
+
+let currentLevel = 0;
+let correctPictures = [];
+let selectedPictures = [];
+let gameStage = "waiting";
+let score = 0;
+
+const cardsBox = document.getElementById("cards");
+const instruction = document.getElementById("instruction");
+const message = document.getElementById("message");
+const levelText = document.getElementById("level");
+const startButton = document.getElementById("start");
+const checkButton = document.getElementById("check");
+
+function shuffle(array) {
+  return [...array].sort(() => Math.random() - 0.5);
+}
+
+function startGame() {
+  const level = levels[currentLevel];
+
+  correctPictures = shuffle(level.pictures).slice(0, level.count);
+  selectedPictures = [];
+  gameStage = "remember";
+
+  message.textContent = "";
+  startButton.hidden = true;
+  checkButton.hidden = true;
+
+  levelText.textContent =
+    "Уровень " + (currentLevel + 1) + " из 3";
+
+  instruction.textContent =
+    "Запомни картинки! У тебя есть 7 секунд.";
+
+  showCards(correctPictures, false);
+
+  setTimeout(() => {
+    if (gameStage !== "remember") return;
+
+    gameStage = "choose";
+    instruction.textContent =
+      "Какие картинки ты запомнил? Выбери " +
+      level.count + " картинок.";
+
+    showCards(level.pictures, true);
+    checkButton.hidden = false;
+  }, 7000);
+}
+
+function showCards(pictures, hidden) {
+  cardsBox.innerHTML = "";
+
+  const displayPictures = hidden
+    ? shuffle(pictures)
+    : pictures;
+
+  displayPictures.forEach(picture => {
+    const card = document.createElement("button");
+
+    card.className = "card" + (hidden ? " hidden" : "");
+    card.type = "button";
+    card.textContent = hidden ? "❔" : picture;
+
+    if (hidden) {
+      card.onclick = () => selectCard(card, picture);
+    } else {
+      card.disabled = true;
+    }
+
+    cardsBox.appendChild(card);
+  });
+}
+
+function selectCard(card, picture) {
+  if (gameStage !== "choose") return;
+
+  if (selectedPictures.includes(picture)) {
+    selectedPictures = selectedPictures.filter(item => item !== picture);
+    card.classList.remove("selected");
+    card.textContent = "❔";
+  } else {
+    if (selectedPictures.length >= levels[currentLevel].count) {
+      message.textContent = "Выбери ровно столько картинок, сколько нужно!";
+      return;
+    }
+
+    selectedPictures.push(picture);
+    card.classList.add("selected");
+    card.textContent = picture;
+  }
+
+  message.textContent =
+    "Выбрано: " + selectedPictures.length +
+    " из " + levels[currentLevel].count;
+}
+
+function checkAnswers() {
+  if (gameStage !== "choose") return;
+
+  if (selectedPictures.length !== levels[currentLevel].count) {
+    message.textContent =
+      "Выбери ещё картинки, чтобы получилось " +
+      levels[currentLevel].count + "!";
+    return;
+  }
+
+  gameStage = "result";
+
+  const correctCount = selectedPictures.filter(
+    picture => correctPictures.includes(picture)
+  ).length;
+
+  score += correctCount;
+
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    const picture = card.textContent === "❔"
+      ? null
+      : card.textContent;
+
+    if (picture && correctPictures.includes(picture)) {
+      card.classList.add("correct");
+    } else if (picture) {
+      card.classList.add("wrong");
+    }
+
+    card.disabled = true;
+  });
+
+  if (correctCount === levels[currentLevel].count) {
+    message.textContent = "🌟 Великолепно! Ты всё запомнил!";
+  } else {
+    message.textContent =
+      "🐻 Хорошая попытка! Правильных картинок: " +
+      correctCount + " из " + levels[currentLevel].count + ".";
+  }
+
+  instruction.textContent = "Задание выполнено!";
+  checkButton.hidden = true;
+
+  if (currentLevel < levels.length - 1) {
+    startButton.textContent = "Следующий уровень ➜";
+  } else {
+    startButton.textContent = "Посмотреть результат 🏆";
+  }
+
+  startButton.hidden = false;
+}
+
+function finishGame() {
+  cardsBox.innerHTML = "";
+  levelText.textContent = "Игра завершена!";
+  instruction.textContent = "Ты прошёл все три уровня!";
+  message.textContent =
+    "🏆 Твой результат: " + score +
+    " из 12 правильных картинок! Лесные друзья гордятся тобой!";
+
+  startButton.textContent = "Играть ещё раз 🔄";
+  startButton.hidden = false;
+  startButton.onclick = restartGame;
+}
+
+startButton.onclick = startGame;
+
+const originalStartGame = startGame;
+
+startButton.addEventListener("click", function() {
+  if (gameStage === "result") {
+    if (currentLevel < levels.length - 1) {
+      currentLevel++;
+      originalStartGame();
+    } else {
+      finishGame();
+    }
+  }
+});
+
+function restartGame() {
+  currentLevel = 0;
+  score = 0;
+  gameStage = "waiting";
+  startButton.onclick = startGame;
+  startButton.textContent = "Начать игру 🌿";
+  originalStartGame();
+}
+
+</script>
+
+</body>
+</html>
