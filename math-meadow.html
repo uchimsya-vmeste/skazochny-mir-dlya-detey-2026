@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Математическая полянка</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #42634d;
+  background: linear-gradient(135deg,#e8f8e9,#fff4d8,#e6f4ff);
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px;
+  background: rgba(255,255,255,.94);
+  border-radius: 28px;
+  box-shadow: 0 8px 25px #789b7a35;
+}
+
+h1 { color: #39845d; font-size: 32px; }
+.subtitle { font-size: 18px; }
+
+.friends {
+  font-size: 55px;
+  margin: 12px;
+}
+
+.progress {
+  height: 15px;
+  background: #e4eee2;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+#bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#8bd69b,#42aa78);
+  transition: width .3s;
+}
+
+.task {
+  padding: 22px;
+  border-radius: 22px;
+  background: #f3faed;
+  min-height: 270px;
+}
+
+#question {
+  font-size: 24px;
+  font-weight: bold;
+  color: #477b67;
+  margin: 15px 0;
+}
+
+#picture {
+  font-size: 43px;
+  line-height: 1.7;
+  min-height: 95px;
+  overflow-wrap: anywhere;
+}
+
+.answers {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.answer {
+  min-width: 75px;
+  padding: 15px 23px;
+  font-size: 25px;
+  border: 2px solid #a8d7b1;
+  background: #fff;
+  color: #477b67;
+  border-radius: 18px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.answer:hover {
+  background: #e1f5df;
+  transform: scale(1.04);
+}
+
+.answer:disabled {
+  cursor: default;
+  opacity: .8;
+}
+
+button.main {
+  border: none;
+  border-radius: 25px;
+  padding: 14px 25px;
+  margin: 8px;
+  background: #d9eedf;
+  color: #477b67;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.main:hover { background: #c4e7ce; }
+
+#feedback {
+  min-height: 35px;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 12px;
+}
+
+#score {
+  font-size: 18px;
+  color: #8a7047;
+}
+
+@media(max-width:500px) {
+  body { padding: 8px; }
+  .container { padding: 14px; }
+  h1 { font-size: 25px; }
+  #question { font-size: 20px; }
+  .answer { min-width: 65px; padding: 12px 17px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🌼 Математическая полянка 🌼</h1>
+  <div class="subtitle">Приключения Лисёнка, Совушки и Медвежонка!</div>
+
+  <div class="friends">🦊 🦉 🐻</div>
+
+  <div class="progress"><div id="bar"></div></div>
+  <div id="counter">Задание 1 из 10</div>
+
+  <div class="task">
+    <div id="question">Посчитай цветочки!</div>
+    <div id="picture"></div>
+    <div class="answers" id="answers"></div>
+    <div id="feedback"></div>
+  </div>
+
+  <div id="score">Правильных ответов: 0</div>
+
+  <button class="main" onclick="speakQuestion()">🔊 Послушать задание</button>
+  <button class="main" id="next" onclick="nextTask()" disabled>Следующее задание ➜</button>
+  <button class="main" onclick="restart()">🔄 Начать сначала</button>
+</div>
+
+<script>
+const tasks = [
+ {
+  q:"Посчитай цветочки на полянке!",
+  p:"🌼 🌼 🌼",
+  a:["2","3","4"],
+  correct:"3"
+ },
+ {
+  q:"Найди цифру, которую называет Совушка: пять!",
+  p:"🦉 💫",
+  a:["3","5","7"],
+  correct:"5"
+ },
+ {
+  q:"Сколько грибочков нашёл Медвежонок?",
+  p:"🍄 🍄 🍄 🍄",
+  a:["3","4","5"],
+  correct:"4"
+ },
+ {
+  q:"Какая цифра должна стоять после 4?",
+  p:"1️⃣ 2️⃣ 3️⃣ 4️⃣ ❓ 6️⃣",
+  a:["3","5","7"],
+  correct:"5"
+ },
+ {
+  q:"Сколько яблок собрал Лисёнок?",
+  p:"🍎 🍎 🍎 🍎 🍎",
+  a:["4","5","6"],
+  correct:"5"
+ },
+ {
+  q:"Найди пропущенную цифру!",
+  p:"2️⃣ 3️⃣ ❓ 5️⃣",
+  a:["1","4","6"],
+  correct:"4"
+ },
+ {
+  q:"Чего больше: цветочков или бабочек?",
+  p:"🌸 🌸 🌸 🌸<br>🦋 🦋",
+  a:["Цветочков","Бабочек","Поровну"],
+  correct:"Цветочков"
+ },
+ {
+  q:"Соедини количество с цифрой. Сколько зайчиков?",
+  p:"🐰 🐰 🐰 🐰 🐰 🐰",
+  a:["5","6","7"],
+  correct:"6"
+ },
+ {
+  q:"Продолжи ряд!",
+  p:"1️⃣ 3️⃣ 5️⃣ ❓",
+  a:["6","7","8"],
+  correct:"7"
+ },
+ {
+  q:"Сколько орешков приготовила Совушка?",
+  p:"🌰 🌰 🌰 🌰 🌰 🌰 🌰",
+  a:["6","7","8"],
+  correct:"7"
+ }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const msg = new SpeechSynthesisUtterance(text);
+  msg.lang = "ru-RU";
+  msg.rate = 0.85;
+  speechSynthesis.speak(msg);
+}
+
+function speakQuestion() {
+  speak(tasks[current].q);
+}
+
+function showTask() {
+  const task = tasks[current];
+  answered = false;
+
+  document.getElementById("counter").textContent =
+    "Задание " + (current + 1) + " из " + tasks.length;
+
+  document.getElementById("bar").style.width =
+    (current / tasks.length * 100) + "%";
+
+  document.getElementById("question").textContent = task.q;
+  document.getElementById("picture").innerHTML = task.p;
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("next").disabled = true;
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  task.a.forEach(answer => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = answer;
+    button.onclick = () => checkAnswer(answer, button);
+    area.appendChild(button);
+  });
+}
+
+function checkAnswer(answer, button) {
+  if (answered) return;
+  answered = true;
+
+  const task = tasks[current];
+  const buttons = document.querySelectorAll(".answer");
+
+  buttons.forEach(b => b.disabled = true);
+
+  if (answer === task.correct) {
+    score++;
+    button.style.background = "#c9f0cf";
+    button.style.borderColor = "#62b77a";
+    document.getElementById("feedback").textContent =
+      "🌟 Молодец! Совершенно верно!";
+    speak("Молодец! Правильно!");
+  } else {
+    button.style.background = "#ffe1d9";
+    document.getElementById("feedback").textContent =
+      "🌷 Ничего страшного! Правильный ответ: " + task.correct;
+    buttons.forEach(b => {
+      if (b.textContent === task.correct) {
+        b.style.background = "#c9f0cf";
+      }
+    });
+    speak("Попробуем ещё в следующий раз!");
+  }
+
+  document.getElementById("score").textContent =
+    "Правильных ответов: " + score;
+
+  document.getElementById("next").disabled = false;
+  document.getElementById("next").textContent =
+    current === tasks.length - 1 ? "Узнать результат 🏆" : "Следующее задание ➜";
+}
+
+function nextTask() {
+  if (!answered) return;
+
+  if (current < tasks.length - 1) {
+    current++;
+    showTask();
+  } else {
+    finish();
+  }
+}
+
+function finish() {
+  document.getElementById("bar").style.width = "100%";
+  document.getElementById("counter").textContent = "Все задания выполнены!";
+  document.getElementById("question").textContent =
+    "🎉 Наши поздравления!";
+  document.getElementById("picture").innerHTML = "🦊 🦉 🐻 🌈";
+  document.getElementById("answers").innerHTML = "";
+  document.getElementById("feedback").textContent =
+    "Ты прошёл математическую полянку!";
+  document.getElementById("score").textContent =
+    "Твой результат: " + score + " из 10 ⭐";
+  document.getElementById("next").disabled = true;
+  speak("Поздравляем! Ты прошёл все задания!");
+}
+
+function restart() {
+  current = 0;
+  score = 0;
+  document.getElementById("score").textContent =
+    "Правильных ответов: 0";
+  document.getElementById("next").textContent =
+    "Следующее задание ➜";
+  showTask();
+}
+
+showTask();
+</script>
+</body>
+</html>
