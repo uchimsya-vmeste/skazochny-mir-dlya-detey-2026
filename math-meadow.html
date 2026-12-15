@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Математическая полянка</title>
+
 <style>
 * { box-sizing: border-box; }
 
@@ -135,15 +136,27 @@ button.main:hover { background: #c4e7ce; }
 }
 </style>
 </head>
+
 <body>
 
 <div class="container">
+
   <h1>🌼 Математическая полянка 🌼</h1>
-  <div class="subtitle">Приключения Лисёнка, Совушки и Медвежонка!</div>
+
+  <div class="subtitle">
+    Приключения Лисёнка, Совушки и Медвежонка!
+  </div>
 
   <div class="friends">🦊 🦉 🐻</div>
 
-  <div class="progress"><div id="bar"></div></div>
+  <button class="main" onclick="playIntroduction()">
+    🎤 Поздороваться с друзьями
+  </button>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
   <div id="counter">Задание 1 из 10</div>
 
   <div class="task">
@@ -155,12 +168,108 @@ button.main:hover { background: #c4e7ce; }
 
   <div id="score">Правильных ответов: 0</div>
 
-  <button class="main" onclick="speakQuestion()">🔊 Послушать задание</button>
-  <button class="main" id="next" onclick="nextTask()" disabled>Следующее задание ➜</button>
-  <button class="main" onclick="restart()">🔄 Начать сначала</button>
+  <button class="main" onclick="speakQuestion()">
+    🔊 Послушать задание
+  </button>
+
+  <button class="main" id="next" onclick="nextTask()" disabled>
+    Следующее задание ➜
+  </button>
+
+  <button class="main" onclick="restart()">
+    🔄 Начать сначала
+  </button>
+
 </div>
 
 <script>
+
+// Аудиозаписи из папки audio
+
+const audioFiles = {
+  voice1: new Audio("audio/voice_1.mp3"),
+  voice2a: new Audio("audio/voice_2a.mp3"),
+  voice2b: new Audio("audio/voice_2b.mp3"),
+  voice3: new Audio("audio/voice_3.mp3"),
+  voice4: new Audio("audio/voice_4.mp3")
+};
+
+Object.values(audioFiles).forEach(audio => {
+  audio.preload = "auto";
+});
+
+let audioBusy = false;
+
+
+// Останавливаем все записи
+
+function stopAudio() {
+  Object.values(audioFiles).forEach(audio => {
+    audio.pause();
+    audio.currentTime = 0;
+  });
+
+  audioBusy = false;
+}
+
+
+// Проигрываем одну запись
+
+function playClip(name) {
+  return new Promise(resolve => {
+    const audio = audioFiles[name];
+
+    if (!audio) {
+      resolve();
+      return;
+    }
+
+    audio.currentTime = 0;
+
+    audio.onended = () => resolve();
+    audio.onerror = () => resolve();
+
+    audio.play().catch(() => resolve());
+  });
+}
+
+
+// Приветствие: три записи подряд
+
+async function playIntroduction() {
+  if (audioBusy) return;
+
+  stopAudio();
+  audioBusy = true;
+
+  await playClip("voice1");
+  await playClip("voice2a");
+  await playClip("voice2b");
+
+  audioBusy = false;
+}
+
+
+// Прослушивание задания
+
+async function speakQuestion() {
+  if (audioBusy) return;
+
+  stopAudio();
+  audioBusy = true;
+
+  if (current === 0) {
+    await playClip("voice3");
+  } else {
+    await playClip("voice4");
+  }
+
+  audioBusy = false;
+}
+
+
+// Задания
+
 const tasks = [
  {
   q:"Посчитай цветочки на полянке!",
@@ -224,25 +333,17 @@ const tasks = [
  }
 ];
 
+
 let current = 0;
 let score = 0;
 let answered = false;
 
-function speak(text) {
-  if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const msg = new SpeechSynthesisUtterance(text);
-  msg.lang = "ru-RU";
-  msg.rate = 0.85;
-  speechSynthesis.speak(msg);
-}
 
-function speakQuestion() {
-  speak(tasks[current].q);
-}
+// Показываем задание
 
 function showTask() {
   const task = tasks[current];
+
   answered = false;
 
   document.getElementById("counter").textContent =
@@ -261,15 +362,23 @@ function showTask() {
 
   task.a.forEach(answer => {
     const button = document.createElement("button");
+
     button.className = "answer";
     button.textContent = answer;
+
     button.onclick = () => checkAnswer(answer, button);
+
     area.appendChild(button);
   });
 }
 
+
+// Проверяем ответ
+
 function checkAnswer(answer, button) {
   if (answered) return;
+
+  stopAudio();
   answered = true;
 
   const task = tasks[current];
@@ -278,34 +387,47 @@ function checkAnswer(answer, button) {
   buttons.forEach(b => b.disabled = true);
 
   if (answer === task.correct) {
+
     score++;
+
     button.style.background = "#c9f0cf";
     button.style.borderColor = "#62b77a";
+
     document.getElementById("feedback").textContent =
       "🌟 Молодец! Совершенно верно!";
-    speak("Молодец! Правильно!");
+
   } else {
+
     button.style.background = "#ffe1d9";
+
     document.getElementById("feedback").textContent =
       "🌷 Ничего страшного! Правильный ответ: " + task.correct;
+
     buttons.forEach(b => {
       if (b.textContent === task.correct) {
         b.style.background = "#c9f0cf";
       }
     });
-    speak("Попробуем ещё в следующий раз!");
   }
 
   document.getElementById("score").textContent =
     "Правильных ответов: " + score;
 
   document.getElementById("next").disabled = false;
+
   document.getElementById("next").textContent =
-    current === tasks.length - 1 ? "Узнать результат 🏆" : "Следующее задание ➜";
+    current === tasks.length - 1
+      ? "Узнать результат 🏆"
+      : "Следующее задание ➜";
 }
+
+
+// Следующее задание
 
 function nextTask() {
   if (!answered) return;
+
+  stopAudio();
 
   if (current < tasks.length - 1) {
     current++;
@@ -315,32 +437,58 @@ function nextTask() {
   }
 }
 
+
+// Завершение игры
+
 function finish() {
+  stopAudio();
+
   document.getElementById("bar").style.width = "100%";
-  document.getElementById("counter").textContent = "Все задания выполнены!";
+
+  document.getElementById("counter").textContent =
+    "Все задания выполнены!";
+
   document.getElementById("question").textContent =
     "🎉 Наши поздравления!";
-  document.getElementById("picture").innerHTML = "🦊 🦉 🐻 🌈";
+
+  document.getElementById("picture").innerHTML =
+    "🦊 🦉 🐻 🌈";
+
   document.getElementById("answers").innerHTML = "";
+
   document.getElementById("feedback").textContent =
     "Ты прошёл математическую полянку!";
+
   document.getElementById("score").textContent =
     "Твой результат: " + score + " из 10 ⭐";
+
   document.getElementById("next").disabled = true;
-  speak("Поздравляем! Ты прошёл все задания!");
 }
 
+
+// Начать сначала
+
 function restart() {
+  stopAudio();
+
   current = 0;
   score = 0;
+
   document.getElementById("score").textContent =
     "Правильных ответов: 0";
+
   document.getElementById("next").textContent =
     "Следующее задание ➜";
+
   showTask();
 }
 
+
+// Запуск игры
+
 showTask();
+
 </script>
+
 </body>
 </html>
