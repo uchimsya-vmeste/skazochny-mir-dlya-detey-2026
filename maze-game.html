@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лабиринт лесных зверят</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: #42644f;
+  background: linear-gradient(#e9f8ff, #f5ffe9);
+}
+header {
+  background: #d7f0dc;
+  padding: 20px 10px;
+}
+header div { font-size: 65px; }
+h1 { color: #397b60; margin: 8px; }
+.container { max-width: 700px; margin: auto; padding: 15px; }
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 20px 12px;
+  margin: 15px auto;
+  box-shadow: 0 5px 16px #b8d7c5;
+}
+#maze {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 3px;
+  max-width: 450px;
+  margin: 18px auto;
+  padding: 7px;
+  background: #dcefd5;
+  border-radius: 14px;
+}
+.cell {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(14px, 4vw, 26px);
+  background: #fff9e9;
+}
+.wall { background: #82b58a; }
+.player { background: #ffe5a8; }
+.finish { background: #fff0bd; }
+.info { font-size: 19px; margin: 10px; }
+.controls {
+  display: grid;
+  grid-template-columns: 55px 55px 55px;
+  justify-content: center;
+  gap: 6px;
+  margin: 15px;
+}
+.controls button {
+  min-height: 48px;
+  padding: 5px;
+  font-size: 23px;
+}
+button {
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 18px;
+  background: #dcefd5;
+  color: #42644f;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { opacity: .5; }
+#message { min-height: 35px; font-size: 19px; font-weight: bold; }
+#next { display: none; background: #ffdf9e; }
+.back {
+  display: inline-block;
+  margin: 18px;
+  color: #397b60;
+  text-decoration: none;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>🐰🌳🦊</div>
+  <h1>Лабиринт лесных зверят</h1>
+  <p>Помоги друзьям найти дорогу домой!</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <div class="info" id="level"></div>
+    <div class="info" id="task"></div>
+    <div id="maze"></div>
+
+    <div class="controls">
+      <span></span>
+      <button onclick="move(0,-1)">⬆️</button>
+      <span></span>
+      <button onclick="move(-1,0)">⬅️</button>
+      <button onclick="move(0,1)">⬇️</button>
+      <button onclick="move(1,0)">➡️</button>
+    </div>
+
+    <div id="message">Найди дорогу к цели!</div>
+    <div class="info" id="score">Звёздочки: 0 ⭐</div>
+    <button id="next" onclick="nextLevel()">Следующий лабиринт ➜</button>
+  </div>
+  <a class="back" href="games.html">← Вернуться к играм</a>
+</div>
+
+<script>
+const levels = [
+ {
+  name:"Зайчик ищет морковку",
+  animal:"🐰",
+  goal:"🥕",
+  map:[
+   "#########",
+   "#.......#",
+   "#.###.#.#",
+   "#...#.#.#",
+   "###.#.#.#",
+   "#...#...#",
+   "#.#####.#",
+   "#.......#",
+   "#########"
+  ],
+  start:[1,1],
+  end:[7,7]
+ },
+ {
+  name:"Лисёнок ищет домик",
+  animal:"🦊",
+  goal:"🏡",
+  map:[
+   "#########",
+   "#.......#",
+   "#.###.#.#",
+   "#...#.#.#",
+   "#.#.#.#.#",
+   "#.#...#.#",
+   "#.###.#.#",
+   "#.......#",
+   "#########"
+  ],
+  start:[1,1],
+  end:[7,7]
+ },
+ {
+  name:"Медвежонок ищет мёд",
+  animal:"🐻",
+  goal:"🍯",
+  map:[
+   "#########",
+   "#.......#",
+   "#.#####.#",
+   "#.....#.#",
+   "#####.#.#",
+   "#.....#.#",
+   "#.###.#.#",
+   "#.......#",
+   "#########"
+  ],
+  start:[1,1],
+  end:[7,7]
+ }
+];
+
+let current = 0;
+let x = 1;
+let y = 1;
+let score = 0;
+let completed = false;
+
+function draw() {
+ const level = levels[current];
+ document.getElementById("level").textContent =
+   "Лабиринт " + (current+1) + " из " + levels.length;
+ document.getElementById("task").textContent =
+   level.animal + " " + level.name + " " + level.goal;
+
+ const maze = document.getElementById("maze");
+ maze.innerHTML = "";
+
+ level.map.forEach((row, rowIndex) => {
+   row.split("").forEach((cell, colIndex) => {
+     const div = document.createElement("div");
+     div.className = "cell";
+
+     if (cell === "#") {
+       div.classList.add("wall");
+     } else if (rowIndex === y && colIndex === x) {
+       div.classList.add("player");
+       div.textContent = level.animal;
+     } else if (rowIndex === level.end[1] && colIndex === level.end[0]) {
+       div.classList.add("finish");
+       div.textContent = level.goal;
+     } else {
+       div.textContent = "🌿";
+     }
+     maze.appendChild(div);
+   });
+ });
+}
+
+function move(dx,dy) {
+ if (completed) return;
+ const nx = x + dx;
+ const ny = y + dy;
+ const level = levels[current];
+
+ if (ny < 0 || ny >= level.map.length ||
+     nx < 0 || nx >= level.map[ny].length ||
+     level.map[ny][nx] === "#") {
+   return;
+ }
+
+ x = nx;
+ y = ny;
+ draw();
+
+ if (x === level.end[0] && y === level.end[1]) {
+   completed = true;
+   score++;
+   document.getElementById("message").textContent =
+     "Ура! Ты нашёл правильную дорогу! ⭐";
+   document.getElementById("score").textContent =
+     "Звёздочки: " + score + " ⭐";
+   document.getElementById("next").style.display = "inline-block";
+   document.getElementById("next").textContent =
+     current === levels.length - 1 ? "Посмотреть результат 🌟" :
+     "Следующий лабиринт ➜";
+ }
+}
+
+document.addEventListener("keydown", function(event) {
+ const keys = {
+   ArrowUp:[0,-1],
+   ArrowDown:[0,1],
+   ArrowLeft:[-1,0],
+   ArrowRight:[1,0]
+ };
+ if (keys[event.key]) {
+   event.preventDefault();
+   move(keys[event.key][0],keys[event.key][1]);
+ }
+});
+
+function nextLevel() {
+ if (current < levels.length - 1) {
+   current++;
+   x = 1;
+   y = 1;
+   completed = false;
+   document.getElementById("message").textContent =
+     "Найди дорогу к цели!";
+   document.getElementById("next").style.display = "none";
+   draw();
+ } else {
+   document.querySelector(".card").innerHTML =
+     "<div style='font-size:70px'>🏆</div>" +
+     "<h2>Все лабиринты пройдены!</h2>" +
+     "<p style='font-size:24px'>Ты собрал(а) " + score +
+     " звёздочки из 3! ⭐</p>" +
+     "<button onclick='restart()'>Играть ещё раз</button>";
+ }
+}
+
+function restart() {
+ current = 0;
+ x = 1;
+ y = 1;
+ score = 0;
+ completed = false;
+ document.querySelector(".card").innerHTML =
+   "<div class='info' id='level'></div>" +
+   "<div class='info' id='task'></div>" +
+   "<div id='maze'></div>" +
+   "<div class='controls'>" +
+   "<span></span><button onclick='move(0,-1)'>⬆️</button><span></span>" +
+   "<button onclick='move(-1,0)'>⬅️</button>" +
+   "<button onclick='move(0,1)'>⬇️</button>" +
+   "<button onclick='move(1,0)'>➡️</button></div>" +
+   "<div id='message'>Найди дорогу к цели!</div>" +
+   "<div class='info' id='score'>Звёздочки: 0 ⭐</div>" +
+   "<button id='next' onclick='nextLevel()' style='display:none'>Следующий лабиринт</button>";
+ draw();
+}
+
+draw();
+document.getElementById("score").textContent = "Звёздочки: 0 ⭐";
+</script>
+</body>
+</html>
