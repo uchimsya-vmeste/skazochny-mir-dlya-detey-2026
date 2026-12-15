@@ -233,7 +233,7 @@ button.action:hover { background: #72bd85; }
 
   <div class="panel">
     <h2>✏️ Попробуй написать цифру</h2>
-    <p>Обведи пальчиком или мышкой цифру-призрак.</p>
+    <p>Сначала попробуй написать цифру сам, а потом нажми «Показать цифру».</p>
 
     <div class="trace-area">
       <canvas id="trace"></canvas>
@@ -242,8 +242,9 @@ button.action:hover { background: #72bd85; }
     <button class="action" onclick="clearTrace()">
       🧹 Стереть
     </button>
+
     <button class="action" onclick="showTrace()">
-      Показать цифру
+      👀 Показать цифру
     </button>
   </div>
 
@@ -271,7 +272,7 @@ button.action:hover { background: #72bd85; }
 <script>
 const data = [
   { n: 0, name: "НОЛЬ", emoji: "🌟", word: "звёздочек", text: "Ноль — это когда предметов нет." },
-  { n: 1, name: "ОДИН", emoji: "🐰", word: "зайчик", text: "Один зайчик пришёл на полянку!" },
+  { n: 1, name: "ОДИН", emoji: "🐰", word: "зайчика", text: "Один зайчик пришёл на полянку!" },
   { n: 2, name: "ДВА", emoji: "🍎", word: "яблока", text: "Два красных яблочка!" },
   { n: 3, name: "ТРИ", emoji: "🦋", word: "бабочки", text: "Три красивые бабочки!" },
   { n: 4, name: "ЧЕТЫРЕ", emoji: "🍄", word: "грибочка", text: "Четыре грибочка в лесу!" },
@@ -307,7 +308,7 @@ function showNumber(n) {
     );
   });
 
-  showTrace();
+  clearTrace();
 }
 
 function speakNumber() {
@@ -329,6 +330,8 @@ function speakNumber() {
   window.speechSynthesis.speak(utterance);
 }
 
+// Создаём кнопки с цифрами
+
 const numberButtons = document.getElementById("numbers");
 
 data.forEach(item => {
@@ -340,10 +343,11 @@ data.forEach(item => {
   numberButtons.appendChild(button);
 });
 
-// Рисование цифры
+// Поле для написания цифр
 
 const canvas = document.getElementById("trace");
 const ctx = canvas.getContext("2d");
+
 let drawing = false;
 let lastPoint = null;
 
@@ -355,8 +359,11 @@ function setupCanvas() {
   canvas.height = rect.height * ratio;
 
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  showTrace();
+
+  clearTrace();
 }
+
+// Показываем образец только по нажатию кнопки
 
 function showTrace() {
   const width = canvas.clientWidth;
@@ -364,42 +371,60 @@ function showTrace() {
 
   ctx.clearRect(0, 0, width, height);
 
-  // Рисуем крупную цифру-призрак
   ctx.save();
   ctx.font = "bold 140px Arial";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#c5e8c5";
   ctx.fillText(selected, width / 2, height / 2);
-
-  // Добавляем пунктирный контур
   ctx.lineWidth = 3;
   ctx.strokeStyle = "#78b987";
   ctx.setLineDash([5, 5]);
   ctx.strokeText(selected, width / 2, height / 2);
   ctx.restore();
 }
+
+// Полностью очищаем поле
+
 function clearTrace() {
-  showTrace();
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+
+  ctx.clearRect(0, 0, width, height);
 }
+
+// Определяем положение указателя
 
 function getPoint(event) {
   const rect = canvas.getBoundingClientRect();
+
   return {
     x: event.clientX - rect.left,
     y: event.clientY - rect.top
   };
 }
 
+// Начало рисования
+
 canvas.addEventListener("pointerdown", event => {
   event.preventDefault();
+
   drawing = true;
   lastPoint = getPoint(event);
+
   canvas.setPointerCapture(event.pointerId);
+
+  ctx.beginPath();
+  ctx.arc(lastPoint.x, lastPoint.y, 4.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#e58a62";
+  ctx.fill();
 });
+
+// Продолжение рисования
 
 canvas.addEventListener("pointermove", event => {
   if (!drawing) return;
+
   event.preventDefault();
 
   const point = getPoint(event);
@@ -407,6 +432,7 @@ canvas.addEventListener("pointermove", event => {
   ctx.beginPath();
   ctx.moveTo(lastPoint.x, lastPoint.y);
   ctx.lineTo(point.x, point.y);
+
   ctx.strokeStyle = "#e58a62";
   ctx.lineWidth = 9;
   ctx.lineCap = "round";
@@ -452,7 +478,10 @@ function newQuiz() {
     choices.add(Math.floor(Math.random() * 11));
   }
 
-  const options = Array.from(choices).sort(() => Math.random() - 0.5);
+  const options = Array.from(choices).sort(
+    () => Math.random() - 0.5
+  );
+
   const area = document.getElementById("quizOptions");
   area.innerHTML = "";
 
@@ -466,12 +495,15 @@ function newQuiz() {
 
       if (n === quizAnswer) {
         quizLocked = true;
+
         document.getElementById("quizMessage").textContent =
           "🎉 Правильно! Ты замечательно считаешь!";
+
         button.style.background = "#c9f3c9";
       } else {
         document.getElementById("quizMessage").textContent =
           "🌷 Попробуй ещё раз! Посчитай предметы.";
+
         button.style.background = "#ffe0df";
       }
     };
@@ -480,11 +512,14 @@ function newQuiz() {
   });
 }
 
+// Запуск игры
+
 setupCanvas();
 window.addEventListener("resize", setupCanvas);
 
 showNumber(1);
 newQuiz();
+
 </script>
 
 </body>
