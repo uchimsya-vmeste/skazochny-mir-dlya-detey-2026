@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Волшебная мастерская раскрасок</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 18px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #526b55;
+  background: linear-gradient(135deg,#eff9e9,#fff4df);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 15px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 5px 20px #b6cbb0;
+}
+
+h1 { color: #55876a; }
+
+.subtitle { font-size: 18px; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(135px,1fr));
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.picture-button {
+  background: #eaf5e5;
+  border: 2px solid #c5dfbd;
+  border-radius: 15px;
+  padding: 12px 5px;
+  color: #52775b;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.picture-button.active {
+  background: #d3ebca;
+  border: 3px solid #78aa80;
+}
+
+.picture-button span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 5px;
+}
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.color {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #b7c8b3;
+  cursor: pointer;
+}
+
+.color.active {
+  box-shadow: 0 0 0 3px #52775b;
+  transform: scale(1.12);
+}
+
+.drawing {
+  display: none;
+  max-width: 650px;
+  margin: 15px auto;
+  padding: 12px;
+  border: 2px solid #d5e8ce;
+  border-radius: 18px;
+  background: white;
+}
+
+.drawing.active { display: block; }
+
+.drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+}
+
+.drawing svg [data-paint] {
+  fill: white;
+  stroke: #333;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+
+.drawing svg [data-paint]:hover {
+  stroke: #78aa80;
+  stroke-width: 4;
+}
+
+.actions { margin: 20px 0; }
+
+.action {
+  display: inline-block;
+  padding: 13px 22px;
+  margin: 5px;
+  border: none;
+  border-radius: 25px;
+  background: #d9eedf;
+  color: #477b67;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.action:hover { background: #c4e5cb; }
+
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  color: #55876a;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+@media(max-width:500px) {
+  .container { padding: 12px; }
+  .color { width: 34px; height: 34px; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  .container {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  h1, .subtitle, .gallery, .palette,
+  .actions, .back, .hint {
+    display: none !important;
+  }
+
+  .drawing {
+    display: none !important;
+    border: none;
+    padding: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 180mm;
+  }
+
+  .drawing.active {
+    display: block !important;
+  }
+
+  .drawing svg {
+    width: 100%;
+    max-height: 255mm;
+  }
+
+  .drawing svg [data-paint] {
+    stroke: #000 !important;
+    stroke-width: 3 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🌸 Волшебная мастерская раскрасок 🌸</h1>
+
+<p class="subtitle">
+Выбери рисунок, цвет и раскрашивай мышкой!
+</p>
+
+<div class="gallery" id="gallery"></div>
+
+<h3>🎨 Выбери цвет</h3>
+
+<div class="palette" id="palette"></div>
+
+<p class="hint">Нажимай на отдельные части рисунка, чтобы раскрасить их.</p>
+
+<div id="drawings">
+
+<div class="drawing active" data-name="Лисёнок с грибочком">
+<svg viewBox="0 0 400 400">
+<path data-paint d="M45 350 Q200 320 355 350 L355 380 L45 380Z"/>
+<circle data-paint cx="200" cy="205" r="95"/>
+<path data-paint d="M125 145 L105 35 L180 105Z"/>
+<path data-paint d="M220 105 L295 35 L275 155Z"/>
+<ellipse data-paint cx="165" cy="195" rx="13" ry="20"/>
+<ellipse data-paint cx="235" cy="195" rx="13" ry="20"/>
+<ellipse data-paint cx="200" cy="235" rx="35" ry="25"/>
+<circle data-paint cx="200" cy="225" r="9"/>
+<path data-paint d="M170 250 Q200 280 230 250"/>
+<path data-paint d="M75 340 Q80 270 130 275 Q160 300 145 345Z"/>
+<path data-paint d="M90 280 Q100 235 135 255 Q160 275 130 295Z"/>
+<path data-paint d="M280 350 Q275 270 325 275 Q350 305 340 350Z"/>
+<path data-paint d="M275 280 Q280 235 320 255 Q345 280 310 300Z"/>
+<path data-paint d="M285 355 Q290 315 320 315 Q350 330 350 355Z"/>
+<path data-paint d="M50 350 Q50 315 85 315 Q105 330 100 350Z"/>
+</svg>
+</div>
+
+<div class="drawing" data-name="Совушка на веточке">
+<svg viewBox="0 0 400 400">
+<path data-paint d="M35 315 Q180 280 360 320 L355 345 Q180 305 40 340Z"/>
+<ellipse data-paint cx="200" cy="205" rx="100" ry="120"/>
+<path data-paint d="M120 125 L115 45 L180 100Z"/>
+<path data-paint d="M220 100 L285 45 L280 140Z"/>
+<circle data-paint cx="165" cy="185" r="37"/>
+<circle data-paint cx="235" cy="185" r="37"/>
+<circle data-paint cx="165" cy="185" r="13"/>
+<circle data-paint cx="235" cy="185" r="13"/>
+<path data-paint d="M185 230 L215 230 L200 255Z"/>
+<path data-paint d="M125 245 Q200 300 275 245 Q270 330 200 330 Q130 330 125 245Z"/>
+<path data-paint d="M115 200 Q65 200 85 270 Q115 285 140 255Z"/>
+<path data-paint d="M285 200 Q335 200 315 270 Q285 285 260 255Z"/>
+</svg>
+</div>
+
+<div class="drawing" data-name="Медвежонок с мёдом">
+<svg viewBox="0 0 400 400">
+<circle data-paint cx="200" cy="145" r="95"/>
+<circle data-paint cx="125" cy="75" r="40"/>
+<circle data-paint cx="275" cy="75" r="40"/>
+<circle data-paint cx="165" cy="135" r="10"/>
+<circle data-paint cx="235" cy="135" r="10"/>
+<ellipse data-paint cx="200" cy="185" rx="45" ry="33"/>
+<circle data-paint cx="200" cy="170" r="12"/>
+<path data-paint d="M175 195 Q200 220 225 195"/>
+<ellipse data-paint cx="200" cy="300" rx="95" ry="90"/>
+<path data-paint d="M95 260 Q45 245 55 320 Q75 350 120 315Z"/>
+<path data-paint d="M305 260 Q355 245 345 320 Q325 350 280 315Z"/>
+<path data-paint d="M145 350 Q110 385 165 385 L195 375 L195 345Z"/>
+<path data-paint d="M255 350 Q290 385 235 385 L205 375 L205 345Z"/>
+<path data-paint d="M255 245 L315 245 L305 330 L265 330Z"/>
+<path data-paint d="M255 245 Q285 215 315 245"/>
+</svg>
+</div>
+
+<div class="drawing" data-name="Зайчик с морковкой">
+<svg viewBox="0 0 400 400">
+<ellipse data-paint cx="155" cy="100" rx="35" ry="90" transform="rotate(-15 155 100)"/>
+<ellipse data-paint cx="245" cy="100" rx="35" ry="90" transform="rotate(15 245 100)"/>
+<circle data-paint cx="200" cy="205" r="95"/>
+<circle data-paint cx="165" cy="190" r="10"/>
+<circle data-paint cx="235" cy="190" r="10"/>
+<ellipse data-paint cx="200" cy="230" rx="35" ry="25"/>
+<circle data-paint cx="200" cy="220" r="8"/>
+<path data-paint d="M175 245 Q200 270 225 245"/>
+<ellipse data-paint cx="200" cy="330" rx="70" ry="48"/>
+<path data-paint d="M275 270 L315 360 L345 265Z"/>
+<path data-paint d="M275 270 Q260 245 270 225 Q290 250 295 265Z"/>
+<path data-paint d="M300 265 Q315 230 335 235 L320 275Z"/>
+</svg>
+</div>
+
+<div class="drawing" data-name="Белочка с орешком">
+<svg viewBox="0 0 400 400">
+<path data-paint d="M125 285 Q30 280 55 160 Q80 70 160 110 Q210 140 155 195 Q110 230 155 250Z"/>
+<circle data-paint cx="200" cy="170" r="75"/>
+<path data-paint d="M145 115 L145 45 L195 105Z"/>
+<path data-paint d="M220 105 L275 45 L260 135Z"/>
+<circle data-paint cx="180" cy="165" r="9"/>
+<circle data-paint cx="225" cy="165" r="9"/>
+<ellipse data-paint cx="205" cy="195" rx="28" ry="20"/>
+<path data-paint d="M150 255 Q200 215 255 265 L285 350 L120 350Z"/>
+<ellipse data-paint cx="205" cy="285" rx="28" ry="35"/>
+<circle data-paint cx="205" cy="285" r="20"/>
+<path data-paint d="M150 350 Q120 380 175 380 L200 355Z"/>
+<path data-paint d="M255 350 Q290 380 235 380 L210 355Z"/>
+</svg>
+</div>
+
+<div class="drawing" data-name="Ёжик с яблоками">
+<svg viewBox="0 0 400 400">
+<path data-paint d="M75 280 L80 175 L110 195 L115 125 L150 175 L170 90 L195 170 L225 80 L240 175 L285 115 L280 195 L335 180 L315 280Z"/>
+<ellipse data-paint cx="205" cy="270" rx="125" ry="85"/>
+<path data-paint d="M290 250 Q350 215 365 270 Q355 320 295 320Z"/>
+<circle data-paint cx="330" cy="260" r="8"/>
+<path data-paint d="M320 310 Q345 330 360 310"/>
+<circle data-paint cx="165" cy="230" r="9"/>
+<path data-paint d="M190 240 Q220 260 235 240"/>
+<circle data-paint cx="130" cy="165" r="32"/>
+<path data-paint d="M130 135 Q130 115 150 120"/>
+<path data-paint d="M130 135 Q105 120 105 145"/>
+<circle data-paint cx="255" cy="145" r="30"/>
+<path data-paint d="M255 115 Q260 95 280 100"/>
+</svg>
+</div>
+
+<div class="drawing" data-name="Бабочка на цветочной поляне">
+<svg viewBox="0 0 400 400">
+<path data-paint d="M200 160 Q60 35 65 165 Q65 255 190 210Z"/>
+<path data-paint d="M200 160 Q340 35 335 165 Q335 255 210 210Z"/>
+<path data-paint d="M190 210 Q80 195 100 300 Q160 340 200 220Z"/>
+<path data-paint d="M210 210 Q320 195 300 300 Q240 340 200 220Z"/>
+<ellipse data-paint cx="200" cy="190" rx="17" ry="75"/>
+<circle data-paint cx="200" cy="105" r="23"/>
+<path data-paint d="M190 85 Q160 35 145 55"/>
+<path data-paint d="M210 85 Q240 35 255 55"/>
+<path data-paint d="M30 360 Q200 330 370 360"/>
+<circle data-paint cx="75" cy="320" r="23"/>
+<circle data-paint cx="75" cy="280" r="18"/>
+<circle data-paint cx="45" cy="305" r="18"/>
+<circle data-paint cx="105" cy="305" r="18"/>
+<circle data-paint cx="75" cy="305" r="10"/>
+<circle data-paint cx="325" cy="320" r="23"/>
+<circle data-paint cx="325" cy="280" r="18"/>
+<circle data-paint cx="295" cy="305" r="18"/>
+<circle data-paint cx="355" cy="305" r="18"/>
+<circle data-paint cx="325" cy="305" r="10"/>
+</svg>
+</div>
+
+<div class="drawing" data-name="Лягушонок у пруда">
+<svg viewBox="0 0 400 400">
+<path data-paint d="M40 315 Q200 280 360 315 L360 370 L40 370Z"/>
+<ellipse data-paint cx="200" cy="255" rx="105" ry="85"/>
+<circle data-paint cx="140" cy="155" r="45"/>
+<circle data-paint cx="260" cy="155" r="45"/>
+<circle data-paint cx="140" cy="155" r="14"/>
+<circle data-paint cx="260" cy="155" r="14"/>
+<path data-paint d="M145 245 Q200 300 255 245"/>
+<ellipse data-paint cx="200" cy="230" rx="60" ry="25"/>
+<path data-paint d="M95 300 Q50 320 70 350 L140 340Z"/>
+<path data-paint d="M305 300 Q350 320 330 350 L260 340Z"/>
+<path data-paint d="M60 315 Q40 260 80 265 Q110 285 95 315Z"/>
+<path data-paint d="M310 315 Q290 260 330 265 Q360 285 345 315Z"/>
+</svg>
+</div>
+
+<div class="drawing" data-name="Сказочный домик">
+<svg viewBox="0 0 400 400">
+<path data-paint d="M50 190 L200 55 L350 190Z"/>
+<rect data-paint x="85" y="185" width="230" height="170"/>
+<rect data-paint x="165" y="255" width="70" height="100"/>
+<circle data-paint cx="200" cy="300" r="5"/>
+<rect data-paint x="110" y="220" width="50" height="50"/>
+<path data-paint d="M135 220 L135 270 M110 245 L160 245"/>
+<rect data-paint x="245" y="220" width="50" height="50"/>
+<path data-paint d="M270 220 L270 270 M245 245 L295 245"/>
+<path data-paint d="M270 110 L270 45 L310 45 L310 145Z"/>
+<path data-paint d="M40 355 Q200 330 360 355"/>
+<circle data-paint cx="65" cy="320" r="20"/>
+<circle data-paint cx="335" cy="320" r="20"/>
+</svg>
+</div>
+
+<div class="drawing" data-name="Лесная полянка">
+<svg viewBox="0 0 400 400">
+<circle data-paint cx="320" cy="75" r="38"/>
+<path data-paint d="M35 350 Q200 315 365 350 L365 380 L35 380Z"/>
+<rect data-paint x="65" y="180" width="35" height="170"/>
+<circle data-paint cx="80" cy="145" r="65"/>
+<rect data-paint x="295" y="190" width="30" height="160"/>
+<circle data-paint cx="310" cy="150" r="65"/>
+<path data-paint d="M150 340 L150 260 L250 260 L250 340Z"/>
+<path data-paint d="M140 260 L200 205 L260 260Z"/>
+<circle data-paint cx="175" cy="290" r="8"/>
+<circle data-paint cx="225" cy="290" r="8"/>
+<path data-paint d="M45 350 Q45 315 70 315 Q95 330 90 350Z"/>
+<path data-paint d="M300 350 Q300 315 325 315 Q350 330 345 350Z"/>
+<circle data-paint cx="130" cy="90" r="8"/>
+<circle data-paint cx="240" cy="80" r="8"/>
+<path data-paint d="M120 120 Q130 100 140 120 Q130 140 120 120Z"/>
+</svg>
+</div>
+
+</div>
+
+<div class="actions">
+  <button class="action" onclick="clearDrawing()">🧽 Очистить раскраску</button>
+  <button class="action" onclick="window.print()">🖨️ Распечатать</button>
+</div>
+
+<a class="back" href="games.html">← Вернуться в Игровую страну</a>
+
+</div>
+
+<script>
+const colors = [
+  "#f44336",
+  "#ff9800",
+  "#ffeb3b",
+  "#8bc34a",
+  "#4caf50",
+  "#03a9f4",
+  "#3f51b5",
+  "#9c27b0",
+  "#e91e63",
+  "#795548",
+  "#ffffff",
+  "#222222"
+];
+
+const colorNames = [
+  "Красный","Оранжевый","Жёлтый","Салатовый",
+  "Зелёный","Голубой","Синий","Фиолетовый",
+  "Розовый","Коричневый","Белый","Чёрный"
+];
+
+let selectedColor = colors[0];
+let selectedDrawing = 0;
+
+const palette = document.getElementById("palette");
+const drawings = [...document.querySelectorAll(".drawing")];
+const gallery = document.getElementById("gallery");
+
+colors.forEach((color,index) => {
+  const button = document.createElement("button");
+  button.className = "color" + (index === 0 ? " active" : "");
+  button.style.background = color;
+  button.title = colorNames[index];
+  button.setAttribute("aria-label",colorNames[index]);
+
+  button.onclick = () => {
+    selectedColor = color;
+    document.querySelectorAll(".color").forEach(item =>
+      item.classList.remove("active")
+    );
+    button.classList.add("active");
+  };
+
+  palette.appendChild(button);
+});
+
+drawings.forEach((drawing,index) => {
+  const button = document.createElement("button");
+  button.className = "picture-button" + (index === 0 ? " active" : "");
+  button.innerHTML =
+    "<span>" + ["🦊","🦉","🐻","🐰","🐿️","🦔","🦋","🐸","🏡","🌳"][index] +
+    "</span>" + drawing.dataset.name;
+
+  button.onclick = () => {
+    selectedDrawing = index;
+
+    drawings.forEach(item => item.classList.remove("active"));
+    drawing.classList.add("active");
+
+    document.querySelectorAll(".picture-button").forEach(item =>
+      item.classList.remove("active")
+    );
+    button.classList.add("active");
+  };
+
+  gallery.appendChild(button);
+});
+
+drawings.forEach(drawing => {
+  drawing.querySelectorAll("[data-paint]").forEach(part => {
+    part.addEventListener("click", () => {
+      part.style.fill = selectedColor;
+    });
+  });
+});
+
+function clearDrawing() {
+  drawings[selectedDrawing].querySelectorAll("[data-paint]").forEach(part => {
+    part.style.fill = "white";
+  });
+}
+</script>
+
+</body>
+</html>
