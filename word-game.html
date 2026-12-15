@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Собери слово</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #42644f;
+  background: linear-gradient(#e9f8ff, #f5ffe9);
+}
+header {
+  background: #d7f0dc;
+  padding: 22px 12px;
+}
+header .owl { font-size: 65px; }
+h1 { color: #397b60; margin: 8px; }
+.container { max-width: 800px; margin: auto; padding: 18px; }
+.card {
+  background: white;
+  padding: 24px 16px;
+  margin: 15px auto;
+  border-radius: 25px;
+  box-shadow: 0 5px 16px #b8d7c5;
+}
+.picture { font-size: 85px; margin: 12px; }
+.question { font-size: 22px; margin: 12px; }
+.word {
+  min-height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+.letter {
+  width: 52px;
+  height: 58px;
+  border-radius: 14px;
+  background: #fff0c9;
+  color: #76552d;
+  font-size: 27px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+button {
+  border: 0;
+  border-radius: 15px;
+  padding: 13px 19px;
+  background: #dcefd5;
+  color: #42644f;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #c4e5b9; }
+#feedback {
+  min-height: 35px;
+  margin: 16px;
+  font-size: 19px;
+  font-weight: bold;
+}
+#next {
+  display: none;
+  background: #ffdf9e;
+  font-size: 18px;
+}
+.score { color: #66836d; font-size: 18px; }
+.back {
+  display: inline-block;
+  margin: 18px;
+  color: #397b60;
+  text-decoration: none;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="owl">🦉</div>
+  <h1>Собери слово!</h1>
+  <p>Помоги лесным зверятам собрать слова из букв!</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <div class="score" id="progress"></div>
+    <div class="question" id="question"></div>
+    <div class="picture" id="picture"></div>
+    <p>Нажимай на буквы в правильном порядке:</p>
+    <div class="word" id="answer"></div>
+    <div class="options" id="options"></div>
+    <div id="feedback"></div>
+    <button id="next" onclick="nextTask()">Следующее слово ➜</button>
+    <p class="score" id="score">Звёздочки: 0 ⭐</p>
+  </div>
+  <a class="back" href="games.html">← Вернуться к играм</a>
+</div>
+
+<script>
+const tasks = [
+ {word:"КОТ", picture:"🐱"},
+ {word:"ДОМ", picture:"🏠"},
+ {word:"МАК", picture:"🌺"},
+ {word:"ЛИСА", picture:"🦊"},
+ {word:"СОВА", picture:"🦉"},
+ {word:"РЫБА", picture:"🐟"},
+ {word:"МИШКА", picture:"🧸"},
+ {word:"БЕЛКА", picture:"🐿️"}
+];
+
+let current = 0;
+let score = 0;
+let chosen = [];
+
+function showTask() {
+ const t = tasks[current];
+ chosen = [];
+
+ document.getElementById("progress").textContent =
+   "Задание " + (current + 1) + " из " + tasks.length;
+ document.getElementById("question").textContent =
+   "Собери слово из " + t.word.length + " букв!";
+ document.getElementById("picture").textContent = t.picture;
+ document.getElementById("feedback").textContent = "";
+ document.getElementById("next").style.display = "none";
+
+ const answer = document.getElementById("answer");
+ answer.innerHTML = "";
+ for (let i = 0; i < t.word.length; i++) {
+   const slot = document.createElement("div");
+   slot.className = "letter";
+   slot.textContent = "·";
+   answer.appendChild(slot);
+ }
+
+ const letters = t.word.split("");
+ const extra = "АОРСТ";
+ const shuffled = letters.concat(
+   extra.split("").slice(0, Math.max(0, 7 - letters.length))
+ ).sort(() => Math.random() - 0.5);
+
+ const options = document.getElementById("options");
+ options.innerHTML = "";
+
+ shuffled.forEach((letter, index) => {
+   const button = document.createElement("button");
+   button.textContent = letter;
+   button.onclick = () => chooseLetter(letter, button);
+   options.appendChild(button);
+ });
+}
+
+function chooseLetter(letter, button) {
+ const t = tasks[current];
+ if (chosen.length >= t.word.length || button.disabled) return;
+
+ const position = chosen.length;
+ chosen.push(letter);
+ button.disabled = true;
+ button.style.opacity = "0.4";
+
+ document.getElementById("answer").children[position].textContent = letter;
+
+ if (chosen.length === t.word.length) {
+   checkWord();
+ }
+}
+
+function checkWord() {
+ const t = tasks[current];
+ const result = chosen.join("");
+
+ if (result === t.word) {
+   score++;
+   document.getElementById("feedback").textContent =
+     "Правильно! Какое замечательное слово! ⭐";
+ } else {
+   document.getElementById("feedback").textContent =
+     "Почти получилось! Правильное слово: " + t.word;
+ }
+
+ document.getElementById("score").textContent =
+   "Звёздочки: " + score + " ⭐";
+
+ document.getElementById("next").style.display = "inline-block";
+ document.getElementById("next").textContent =
+   current === tasks.length - 1 ? "Посмотреть результат 🌟" : "Следующее слово ➜";
+}
+
+function nextTask() {
+ if (current < tasks.length - 1) {
+   current++;
+   showTask();
+ } else {
+   document.querySelector(".card").innerHTML =
+     "<div style='font-size:75px'>🦉</div>" +
+     "<h2>Молодец! Все слова собраны!</h2>" +
+     "<p style='font-size:25px'>Твои звёздочки: " +
+     score + " из " + tasks.length + " ⭐</p>" +
+     "<button onclick='restart()'>Играть ещё раз</button>";
+ }
+}
+
+function restart() {
+ current = 0;
+ score = 0;
+ document.querySelector(".card").innerHTML =
+   "<div class='score' id='progress'></div>" +
+   "<div class='question' id='question'></div>" +
+   "<div class='picture' id='picture'></div>" +
+   "<p>Нажимай на буквы в правильном порядке:</p>" +
+   "<div class='word' id='answer'></div>" +
+   "<div class='options' id='options'></div>" +
+   "<div id='feedback'></div>" +
+   "<button id='next' onclick='nextTask()'>Следующее слово ➜</button>" +
+   "<p class='score' id='score'>Звёздочки: 0 ⭐</p>";
+ showTask();
+}
+
+showTask();
+</script>
+</body>
+</html>
