@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лесная логика</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #eff9e9, #fff5df);
+  color: #526b55;
+  text-align: center;
+}
+
+.container {
+  max-width: 760px;
+  margin: 20px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 28px;
+  box-shadow: 0 5px 20px #b6cbb0;
+}
+
+h1 {
+  color: #55876a;
+  font-size: 32px;
+}
+
+.intro {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.friends {
+  font-size: 45px;
+  margin: 15px;
+}
+
+.progress {
+  font-size: 17px;
+  margin: 15px;
+  color: #79947a;
+}
+
+.question {
+  font-size: 23px;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.answer {
+  background: #e6f3df;
+  border: 3px solid #c5dfbd;
+  border-radius: 18px;
+  padding: 17px 8px;
+  font-size: 25px;
+  cursor: pointer;
+  min-height: 90px;
+}
+
+.answer:hover {
+  background: #d3ebca;
+}
+
+.answer:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.answer.correct {
+  background: #c9efc8;
+  border-color: #65ad69;
+}
+
+.answer.wrong {
+  background: #ffe0d9;
+  border-color: #e69b8c;
+}
+
+.feedback {
+  min-height: 35px;
+  margin: 20px 0;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.next {
+  background: #78aa80;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 14px 28px;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.next:hover {
+  background: #5e9369;
+}
+
+.result {
+  font-size: 23px;
+  line-height: 1.7;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 25px;
+  color: #55876a;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .answer {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🌳 Лесная логика 🌳</h1>
+
+  <div class="friends">🦊 🦉 🐻</div>
+
+  <p class="intro">
+    Лисёнок, Совушка и Медвежонок приготовили
+    для тебя интересные задания!
+    Давай проверим, какой ты внимательный!
+  </p>
+
+  <div id="game">
+    <div class="progress" id="progress"></div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next" id="next" onclick="nextQuestion()" hidden>
+      Следующее задание ➜
+    </button>
+  </div>
+
+  <a class="back" href="games.html">← Вернуться в Игровую страну</a>
+</div>
+
+<script>
+const tasks = [
+  {
+    question: "Кто здесь лишний?",
+    answers: ["🐰", "🦊", "🐻", "🍎"],
+    correct: 3,
+    explanation: "Правильно! Яблоко — это фрукт, а остальные — зверята."
+  },
+  {
+    question: "Продолжи ряд: 🍎 🍐 🍎 🍐 ...",
+    answers: ["🍎", "🍓", "🍐", "🍋"],
+    correct: 0,
+    explanation: "Верно! После груши снова идёт яблоко."
+  },
+  {
+    question: "Найди лишний предмет.",
+    answers: ["🚗", "🚌", "🚂", "🍌"],
+    correct: 3,
+    explanation: "Молодец! Банан — еда, а остальные — транспорт."
+  },
+  {
+    question: "Кто из зверят умеет летать?",
+    answers: ["🐻", "🦉", "🦊", "🐰"],
+    correct: 1,
+    explanation: "Совершенно верно! Сова умеет летать."
+  },
+  {
+    question: "Продолжи ряд: ⭐ 🌙 ⭐ 🌙 ...",
+    answers: ["☀️", "🌙", "⭐", "☁️"],
+    correct: 2,
+    explanation: "Правильно! После луны снова звёздочка."
+  },
+  {
+    question: "Что бывает зимой?",
+    answers: ["🌷", "☃️", "🍉", "🌻"],
+    correct: 1,
+    explanation: "Да! Снеговика лепят зимой."
+  },
+  {
+    question: "Найди пару для носка 🧦",
+    answers: ["👒", "🧤", "🧦", "👟"],
+    correct: 2,
+    explanation: "Отлично! Носки составляют пару."
+  },
+  {
+    question: "Кто живёт в лесу?",
+    answers: ["🐘", "🐧", "🦊", "🐬"],
+    correct: 2,
+    explanation: "Верно! Лисичка живёт в лесу."
+  },
+  {
+    question: "Что нужно цветку для роста?",
+    answers: ["💧", "🚗", "⚽", "🎈"],
+    correct: 0,
+    explanation: "Правильно! Цветку нужна вода."
+  },
+  {
+    question: "Продолжи ряд: 🐻 🐻 🦊 🐻 🐻 ...",
+    answers: ["🐻", "🦉", "🦊", "🐰"],
+    correct: 2,
+    explanation: "Молодец! После двух медвежат идёт лисёнок."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+  answered = false;
+
+  const task = tasks[current];
+
+  document.getElementById("progress").textContent =
+    "Задание " + (current + 1) + " из " + tasks.length +
+    " ⭐ Правильных ответов: " + score;
+
+  document.getElementById("question").textContent = task.question;
+
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("next").hidden = true;
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  task.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = answer;
+
+    button.onclick = () => checkAnswer(index, button);
+
+    answers.appendChild(button);
+  });
+}
+
+function checkAnswer(index, button) {
+  if (answered) return;
+
+  answered = true;
+
+  const task = tasks[current];
+  const buttons = document.querySelectorAll(".answer");
+
+  buttons.forEach((item, i) => {
+    item.disabled = true;
+
+    if (i === task.correct) {
+      item.classList.add("correct");
+    }
+  });
+
+  const feedback = document.getElementById("feedback");
+
+  if (index === task.correct) {
+    score++;
+    feedback.textContent = "🌟 Молодец! " + task.explanation;
+  } else {
+    button.classList.add("wrong");
+    feedback.textContent = "Попробуй ещё в следующий раз! " +
+      task.explanation;
+  }
+
+  document.getElementById("progress").textContent =
+    "Задание " + (current + 1) + " из " + tasks.length +
+    " ⭐ Правильных ответов: " + score;
+
+  document.getElementById("next").hidden = false;
+
+  if (current === tasks.length - 1) {
+    document.getElementById("next").textContent = "Посмотреть результат 🏆";
+  }
+}
+
+function nextQuestion() {
+  current++;
+
+  if (current >= tasks.length) {
+    showResult();
+  } else {
+    document.getElementById("next").textContent = "Следующее задание ➜";
+    showQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById("game").innerHTML = `
+    <div class="result">
+      <div style="font-size:65px;">🏆🌟🎉</div>
+      <h2>Ты справился!</h2>
+      <p>Твой результат: ${score} из ${tasks.length}</p>
+      <p>Лесные друзья гордятся тобой!</p>
+      <button class="next" onclick="restartGame()">
+        Играть ещё раз 🔄
+      </button>
+    </div>
+  `;
+}
+
+function restartGame() {
+  current = 0;
+  score = 0;
+
+  document.getElementById("game").innerHTML = `
+    <div class="progress" id="progress"></div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next" id="next" onclick="nextQuestion()" hidden>
+      Следующее задание ➜
+    </button>
+  `;
+
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
