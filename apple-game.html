@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Помоги Лисёнку собрать яблоки</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#dff5ff, #f1ffe5);
+  color: #42634d;
+  text-align: center;
+}
+
+header {
+  padding: 22px 12px;
+  background: #b9e8c2;
+  border-radius: 0 0 30px 30px;
+}
+
+h1 {
+  margin: 5px;
+  color: #38744c;
+  font-size: 30px;
+}
+
+.subtitle { font-size: 17px; }
+
+.game {
+  max-width: 720px;
+  margin: 22px auto;
+  padding: 22px;
+  background: #fffdf2;
+  border: 4px solid #c5e9bd;
+  border-radius: 28px;
+  box-shadow: 0 5px 15px #8bbd8b55;
+}
+
+.fox { font-size: 75px; }
+
+.instruction {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 12px;
+}
+
+.apples {
+  min-height: 125px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px;
+  background: #e8f8d9;
+  border-radius: 22px;
+  margin: 18px 0;
+}
+
+.apple {
+  font-size: 48px;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.4); }
+  to { transform: scale(1); }
+}
+
+.answers {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.answer {
+  width: 85px;
+  height: 75px;
+  border: 3px solid #a6d9a7;
+  border-radius: 20px;
+  background: #fff;
+  color: #38744c;
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.answer:hover {
+  background: #dff5df;
+  transform: scale(1.05);
+}
+
+.answer:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.message {
+  min-height: 48px;
+  margin: 18px 0;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+button.main {
+  border: none;
+  border-radius: 25px;
+  background: #8bcf9b;
+  color: #245c39;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 14px 25px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button.main:hover { background: #72bd85; }
+
+.progress {
+  font-size: 17px;
+  margin: 12px;
+}
+
+.back {
+  display: inline-block;
+  margin: 20px;
+  color: #477b67;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+@media(max-width: 500px) {
+  h1 { font-size: 24px; }
+  .game { margin: 12px; padding: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍎 Помоги Лисёнку собрать яблоки!</h1>
+  <div class="subtitle">Считаем, играем и учимся вместе! 🌳</div>
+</header>
+
+<div class="game">
+  <div class="fox">🦊</div>
+  <h2>Привет! Я Лисёнок!</h2>
+  <p>Помоги мне посчитать яблоки в корзинке!</p>
+
+  <div class="progress" id="progress">Задание 1 из 10</div>
+
+  <div class="instruction" id="question">
+    Сколько яблок я собрал?
+  </div>
+
+  <div class="apples" id="apples"></div>
+
+  <div class="instruction">Выбери правильную цифру:</div>
+
+  <div class="answers" id="answers"></div>
+
+  <div class="message" id="message">
+    У тебя всё получится! 🌸
+  </div>
+
+  <button class="main" id="next" onclick="nextTask()" hidden>
+    Следующее задание ➜
+  </button>
+
+  <button class="main" id="restart" onclick="startGame()" hidden>
+    Играть ещё раз 🔄
+  </button>
+</div>
+
+<a class="back" href="games.html">← Вернуться к играм</a>
+
+<script>
+const tasks = [
+  { count: 1, options: [1, 2, 3] },
+  { count: 2, options: [1, 2, 4] },
+  { count: 3, options: [2, 3, 5] },
+  { count: 4, options: [3, 4, 5] },
+  { count: 5, options: [2, 4, 5] },
+  { count: 2, options: [2, 3, 5] },
+  { count: 4, options: [1, 4, 5] },
+  { count: 1, options: [1, 3, 4] },
+  { count: 5, options: [3, 4, 5] },
+  { count: 3, options: [1, 3, 5] }
+];
+
+let current = 0;
+let answered = false;
+
+function startGame() {
+  current = 0;
+  showTask();
+}
+
+function showTask() {
+  answered = false;
+
+  const task = tasks[current];
+
+  document.getElementById("progress").textContent =
+    "Задание " + (current + 1) + " из " + tasks.length;
+
+  document.getElementById("apples").innerHTML =
+    Array(task.count).fill('<span class="apple">🍎</span>').join("");
+
+  document.getElementById("message").textContent =
+    "Посчитай яблочки внимательно! 🌸";
+
+  document.getElementById("next").hidden = true;
+  document.getElementById("restart").hidden = true;
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  task.options.forEach(number => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = number;
+
+    button.onclick = () => checkAnswer(number, button);
+    answers.appendChild(button);
+  });
+}
+
+function checkAnswer(number, button) {
+  if (answered) return;
+
+  if (number === tasks[current].count) {
+    answered = true;
+
+    document.querySelectorAll(".answer").forEach(item => {
+      item.disabled = true;
+    });
+
+    button.style.background = "#c9f3c9";
+    document.getElementById("message").textContent =
+      "🎉 Ура! Правильно! Ты молодец!";
+
+    if (current === tasks.length - 1) {
+      document.getElementById("message").textContent =
+        "🏆 Ура! Все яблоки собраны! Ты настоящий помощник!";
+      document.getElementById("restart").hidden = false;
+    } else {
+      document.getElementById("next").hidden = false;
+    }
+  } else {
+    document.getElementById("message").textContent =
+      "🌷 Попробуй ещё раз! Посчитай яблоки!";
+    button.style.background = "#ffe0df";
+  }
+}
+
+function nextTask() {
+  if (current < tasks.length - 1) {
+    current++;
+    showTask();
+  }
+}
+
+startGame();
+</script>
+
+</body>
+</html>
