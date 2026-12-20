@@ -91,7 +91,7 @@ h1 { color: #39845d; font-size: 32px; }
   font-weight: bold;
 }
 
-.answer:hover {
+.answer:hover:not(:disabled) {
   background: #e1f5df;
   transform: scale(1.04);
 }
@@ -113,7 +113,14 @@ button.main {
   cursor: pointer;
 }
 
-button.main:hover { background: #c4e7ce; }
+button.main:hover:not(:disabled) {
+  background: #c4e7ce;
+}
+
+button.main:disabled {
+  opacity: .5;
+  cursor: default;
+}
 
 #feedback {
   min-height: 35px;
@@ -125,6 +132,12 @@ button.main:hover { background: #c4e7ce; }
 #score {
   font-size: 18px;
   color: #8a7047;
+}
+
+#audioStatus {
+  font-size: 14px;
+  min-height: 20px;
+  margin-top: 8px;
 }
 
 @media(max-width:500px) {
@@ -149,7 +162,7 @@ button.main:hover { background: #c4e7ce; }
 
   <div class="friends">🦊 🦉 🐻</div>
 
-  <button class="main" onclick="playIntroduction()">
+  <button class="main" id="start" onclick="playIntroduction()">
     🎤 Поздороваться с друзьями
   </button>
 
@@ -160,15 +173,15 @@ button.main:hover { background: #c4e7ce; }
   <div id="counter">Задание 1 из 10</div>
 
   <div class="task">
-    <div id="question">Посчитай цветочки!</div>
+    <div id="question"></div>
     <div id="picture"></div>
     <div class="answers" id="answers"></div>
-    <div id="feedback"></div>
+    <div id="feedback" aria-live="polite"></div>
   </div>
 
   <div id="score">Правильных ответов: 0</div>
 
-  <button class="main" onclick="speakQuestion()">
+  <button class="main" id="listen" onclick="speakQuestion()">
     🔊 Послушать задание
   </button>
 
@@ -180,95 +193,154 @@ button.main:hover { background: #c4e7ce; }
     🔄 Начать сначала
   </button>
 
+  <div id="audioStatus" aria-live="polite"></div>
+
 </div>
 
 <script>
 
-// Аудиозаписи из папки audio
+// Все аудиозаписи
 
 const audioFiles = {
-  voice1: new Audio("audio/voice_1.mp3"),
-  voice2a: new Audio("audio/voice_2a.mp3"),
-  voice2b: new Audio("audio/voice_2b.mp3"),
-  voice3: new Audio("audio/voice_3.mp3"),
-  voice4: new Audio("audio/voice_4.mp3")
+  hello: "audio/voice_1.mp3",
+  welcome: "audio/voice_2a.mp3",
+  invitation: "audio/voice_2b.mp3",
+  instruction: "audio/voice_4.mp3",
+
+  question1: "audio/voice_3.mp3",
+  question2: "audio/task-2.mp3",
+  question3: "audio/task-3.mp3",
+  question4: "audio/task-4.mp3",
+  question5: "audio/task-5.mp3",
+  question6: "audio/task-6.mp3",
+  question7: "audio/task-7.mp3",
+  question8: "audio/task-8.mp3",
+  question9: "audio/task-9.mp3",
+  question10: "audio/task-10.mp3",
+
+  praise: "audio/task-1.mp3",
+  finish: "audio/task-11.mp3"
 };
 
-Object.values(audioFiles).forEach(audio => {
-  audio.preload = "auto";
-});
 
-let audioBusy = false;
+// Управление звуком
 
+const player = new Audio();
+player.preload = "auto";
 
-// Останавливаем все записи
+let audioVersion = 0;
+let cancelClip = null;
 
 function stopAudio() {
-  Object.values(audioFiles).forEach(audio => {
-    audio.pause();
-    audio.currentTime = 0;
-  });
+  audioVersion++;
 
-  audioBusy = false;
+  if (cancelClip) {
+    cancelClip(false);
+  }
+
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+
+  document.getElementById("audioStatus").textContent = "";
 }
 
-
-// Проигрываем одну запись
-
-function playClip(name) {
+function playClip(name, version) {
   return new Promise(resolve => {
-    const audio = audioFiles[name];
 
-    if (!audio) {
-      resolve();
+    if (version !== audioVersion || !audioFiles[name]) {
+      resolve(false);
       return;
     }
 
-    audio.currentTime = 0;
+    let settled = false;
 
-    audio.onended = () => resolve();
-    audio.onerror = () => resolve();
+    function complete(success) {
+      if (settled) return;
+      settled = true;
 
-    audio.play().catch(() => resolve());
+      player.removeEventListener("ended", onEnded);
+      player.removeEventListener("error", onError);
+
+      if (cancelClip === complete) {
+        cancelClip = null;
+      }
+
+      resolve(success);
+    }
+
+    function onEnded() {
+      complete(true);
+    }
+
+    function onError() {
+      if (version === audioVersion) {
+        document.getElementById("audioStatus").textContent =
+          "Не удалось воспроизвести запись: " + audioFiles[name];
+      }
+      complete(false);
+    }
+
+    cancelClip = complete;
+
+    player.addEventListener("ended", onEnded);
+    player.addEventListener("error", onError);
+
+    player.src = audioFiles[name];
+
+    player.play().catch(onError);
   });
 }
 
-
-// Приветствие: три записи подряд
-
-async function playIntroduction() {
-  if (audioBusy) return;
-
+async function playSequence(names) {
   stopAudio();
-  audioBusy = true;
 
-  await playClip("voice1");
-  await playClip("voice2a");
-  await playClip("voice2b");
+  const version = audioVersion;
 
-  audioBusy = false;
-}
+  document.getElementById("audioStatus").textContent =
+    "🔊 Звучит запись...";
 
+  for (const name of names) {
+    if (version !== audioVersion) return;
 
-// Прослушивание задания
+    const success = await playClip(name, version);
 
-async function speakQuestion() {
-  if (audioBusy) return;
-
-  stopAudio();
-  audioBusy = true;
-
-  if (current === 0) {
-    await playClip("voice3");
-  } else {
-    await playClip("voice4");
+    if (!success || version !== audioVersion) return;
   }
 
-  audioBusy = false;
+  if (version === audioVersion) {
+    document.getElementById("audioStatus").textContent = "";
+  }
 }
 
 
-// Задания
+// Приветствие
+
+function playIntroduction() {
+  if (finished) return;
+
+  playSequence([
+    "hello",
+    "welcome",
+    "invitation",
+    "instruction",
+    "question" + (current + 1)
+  ]);
+}
+
+
+// Озвучивание текущего задания
+
+function speakQuestion() {
+  if (finished) return;
+
+  playSequence([
+    "question" + (current + 1)
+  ]);
+}
+
+
+// Десять заданий
 
 const tasks = [
  {
@@ -278,7 +350,7 @@ const tasks = [
   correct:"3"
  },
  {
-  q:"Найди цифру, которую называет Совушка: пять!",
+  q:"Совушка загадала цифру. Найди цифру пять!",
   p:"🦉 💫",
   a:["3","5","7"],
   correct:"5"
@@ -290,7 +362,7 @@ const tasks = [
   correct:"4"
  },
  {
-  q:"Какая цифра должна стоять после 4?",
+  q:"Какая цифра должна стоять после четвёрки?",
   p:"1️⃣ 2️⃣ 3️⃣ 4️⃣ ❓ 6️⃣",
   a:["3","5","7"],
   correct:"5"
@@ -310,17 +382,17 @@ const tasks = [
  {
   q:"Чего больше: цветочков или бабочек?",
   p:"🌸 🌸 🌸 🌸<br>🦋 🦋",
-  a:["Цветочков","Бабочек","Поровну"],
-  correct:"Цветочков"
+  a:["🌸 Цветочков","🦋 Бабочек","⚖️ Поровну"],
+  correct:"🌸 Цветочков"
  },
  {
-  q:"Соедини количество с цифрой. Сколько зайчиков?",
+  q:"Посчитай зайчиков и выбери правильную цифру!",
   p:"🐰 🐰 🐰 🐰 🐰 🐰",
   a:["5","6","7"],
   correct:"6"
  },
  {
-  q:"Продолжи ряд!",
+  q:"Продолжи числовой ряд!",
   p:"1️⃣ 3️⃣ 5️⃣ ❓",
   a:["6","7","8"],
   correct:"7"
@@ -333,10 +405,10 @@ const tasks = [
  }
 ];
 
-
 let current = 0;
 let score = 0;
 let answered = false;
+let finished = false;
 
 
 // Показываем задание
@@ -353,9 +425,17 @@ function showTask() {
     (current / tasks.length * 100) + "%";
 
   document.getElementById("question").textContent = task.q;
+
   document.getElementById("picture").innerHTML = task.p;
+
   document.getElementById("feedback").textContent = "";
+
   document.getElementById("next").disabled = true;
+
+  document.getElementById("next").textContent =
+    "Следующее задание ➜";
+
+  document.getElementById("listen").disabled = false;
 
   const area = document.getElementById("answers");
   area.innerHTML = "";
@@ -376,12 +456,14 @@ function showTask() {
 // Проверяем ответ
 
 function checkAnswer(answer, button) {
-  if (answered) return;
+  if (answered || finished) return;
 
   stopAudio();
+
   answered = true;
 
   const task = tasks[current];
+
   const buttons = document.querySelectorAll(".answer");
 
   buttons.forEach(b => b.disabled = true);
@@ -395,6 +477,8 @@ function checkAnswer(answer, button) {
 
     document.getElementById("feedback").textContent =
       "🌟 Молодец! Совершенно верно!";
+
+    playSequence(["praise"]);
 
   } else {
 
@@ -413,6 +497,9 @@ function checkAnswer(answer, button) {
   document.getElementById("score").textContent =
     "Правильных ответов: " + score;
 
+  document.getElementById("bar").style.width =
+    ((current + 1) / tasks.length * 100) + "%";
+
   document.getElementById("next").disabled = false;
 
   document.getElementById("next").textContent =
@@ -422,17 +509,24 @@ function checkAnswer(answer, button) {
 }
 
 
-// Следующее задание
+// Переход к следующему заданию
 
 function nextTask() {
-  if (!answered) return;
+  if (!answered || finished) return;
 
   stopAudio();
 
   if (current < tasks.length - 1) {
+
     current++;
+
     showTask();
+
+    // Автоматическая озвучка нового задания
+    speakQuestion();
+
   } else {
+
     finish();
   }
 }
@@ -443,6 +537,8 @@ function nextTask() {
 function finish() {
   stopAudio();
 
+  finished = true;
+
   document.getElementById("bar").style.width = "100%";
 
   document.getElementById("counter").textContent =
@@ -452,39 +548,46 @@ function finish() {
     "🎉 Наши поздравления!";
 
   document.getElementById("picture").innerHTML =
-    "🦊 🦉 🐻 🌈";
+    "🦊 🦉 🐻 🌈 🏆";
 
   document.getElementById("answers").innerHTML = "";
 
   document.getElementById("feedback").textContent =
-    "Ты прошёл математическую полянку!";
+    "Ты прошёл математическую полянку, умничка!";
 
   document.getElementById("score").textContent =
-    "Твой результат: " + score + " из 10 ⭐";
+    "Твой результат: " + score + " из " + tasks.length + " ⭐";
 
   document.getElementById("next").disabled = true;
+  document.getElementById("listen").disabled = true;
+  document.getElementById("start").disabled = true;
+
+  playSequence(["finish"]);
 }
 
 
-// Начать сначала
+// Начать игру сначала
 
 function restart() {
   stopAudio();
 
   current = 0;
   score = 0;
+  answered = false;
+  finished = false;
 
   document.getElementById("score").textContent =
     "Правильных ответов: 0";
 
-  document.getElementById("next").textContent =
-    "Следующее задание ➜";
+  document.getElementById("start").disabled = false;
 
   showTask();
+
+  playIntroduction();
 }
 
 
-// Запуск игры
+// Первоначальный запуск
 
 showTask();
 
