@@ -4,298 +4,2114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Лабиринт лесных зверят</title>
+
+<title>Лесные тропинки — Лесная академия знаний</title>
+
+<link rel="icon" type="image/png" href="images/logo.png">
+
 <style>
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  text-align: center;
   font-family: Arial, sans-serif;
-  color: #42644f;
-  background: linear-gradient(#e9f8ff, #f5ffe9);
+  text-align: center;
+  color: #42634d;
+  background: linear-gradient(135deg,#fff9e9,#edf8e8,#eaf5ff);
 }
+
 header {
-  background: #d7f0dc;
-  padding: 20px 10px;
+  padding: 30px 15px;
+  background:
+    linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.45)),
+    url("images/forest-background.png") center/cover no-repeat,
+    #e1f4d4;
 }
-header div { font-size: 65px; }
-h1 { color: #397b60; margin: 8px; }
-.container { max-width: 700px; margin: auto; padding: 15px; }
-.card {
+
+.logo {
+  width: 140px;
+  max-width: 40%;
+  border-radius: 50%;
+  box-shadow: 0 5px 18px #42634d25;
+}
+
+.brand {
+  color: #925300;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 15px;
+  text-shadow: 0 0 5px white,0 0 10px white;
+}
+
+header h1 {
+  font-size: 42px;
+  color: #185c28;
+  margin: 18px 0;
+  text-shadow: 0 0 5px white,0 0 10px white;
+}
+
+header p {
+  font-size: 23px;
+  color: #592780;
+  font-weight: bold;
+  line-height: 1.5;
+  text-shadow: 0 0 5px white,0 0 10px white;
+}
+
+nav {
   background: white;
-  border-radius: 25px;
-  padding: 20px 12px;
-  margin: 15px auto;
-  box-shadow: 0 5px 16px #b8d7c5;
+  padding: 18px;
+  box-shadow: 0 4px 15px #42634d12;
 }
-#maze {
+
+nav a {
+  display: inline-block;
+  margin: 6px 15px;
+  color: #477b67;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #b38a36;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 15px;
+}
+
+.panel {
+  background: white;
+  border: 3px solid #cce5b5;
+  border-radius: 35px;
+  padding: 25px;
+  box-shadow: 0 8px 25px #42634d22;
+}
+
+.heroes {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.heroes img {
+  width: 140px;
+  height: 150px;
+  object-fit: contain;
+  max-width: 28%;
+}
+
+.speech {
+  background: #fff4d8;
+  border: 2px solid #efd48a;
+  border-radius: 22px;
+  padding: 18px;
+  margin: 20px auto;
+  color: #926020;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+h2 {
+  color: #276b3b;
+  font-size: 30px;
+}
+
+.level-grid {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 3px;
-  max-width: 450px;
-  margin: 18px auto;
-  padding: 7px;
-  background: #dcefd5;
-  border-radius: 14px;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 15px;
+  margin: 25px 0;
 }
-.cell {
-  aspect-ratio: 1;
-  border-radius: 5px;
+
+.level-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px 10px;
+  border: 2px solid #cde2b5;
+  border-radius: 24px;
+  background: #edf6dc;
+  cursor: pointer;
+  transition: transform .2s,box-shadow .2s;
+}
+
+.level-card:nth-child(5n+2) {
+  background: #fff0d3;
+}
+
+.level-card:nth-child(5n+3) {
+  background: #e4f2ff;
+}
+
+.level-card:nth-child(5n+4) {
+  background: #f1e5fa;
+}
+
+.level-card:nth-child(5n+5) {
+  background: #fff0ce;
+}
+
+.level-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px #42634d22;
+}
+
+.level-card img {
+  width: 115px;
+  height: 125px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.level-card h3 {
+  color: #376b49;
+  font-size: 18px;
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
+.level-number {
+  color: #8965a2;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.level-star {
+  color: #d9a51c;
+  font-size: 30px;
+}
+
+.total {
+  font-size: 23px;
+  font-weight: bold;
+  color: #a67413;
+}
+
+.progress {
+  height: 18px;
+  background: #e6efdc;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px auto;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#91cf55,#35b86b);
+  transition: width .4s;
+}
+
+#levelTitle {
+  color: #276b3b;
+  font-size: 29px;
+  margin: 12px;
+}
+
+#levelNumber {
+  color: #8965a2;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+#hero {
+  width: 125px;
+  height: 135px;
+  object-fit: contain;
+}
+
+#task {
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.5;
+  color: #926020;
+}
+
+#collection {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: clamp(14px, 4vw, 26px);
-  background: #fff9e9;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
 }
-.wall { background: #82b58a; }
-.player { background: #ffe5a8; }
-.finish { background: #fff0bd; }
-.info { font-size: 19px; margin: 10px; }
-.controls {
-  display: grid;
-  grid-template-columns: 55px 55px 55px;
+
+.collect-item {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin: 15px;
+  width: 52px;
+  height: 52px;
+  background: #fff0c9;
+  border: 2px dashed #d9b85c;
+  border-radius: 13px;
+  font-size: 29px;
+  opacity: .45;
 }
-.controls button {
-  min-height: 48px;
-  padding: 5px;
-  font-size: 23px;
+
+.collect-item.collected {
+  opacity: 1;
+  background: #d9efc8;
+  border: 2px solid #78b65b;
 }
-button {
+
+.collect-item img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+#maze {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 8px;
+  background: #6a9c49;
+  border: 5px solid #a8ce78;
+  border-radius: 22px;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   border: 0;
-  border-radius: 14px;
-  padding: 12px 18px;
-  background: #dcefd5;
-  color: #42644f;
-  font-size: 18px;
-  font-weight: bold;
+  border-radius: 5px;
+  font-size: clamp(14px,3.3vw,34px);
+}
+
+.path {
+  background: linear-gradient(135deg,#fff0c8,#f7dda1);
   cursor: pointer;
 }
-button:disabled { opacity: .5; }
-#message { min-height: 35px; font-size: 19px; font-weight: bold; }
-#next { display: none; background: #ffdf9e; }
-.back {
+
+.wall {
+  background:
+    radial-gradient(circle at 30% 25%,#a7d86b,transparent 65%),
+    linear-gradient(135deg,#71ad47,#3f803d);
+  box-shadow: inset 0 0 6px #376b4944;
+}
+
+.wall span {
+  font-size: clamp(13px,3vw,31px);
+}
+
+.cell img {
+  width: 94%;
+  height: 94%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.trail {
+  background: #efd39a;
+}
+
+.footprint {
+  opacity: .5;
+  font-size: clamp(9px,2vw,20px);
+}
+
+.player {
+  background: #fff4a8;
+  box-shadow: inset 0 0 0 3px #f4bc36;
+  z-index: 2;
+}
+
+.goal {
+  background: #ffe6a0;
+  box-shadow: inset 0 0 0 2px #e6b23d;
+}
+
+.bridge {
+  background: repeating-linear-gradient(
+    90deg,
+    #b77c40 0,
+    #b77c40 8px,
+    #d9aa6a 8px,
+    #d9aa6a 15px
+  );
+}
+
+.water {
+  background: linear-gradient(135deg,#7fd9f5,#43a9d8);
+}
+
+.hint {
+  box-shadow: inset 0 0 0 4px #ffb700;
+  animation: pulse .7s infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    background: #fff39a;
+  }
+}
+
+.number-token {
+  font-size: clamp(18px,4vw,36px);
+  font-weight: bold;
+  color: #a16d25;
+}
+
+.letter-token {
+  font-size: clamp(18px,4vw,36px);
+  font-weight: bold;
+  color: #7045a4;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3,65px);
+  justify-content: center;
+  gap: 8px;
+  margin: 20px auto;
+}
+
+.controls button {
+  width: 65px;
+  height: 60px;
+  padding: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#d9efc8,#bfe3be);
+  color: #376b49;
+  font-size: 32px;
+  font-weight: bold;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #92bc83;
+}
+
+.controls button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.button {
   display: inline-block;
-  margin: 18px;
-  color: #397b60;
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 24px;
+  margin: 8px;
+  background: linear-gradient(120deg,#d9efc8,#bfe3be);
+  color: #376b49;
+  font-size: 18px;
+  font-weight: bold;
   text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(.96);
+}
+
+.hint-button {
+  background: #fff0c9;
+  color: #946d30;
+}
+
+.sound-button {
+  background: #eadfff;
+  color: #7353a5;
+}
+
+.reset-button {
+  background: #e4f2ff;
+  color: #52779c;
+}
+
+#message {
+  min-height: 50px;
+  font-size: 21px;
+  font-weight: bold;
+  line-height: 1.5;
+  margin: 20px 0;
+}
+
+#reward {
+  font-size: 26px;
+  color: #a67413;
   font-weight: bold;
 }
+
+.trophy {
+  font-size: 95px;
+}
+
+.finish-text {
+  font-size: 23px;
+  line-height: 1.6;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 12px;
+  height: 18px;
+  z-index: 100;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  padding: 25px 15px;
+  background: #477b67;
+  color: white;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #b38a36;
+  outline-offset: 3px;
+}
+
+@media(max-width:900px) {
+
+  .level-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+}
+
+@media(max-width:550px) {
+
+  header h1 {
+    font-size: 29px;
+  }
+
+  header p {
+    font-size: 18px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  nav a {
+    font-size: 15px;
+    margin: 8px;
+  }
+
+  .container {
+    padding: 12px 6px;
+  }
+
+  .panel {
+    padding: 12px 6px;
+    border-radius: 22px;
+  }
+
+  .level-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .level-card img {
+    width: 90px;
+    height: 100px;
+  }
+
+  .level-card h3 {
+    font-size: 16px;
+  }
+
+  #maze {
+    gap: 1px;
+    padding: 3px;
+    border-width: 3px;
+    border-radius: 12px;
+  }
+
+  .cell {
+    border-radius: 3px;
+  }
+
+  #levelTitle {
+    font-size: 23px;
+  }
+
+  #task,
+  #message,
+  .speech {
+    font-size: 18px;
+  }
+
+  .button {
+    font-size: 15px;
+    padding: 12px 16px;
+    margin: 5px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
-  <div>🐰🌳🦊</div>
-  <h1>Лабиринт лесных зверят</h1>
-  <p>Помоги друзьям найти дорогу домой!</p>
+
+  <img class="logo"
+       src="images/logo.png"
+       alt="Логотип Лесной академии знаний">
+
+  <div class="brand">Учимся вместе</div>
+
+  <h1>🌳 Лесные тропинки 🌳</h1>
+
+  <p>
+    Десять волшебных приключений
+    в Лесной академии знаний!
+  </p>
+
 </header>
 
-<div class="container">
-  <div class="card">
-    <div class="info" id="level"></div>
-    <div class="info" id="task"></div>
-    <div id="maze"></div>
+<nav>
 
-    <div class="controls">
-      <span></span>
-      <button onclick="move(0,-1)">⬆️</button>
-      <span></span>
-      <button onclick="move(-1,0)">⬅️</button>
-      <button onclick="move(0,1)">⬇️</button>
-      <button onclick="move(1,0)">➡️</button>
+  <a href="index.html">🏡 Главная</a>
+  <a href="world.html">🌳 Наш мир</a>
+  <a href="games.html">🎠 Игры и задания</a>
+  <a href="parents.html">💌 Родителям</a>
+
+</nav>
+
+<main class="container">
+
+  <!-- МЕНЮ ПРИКЛЮЧЕНИЙ -->
+
+  <section class="panel" id="menu">
+
+    <div class="heroes">
+
+      <img src="images/rabbit.png" alt="Зайчик">
+      <img src="images/fox.png" alt="Лисёнок">
+      <img src="images/owl.png.png" alt="Сова-профессор">
+      <img src="images/bear.png" alt="Медвежонок">
+      <img src="images/squirrel.png" alt="Белочка">
+
     </div>
 
-    <div id="message">Найди дорогу к цели!</div>
-    <div class="info" id="score">Звёздочки: 0 ⭐</div>
-    <button id="next" onclick="nextLevel()">Следующий лабиринт ➜</button>
-  </div>
-  <a class="back" href="games.html">← Вернуться к играм</a>
-</div>
+    <div class="speech">
+
+      Привет, юный путешественник!
+      Наши лесные друзья приготовили для тебя
+      десять удивительных приключений.
+      Помоги им найти правильные тропинки
+      и собрать волшебные сокровища!
+
+    </div>
+
+    <h2>Карта лесных приключений</h2>
+
+    <p class="total" id="menuScore"></p>
+
+    <div class="progress">
+
+      <div class="progress-fill"
+           id="menuProgress"></div>
+
+    </div>
+
+    <div class="level-grid"
+         id="levelGrid"></div>
+
+    <button class="button reset-button"
+            onclick="clearProgress()">
+
+      🔄 Начать все приключения заново
+
+    </button>
+
+  </section>
+
+  <!-- ИГРОВОЕ ПОЛЕ -->
+
+  <section class="panel" id="playing" hidden>
+
+    <div id="levelNumber"></div>
+
+    <img id="hero" alt="Лесной герой">
+
+    <h2 id="levelTitle"></h2>
+
+    <div class="speech" id="task"></div>
+
+    <button class="button sound-button"
+            id="soundButton"
+            onclick="repeatTask()"
+            hidden>
+
+      🔊 Послушать задание
+
+    </button>
+
+    <div id="collection"></div>
+
+    <p id="collectionText"></p>
+
+    <div id="maze"
+         aria-label="Игровое поле лабиринта"></div>
+
+    <div class="controls">
+
+      <span></span>
+
+      <button onclick="move(0,-1)"
+              aria-label="Вверх">↑</button>
+
+      <span></span>
+
+      <button onclick="move(-1,0)"
+              aria-label="Влево">←</button>
+
+      <button onclick="move(0,1)"
+              aria-label="Вниз">↓</button>
+
+      <button onclick="move(1,0)"
+              aria-label="Вправо">→</button>
+
+    </div>
+
+    <div id="message"
+         aria-live="polite"></div>
+
+    <div id="reward"></div>
+
+    <div id="tools">
+
+      <button class="button hint-button"
+              onclick="showHint()">
+
+        💡 Подсказка
+
+      </button>
+
+      <button class="button reset-button"
+              onclick="restartLevel()">
+
+        🔄 Начать заново
+
+      </button>
+
+    </div>
+
+    <button class="button"
+            id="next"
+            onclick="nextLevel()"
+            hidden>
+
+      Следующее приключение ➜
+
+    </button>
+
+    <button class="button"
+            onclick="showMenu()">
+
+      🗺️ Карта приключений
+
+    </button>
+
+  </section>
+
+  <!-- ФИНАЛ -->
+
+  <section class="panel" id="finish" hidden>
+
+    <div class="trophy">🏆</div>
+
+    <h2>Ты настоящий исследователь леса!</h2>
+
+    <div class="heroes">
+
+      <img src="images/owl.png.png" alt="Сова">
+      <img src="images/fox.png" alt="Лисёнок">
+      <img src="images/bear.png" alt="Медвежонок">
+      <img src="images/rabbit.png" alt="Зайчик">
+      <img src="images/squirrel.png" alt="Белочка">
+
+    </div>
+
+    <p class="finish-text">
+
+      Ура! Все десять приключений пройдены!
+
+    </p>
+
+    <p class="total">
+
+      ⭐ ⭐ ⭐ ⭐ ⭐<br>
+      ⭐ ⭐ ⭐ ⭐ ⭐
+
+    </p>
+
+    <p class="finish-text">
+
+      Ты помог лесным друзьям,
+      нашёл волшебные сокровища
+      и собрал десять золотых звёздочек!
+
+    </p>
+
+    <p class="finish-text">
+
+      Лесная академия знаний награждает тебя
+      званием «Юный исследователь»!
+
+    </p>
+
+    <button class="button"
+            onclick="showMenu()">
+
+      🗺️ Карта приключений
+
+    </button>
+
+    <button class="button reset-button"
+            onclick="clearProgress()">
+
+      🔄 Играть ещё раз
+
+    </button>
+
+  </section>
+
+  <p>
+
+    <a class="button" href="games.html">
+
+      🌿 Вернуться к играм
+
+    </a>
+
+  </p>
+
+</main>
+
+<footer>
+
+  <strong>Учимся вместе</strong>
+
+  <p>Лесная академия знаний</p>
+
+  🌷 Учимся, играем и открываем новое вместе! 🌷
+
+</footer>
+
+<audio id="voice" preload="none"></audio>
 
 <script>
+
+// НАСТРОЙКИ ДЕСЯТИ ПРИКЛЮЧЕНИЙ
+
 const levels = [
- {
-  name:"Зайчик ищет морковку",
-  animal:"🐰",
-  goal:"🥕",
-  map:[
-   "#########",
-   "#.......#",
-   "#.###.#.#",
-   "#...#.#.#",
-   "###.#.#.#",
-   "#...#...#",
-   "#.#####.#",
-   "#.......#",
-   "#########"
-  ],
-  start:[1,1],
-  end:[7,7]
- },
- {
-  name:"Лисёнок ищет домик",
-  animal:"🦊",
-  goal:"🏡",
-  map:[
-   "#########",
-   "#.......#",
-   "#.###.#.#",
-   "#...#.#.#",
-   "#.#.#.#.#",
-   "#.#...#.#",
-   "#.###.#.#",
-   "#.......#",
-   "#########"
-  ],
-  start:[1,1],
-  end:[7,7]
- },
- {
-  name:"Медвежонок ищет мёд",
-  animal:"🐻",
-  goal:"🍯",
-  map:[
-   "#########",
-   "#.......#",
-   "#.#####.#",
-   "#.....#.#",
-   "#####.#.#",
-   "#.....#.#",
-   "#.###.#.#",
-   "#.......#",
-   "#########"
-  ],
-  start:[1,1],
-  end:[7,7]
- }
+
+  {
+    name:"Зайчик и морковка",
+    hero:"rabbit.png",
+    size:7,
+    task:"Помоги Зайчику найти дорожку к морковке!",
+    goal:"🥕",
+    items:[],
+    ordered:false
+  },
+
+  {
+    name:"Грибная полянка Лисёнка",
+    hero:"fox.png",
+    size:9,
+    task:"Собери три грибочка и приведи Лисёнка домой!",
+    goal:"🏡",
+    goalImage:"house.png",
+    items:["🍄","🍄","🍄"],
+    ordered:false
+  },
+
+  {
+    name:"Запасы Белочки",
+    hero:"squirrel.png",
+    size:9,
+    task:"Найди четыре орешка и помоги Белочке вернуться домой!",
+    goal:"🏡",
+    goalImage:"house.png",
+    items:["🌰","🌰","🌰","🌰"],
+    ordered:false
+  },
+
+  {
+    name:"Волшебный мостик",
+    hero:"bear.png",
+    size:9,
+    task:"Найди мостик через речку и доберись до горшочка с мёдом!",
+    goal:"🍯",
+    items:[],
+    ordered:false,
+    bridge:true
+  },
+
+  {
+    name:"Тайна Совы-профессора",
+    hero:"owl.png.png",
+    size:11,
+    task:"Найди золотой ключик и открой волшебный сундук!",
+    goal:"🧰",
+    items:["🔑"],
+    ordered:false
+  },
+
+  {
+    name:"Цветочная тропинка",
+    hero:"rabbit.png",
+    size:11,
+    task:"Собери цветы по порядку: красный, жёлтый, синий. Затем возвращайся домой!",
+    goal:"🏡",
+    goalImage:"house.png",
+    items:["🌹","🌻","🪻"],
+    ordered:true
+  },
+
+  {
+    name:"Математическое путешествие",
+    hero:"fox.png",
+    size:11,
+    task:"Собери цифры от 1 до 5 по порядку и найди домик!",
+    goal:"🏡",
+    goalImage:"house.png",
+    items:["1","2","3","4","5"],
+    ordered:true
+  },
+
+  {
+    name:"Потерянные буквы",
+    hero:"squirrel.png",
+    size:11,
+    task:"Найди буквы К, О, Т по порядку. Собери слово КОТ и возвращайся домой!",
+    goal:"🏡",
+    goalImage:"house.png",
+    items:["К","О","Т"],
+    ordered:true
+  },
+
+  {
+    name:"Звёздный лес",
+    hero:"bear.png",
+    size:13,
+    task:"Собери пять золотых звёздочек и найди волшебный домик!",
+    goal:"🏡",
+    goalImage:"house.png",
+    items:["⭐","⭐","⭐","⭐","⭐"],
+    ordered:false
+  },
+
+  {
+    name:"Главное сокровище академии",
+    hero:"owl.png.png",
+    size:13,
+    task:"Найди два ключика и три звёздочки. Открой волшебные ворота и доберись до сундука знаний!",
+    goal:"🧰",
+    items:["🔑","🔑","⭐","⭐","⭐"],
+    ordered:false,
+    gate:true
+  }
+
 ];
 
+
+// ИЗОБРАЖЕНИЯ ПРЕДМЕТОВ
+
+const itemImages = {
+  "🍄":"mushroom.png"
+};
+
+
+// СОСТОЯНИЕ ИГРЫ
+
 let current = 0;
+let map = [];
 let x = 1;
 let y = 1;
-let score = 0;
+
+let end = {x:1,y:1};
+let objects = [];
+let visited = new Set();
+
+let bridgeCell = null;
+let gateCell = null;
+let riverColumn = null;
+
+let hintCell = null;
 let completed = false;
+let active = false;
+
+let savedLayout = null;
+
+const storageKey = "forest-maze-progress-v2";
+
+let passed = loadProgress();
+
+
+// ОЗВУЧКА
+
+const audioEnabled = false;
+
+const player = document.getElementById("voice");
+
+function playVoice(file) {
+
+  if (!audioEnabled) return;
+
+  player.pause();
+
+  player.src = "audio/" + file + ".mp3.m4a";
+
+  player.play().catch(() => {});
+
+}
+
+function repeatTask() {
+
+  playVoice("maze-task-" + (current + 1));
+
+}
+
+
+// СОХРАНЕНИЕ ДОСТИЖЕНИЙ
+
+function loadProgress() {
+
+  try {
+
+    const data = JSON.parse(
+      localStorage.getItem(storageKey) || "[]"
+    );
+
+    if (!Array.isArray(data)) return [];
+
+    return [...new Set(data.filter(
+      n => Number.isInteger(n) && n >= 0 && n < 10
+    ))];
+
+  } catch {
+
+    return [];
+
+  }
+
+}
+
+function saveProgress() {
+
+  try {
+
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify(passed)
+    );
+
+  } catch {}
+
+}
+
+
+// ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+
+function el(id) {
+
+  return document.getElementById(id);
+
+}
+
+function key(px,py) {
+
+  return px + "," + py;
+
+}
+
+function same(a,b) {
+
+  return a && b &&
+    a.x === b.x && a.y === b.y;
+
+}
+
+function shuffle(array) {
+
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [result[i],result[j]] =
+      [result[j],result[i]];
+
+  }
+
+  return result;
+
+}
+
+function makeImage(file,alt) {
+
+  const img = document.createElement("img");
+
+  img.src = "images/" + file;
+  img.alt = alt;
+
+  return img;
+
+}
+
+function addToken(parent,token) {
+
+  if (itemImages[token]) {
+
+    parent.appendChild(
+      makeImage(itemImages[token],token)
+    );
+
+  } else {
+
+    const span = document.createElement("span");
+
+    span.textContent = token;
+
+    if (/^[1-5]$/.test(token)) {
+
+      span.className = "number-token";
+
+    }
+
+    if (/^[КОТ]$/.test(token)) {
+
+      span.className = "letter-token";
+
+    }
+
+    parent.appendChild(span);
+
+  }
+
+}
+
+
+// МЕНЮ УРОВНЕЙ
+
+function showMenu() {
+
+  active = false;
+
+  player.pause();
+
+  el("menu").hidden = false;
+  el("playing").hidden = true;
+  el("finish").hidden = true;
+
+  const grid = el("levelGrid");
+
+  grid.innerHTML = "";
+
+  levels.forEach((level,index) => {
+
+    const card = document.createElement("button");
+
+    card.className = "level-card";
+
+    const number = document.createElement("div");
+
+    number.className = "level-number";
+
+    number.textContent = "Уровень " + (index + 1);
+
+    card.appendChild(number);
+
+    card.appendChild(
+      makeImage(level.hero,level.name)
+    );
+
+    const title = document.createElement("h3");
+
+    title.textContent = level.name;
+
+    card.appendChild(title);
+
+    const star = document.createElement("div");
+
+    star.className = "level-star";
+
+    star.textContent =
+      passed.includes(index) ? "★" : "☆";
+
+    card.appendChild(star);
+
+    card.onclick = () => startLevel(index);
+
+    grid.appendChild(card);
+
+  });
+
+  el("menuScore").textContent =
+    "Золотые звёздочки: " + passed.length + " из 10";
+
+  el("menuProgress").style.width =
+    passed.length * 10 + "%";
+
+  el("menu").scrollIntoView({
+    block:"start",
+    behavior:"auto"
+  });
+
+}
+
+
+// СОЗДАНИЕ ЛАБИРИНТА
+
+function generateMaze(size) {
+
+  const grid = Array.from(
+    {length:size},
+    () => Array(size).fill("#")
+  );
+
+  const stack = [{x:1,y:1}];
+
+  grid[1][1] = ".";
+
+  while (stack.length) {
+
+    const p = stack[stack.length - 1];
+
+    const directions = shuffle([
+      [2,0],[-2,0],[0,2],[0,-2]
+    ]);
+
+    let moved = false;
+
+    for (const [dx,dy] of directions) {
+
+      const nx = p.x + dx;
+      const ny = p.y + dy;
+
+      if (
+        nx > 0 && nx < size - 1 &&
+        ny > 0 && ny < size - 1 &&
+        grid[ny][nx] === "#"
+      ) {
+
+        grid[p.y + dy/2][p.x + dx/2] = ".";
+        grid[ny][nx] = ".";
+
+        stack.push({x:nx,y:ny});
+
+        moved = true;
+
+        break;
+
+      }
+
+    }
+
+    if (!moved) stack.pop();
+
+  }
+
+  return grid;
+
+}
+
+
+// ПОИСК ДОСТУПНОГО МАРШРУТА
+
+function findPath(start,target,blockGate=false) {
+
+  const queue = [{
+    x:start.x,
+    y:start.y,
+    path:[start]
+  }];
+
+  const seen = new Set([
+    key(start.x,start.y)
+  ]);
+
+  for (let i = 0; i < queue.length; i++) {
+
+    const p = queue[i];
+
+    if (same(p,target)) return p.path;
+
+    for (const [dx,dy] of [
+      [1,0],[-1,0],[0,1],[0,-1]
+    ]) {
+
+      const nx = p.x + dx;
+      const ny = p.y + dy;
+
+      const k = key(nx,ny);
+
+      if (map[ny]?.[nx] !== ".") continue;
+
+      if (seen.has(k)) continue;
+
+      if (
+        blockGate &&
+        same({x:nx,y:ny},gateCell)
+      ) continue;
+
+      seen.add(k);
+
+      queue.push({
+
+        x:nx,
+        y:ny,
+        path:[...p.path,{x:nx,y:ny}]
+
+      });
+
+    }
+
+  }
+
+  return [];
+
+}
+
+function getOpenCells() {
+
+  const cells = [];
+
+  map.forEach((row,py) => {
+
+    row.forEach((cell,px) => {
+
+      if (cell === ".") {
+
+        cells.push({x:px,y:py});
+
+      }
+
+    });
+
+  });
+
+  return cells;
+
+}
+
+
+// ОСОБЫЙ ЛАБИРИНТ С РЕЧКОЙ
+
+function createRiver(size) {
+
+  riverColumn = Math.floor(size/2);
+
+  const crossingRows = [];
+
+  for (let py = 1; py < size - 1; py++) {
+
+    if (map[py][riverColumn] === ".") {
+
+      crossingRows.push(py);
+
+    }
+
+  }
+
+  if (!crossingRows.length) return false;
+
+  const row = crossingRows[
+    Math.floor(Math.random() * crossingRows.length)
+  ];
+
+  for (let py = 0; py < size; py++) {
+
+    map[py][riverColumn] = "#";
+
+  }
+
+  map[row][riverColumn] = ".";
+
+  bridgeCell = {x:riverColumn,y:row};
+
+  return findPath({x:1,y:1},end).length > 0;
+
+}
+
+
+// РАЗМЕЩЕНИЕ ПРЕДМЕТОВ
+
+function placeObjects(level) {
+
+  let available = getOpenCells().filter(p =>
+
+    !same(p,{x:1,y:1}) &&
+    !same(p,end) &&
+    !same(p,bridgeCell) &&
+    !same(p,gateCell)
+
+  );
+
+  if (gateCell) {
+
+    available = available.filter(p =>
+
+      findPath({x:1,y:1},p,true).length > 0
+
+    );
+
+  }
+
+  available = shuffle(available);
+
+  objects = level.items.map((token,index) => ({
+
+    ...available[index],
+    token:token,
+    index:index,
+    collected:false
+
+  }));
+
+}
+
+
+// ПОДГОТОВКА УРОВНЯ
+
+function prepareLevel() {
+
+  const level = levels[current];
+
+  let valid = false;
+
+  do {
+
+    map = generateMaze(level.size);
+
+    end = {
+      x:level.size - 2,
+      y:level.size - 2
+    };
+
+    bridgeCell = null;
+    gateCell = null;
+    riverColumn = null;
+
+    valid = true;
+
+    if (level.bridge) {
+
+      valid = createRiver(level.size);
+
+    }
+
+  } while (!valid);
+
+  if (level.gate) {
+
+    const route = findPath({x:1,y:1},end);
+
+    gateCell = route[route.length - 2];
+
+  }
+
+  placeObjects(level);
+
+  savedLayout = JSON.stringify({
+
+    map:map,
+    end:end,
+    objects:objects,
+    bridgeCell:bridgeCell,
+    gateCell:gateCell,
+    riverColumn:riverColumn
+
+  });
+
+}
+
+
+// ЗАПУСК ПРИКЛЮЧЕНИЯ
+
+function startLevel(index) {
+
+  current = index;
+
+  prepareLevel();
+
+  el("menu").hidden = true;
+  el("finish").hidden = true;
+  el("playing").hidden = false;
+
+  el("soundButton").hidden = !audioEnabled;
+
+  restartLevel();
+
+  el("playing").scrollIntoView({
+    block:"start",
+    behavior:"auto"
+  });
+
+  repeatTask();
+
+}
+
+
+// НАЧАТЬ УРОВЕНЬ ЗАНОВО
+
+function restartLevel() {
+
+  const layout = JSON.parse(savedLayout);
+
+  map = layout.map;
+  end = layout.end;
+  objects = layout.objects;
+  bridgeCell = layout.bridgeCell;
+  gateCell = layout.gateCell;
+  riverColumn = layout.riverColumn;
+
+  x = 1;
+  y = 1;
+
+  visited = new Set([key(x,y)]);
+
+  hintCell = null;
+  completed = false;
+  active = true;
+
+  const level = levels[current];
+
+  el("levelNumber").textContent =
+    "Приключение " + (current + 1) + " из 10";
+
+  el("levelTitle").textContent = level.name;
+
+  el("hero").src = "images/" + level.hero;
+
+  el("task").textContent = level.task;
+
+  el("next").hidden = true;
+
+  el("tools").hidden = false;
+
+  el("reward").textContent = "";
+
+  setMessage("Выбирай правильную тропинку!");
+
+  draw();
+
+  updateCollection();
+
+}
+
+
+// ОТРИСОВКА ЛАБИРИНТА
 
 function draw() {
- const level = levels[current];
- document.getElementById("level").textContent =
-   "Лабиринт " + (current+1) + " из " + levels.length;
- document.getElementById("task").textContent =
-   level.animal + " " + level.name + " " + level.goal;
 
- const maze = document.getElementById("maze");
- maze.innerHTML = "";
+  const level = levels[current];
 
- level.map.forEach((row, rowIndex) => {
-   row.split("").forEach((cell, colIndex) => {
-     const div = document.createElement("div");
-     div.className = "cell";
+  const maze = el("maze");
 
-     if (cell === "#") {
-       div.classList.add("wall");
-     } else if (rowIndex === y && colIndex === x) {
-       div.classList.add("player");
-       div.textContent = level.animal;
-     } else if (rowIndex === level.end[1] && colIndex === level.end[0]) {
-       div.classList.add("finish");
-       div.textContent = level.goal;
-     } else {
-       div.textContent = "🌿";
-     }
-     maze.appendChild(div);
-   });
- });
+  maze.innerHTML = "";
+
+  maze.style.gridTemplateColumns =
+    "repeat(" + level.size + ",minmax(0,1fr))";
+
+  map.forEach((row,py) => {
+
+    row.forEach((cell,px) => {
+
+      const div = document.createElement("div");
+
+      div.className = "cell";
+
+      const position = {x:px,y:py};
+
+      if (cell === "#") {
+
+        div.classList.add("wall");
+
+        const decoration =
+          ["🌲","🌳","🌿","🌲","🌳","🌼"];
+
+        if (px === riverColumn) {
+
+          div.classList.add("water");
+
+          div.textContent = "💧";
+
+        } else {
+
+          const span = document.createElement("span");
+
+          span.textContent =
+            decoration[(px * 7 + py * 3) % decoration.length];
+
+          div.appendChild(span);
+
+        }
+
+      } else {
+
+        div.classList.add("path");
+
+        if (visited.has(key(px,py))) {
+
+          div.classList.add("trail");
+
+        }
+
+        if (same(position,bridgeCell)) {
+
+          div.classList.add("bridge");
+
+        }
+
+        const object = objects.find(o =>
+
+          !o.collected && same(o,position)
+
+        );
+
+        if (px === x && py === y) {
+
+          div.classList.add("player");
+
+          div.appendChild(
+            makeImage(level.hero,level.name)
+          );
+
+        } else if (
+          same(position,gateCell) &&
+          !allCollected()
+        ) {
+
+          div.textContent = "🔒";
+
+        } else if (same(position,end)) {
+
+          div.classList.add("goal");
+
+          if (level.goalImage) {
+
+            div.appendChild(
+              makeImage(level.goalImage,"Домик")
+            );
+
+          } else {
+
+            addToken(div,level.goal);
+
+          }
+
+        } else if (object) {
+
+          addToken(div,object.token);
+
+        } else if (visited.has(key(px,py))) {
+
+          const footprint = document.createElement("span");
+
+          footprint.className = "footprint";
+
+          footprint.textContent = "🐾";
+
+          div.appendChild(footprint);
+
+        }
+
+        if (same(position,hintCell)) {
+
+          div.classList.add("hint");
+
+        }
+
+        div.onclick = () => {
+
+          const dx = px - x;
+          const dy = py - y;
+
+          if (Math.abs(dx) + Math.abs(dy) === 1) {
+
+            move(dx,dy);
+
+          }
+
+        };
+
+      }
+
+      maze.appendChild(div);
+
+    });
+
+  });
+
 }
+
+
+// СБОР ПРЕДМЕТОВ
+
+function allCollected() {
+
+  return objects.every(o => o.collected);
+
+}
+
+function updateCollection() {
+
+  const area = el("collection");
+
+  area.innerHTML = "";
+
+  objects.forEach(object => {
+
+    const item = document.createElement("div");
+
+    item.className = "collect-item";
+
+    if (object.collected) {
+
+      item.classList.add("collected");
+
+    }
+
+    addToken(item,object.token);
+
+    area.appendChild(item);
+
+  });
+
+  const count = objects.filter(o => o.collected).length;
+
+  if (objects.length) {
+
+    el("collectionText").textContent =
+      "Собрано: " + count + " из " + objects.length;
+
+  } else {
+
+    el("collectionText").textContent =
+      "Найди дорогу к цели!";
+
+  }
+
+}
+
+function collectObject() {
+
+  const object = objects.find(o =>
+
+    !o.collected && o.x === x && o.y === y
+
+  );
+
+  if (!object) return;
+
+  if (levels[current].ordered) {
+
+    const next = objects.find(o => !o.collected);
+
+    if (object.index !== next.index) {
+
+      setMessage(
+        "Сначала найди " + next.token + "!",
+        "#b36b28"
+      );
+
+      return;
+
+    }
+
+  }
+
+  object.collected = true;
+
+  updateCollection();
+
+  if (allCollected()) {
+
+    setMessage(
+      "🌟 Молодец! Всё собрано! Теперь отправляйся к цели.",
+      "#32853d"
+    );
+
+  } else {
+
+    setMessage(
+      "🌟 Замечательно! Продолжай путешествие!",
+      "#32853d"
+    );
+
+  }
+
+  playVoice("maze-collect");
+
+}
+
+
+// ДВИЖЕНИЕ ГЕРОЯ
 
 function move(dx,dy) {
- if (completed) return;
- const nx = x + dx;
- const ny = y + dy;
- const level = levels[current];
 
- if (ny < 0 || ny >= level.map.length ||
-     nx < 0 || nx >= level.map[ny].length ||
-     level.map[ny][nx] === "#") {
-   return;
- }
+  if (!active || completed) return;
 
- x = nx;
- y = ny;
- draw();
+  const nx = x + dx;
+  const ny = y + dy;
 
- if (x === level.end[0] && y === level.end[1]) {
-   completed = true;
-   score++;
-   document.getElementById("message").textContent =
-     "Ура! Ты нашёл правильную дорогу! ⭐";
-   document.getElementById("score").textContent =
-     "Звёздочки: " + score + " ⭐";
-   document.getElementById("next").style.display = "inline-block";
-   document.getElementById("next").textContent =
-     current === levels.length - 1 ? "Посмотреть результат 🌟" :
-     "Следующий лабиринт ➜";
- }
+  if (map[ny]?.[nx] !== ".") {
+
+    setMessage(
+      "Здесь нет тропинки. Выбери другое направление.",
+      "#926020"
+    );
+
+    return;
+
+  }
+
+  if (
+    same({x:nx,y:ny},gateCell) &&
+    !allCollected()
+  ) {
+
+    setMessage(
+      "Ворота закрыты! Сначала собери все сокровища.",
+      "#926020"
+    );
+
+    return;
+
+  }
+
+  x = nx;
+  y = ny;
+
+  hintCell = null;
+
+  visited.add(key(x,y));
+
+  setMessage("Продолжай путешествие!");
+
+  collectObject();
+
+  draw();
+
+  if (x === end.x && y === end.y) {
+
+    if (allCollected()) {
+
+      completeLevel();
+
+    } else {
+
+      setMessage(
+        "Ты нашёл цель! Но сначала собери все предметы.",
+        "#b36b28"
+      );
+
+    }
+
+  }
+
 }
 
-document.addEventListener("keydown", function(event) {
- const keys = {
-   ArrowUp:[0,-1],
-   ArrowDown:[0,1],
-   ArrowLeft:[-1,0],
-   ArrowRight:[1,0]
- };
- if (keys[event.key]) {
-   event.preventDefault();
-   move(keys[event.key][0],keys[event.key][1]);
- }
+
+// УПРАВЛЕНИЕ КЛАВИАТУРОЙ
+
+document.addEventListener("keydown",event => {
+
+  if (!active || completed) return;
+
+  const keys = {
+
+    ArrowUp:[0,-1],
+    ArrowDown:[0,1],
+    ArrowLeft:[-1,0],
+    ArrowRight:[1,0]
+
+  };
+
+  if (keys[event.key]) {
+
+    event.preventDefault();
+
+    move(...keys[event.key]);
+
+  }
+
 });
 
+
+// ПОДСКАЗКА
+
+function showHint() {
+
+  if (!active || completed) return;
+
+  const start = {x:x,y:y};
+
+  const remaining = objects.filter(o => !o.collected);
+
+  let route = [];
+
+  if (remaining.length) {
+
+    if (levels[current].ordered) {
+
+      route = findPath(
+        start,
+        remaining[0],
+        !allCollected()
+      );
+
+    } else {
+
+      const routes = remaining.map(o =>
+
+        findPath(start,o,!allCollected())
+
+      ).filter(p => p.length > 0);
+
+      routes.sort((a,b) => a.length - b.length);
+
+      route = routes[0] || [];
+
+    }
+
+  } else {
+
+    route = findPath(start,end);
+
+  }
+
+  if (route.length > 1) {
+
+    hintCell = route[1];
+
+    setMessage(
+      "💡 Посмотри на золотую клеточку!",
+      "#a67413"
+    );
+
+    draw();
+
+  }
+
+}
+
+
+// СООБЩЕНИЯ
+
+function setMessage(text,color="#477b67") {
+
+  el("message").textContent = text;
+
+  el("message").style.color = color;
+
+}
+
+
+// ЗАВЕРШЕНИЕ УРОВНЯ
+
+function completeLevel() {
+
+  if (completed) return;
+
+  completed = true;
+  active = false;
+
+  if (!passed.includes(current)) {
+
+    passed.push(current);
+
+    saveProgress();
+
+  }
+
+  setMessage(
+    "🌟 Ура! Ты справился с приключением!",
+    "#32853d"
+  );
+
+  el("reward").textContent =
+    "⭐ Золотая звёздочка получена!";
+
+  el("tools").hidden = true;
+
+  el("next").hidden = false;
+
+  el("next").textContent =
+    passed.length === levels.length
+    ? "🏆 Получить награду"
+    : "Следующее приключение ➜";
+
+  celebrate(35);
+
+  playVoice("maze-praise");
+
+}
+
+
+// СЛЕДУЮЩЕЕ ПРИКЛЮЧЕНИЕ
+
 function nextLevel() {
- if (current < levels.length - 1) {
-   current++;
-   x = 1;
-   y = 1;
-   completed = false;
-   document.getElementById("message").textContent =
-     "Найди дорогу к цели!";
-   document.getElementById("next").style.display = "none";
-   draw();
- } else {
-   document.querySelector(".card").innerHTML =
-     "<div style='font-size:70px'>🏆</div>" +
-     "<h2>Все лабиринты пройдены!</h2>" +
-     "<p style='font-size:24px'>Ты собрал(а) " + score +
-     " звёздочки из 3! ⭐</p>" +
-     "<button onclick='restart()'>Играть ещё раз</button>";
- }
+
+  if (!completed) return;
+
+  if (passed.length === levels.length) {
+
+    finishGame();
+
+    return;
+
+  }
+
+  for (let offset = 1; offset <= levels.length; offset++) {
+
+    const index = (current + offset) % levels.length;
+
+    if (!passed.includes(index)) {
+
+      startLevel(index);
+
+      return;
+
+    }
+
+  }
+
 }
 
-function restart() {
- current = 0;
- x = 1;
- y = 1;
- score = 0;
- completed = false;
- document.querySelector(".card").innerHTML =
-   "<div class='info' id='level'></div>" +
-   "<div class='info' id='task'></div>" +
-   "<div id='maze'></div>" +
-   "<div class='controls'>" +
-   "<span></span><button onclick='move(0,-1)'>⬆️</button><span></span>" +
-   "<button onclick='move(-1,0)'>⬅️</button>" +
-   "<button onclick='move(0,1)'>⬇️</button>" +
-   "<button onclick='move(1,0)'>➡️</button></div>" +
-   "<div id='message'>Найди дорогу к цели!</div>" +
-   "<div class='info' id='score'>Звёздочки: 0 ⭐</div>" +
-   "<button id='next' onclick='nextLevel()' style='display:none'>Следующий лабиринт</button>";
- draw();
+
+// ПРАЗДНИЧНЫЙ ФИНАЛ
+
+function finishGame() {
+
+  active = false;
+
+  el("playing").hidden = true;
+  el("menu").hidden = true;
+  el("finish").hidden = false;
+
+  celebrate(90);
+
+  playVoice("maze-finish");
+
+  el("finish").scrollIntoView({
+    block:"start",
+    behavior:"auto"
+  });
+
 }
 
-draw();
-document.getElementById("score").textContent = "Звёздочки: 0 ⭐";
+
+// СБРОС ДОСТИЖЕНИЙ
+
+function clearProgress() {
+
+  if (!confirm(
+    "Начать все приключения заново? Собранные звёздочки будут удалены."
+  )) return;
+
+  passed = [];
+
+  saveProgress();
+
+  showMenu();
+
+}
+
+
+// КОНФЕТТИ
+
+function celebrate(count) {
+
+  if (window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches) return;
+
+  const colors = [
+
+    "#ffce43",
+    "#f58ab2",
+    "#8fd66b",
+    "#78baff",
+    "#b893f0"
+
+  ];
+
+  for (let i = 0; i < count; i++) {
+
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+
+    piece.style.left =
+      Math.random() * 100 + "vw";
+
+    piece.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.animationDelay =
+      Math.random() * 1.5 + "s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(),5000);
+
+  }
+
+}
+
+
+// ОТКРЫВАЕМ МЕНЮ
+
+showMenu();
+
 </script>
+
 </body>
 </html>
