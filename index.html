@@ -2,121 +2,591 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Сказочный мир — учимся вместе</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Учимся вместе — Лесная академия знаний</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #42634d;
+  background: linear-gradient(135deg,#fff9e9,#edf8e8,#eaf5ff);
+}
+
+header {
+  position: relative;
+  text-align: center;
+  padding: 45px 20px 35px;
+  background:
+    linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.90)),
+    url("images/forest-background.png") center/cover no-repeat,
+    linear-gradient(135deg,#e1f4d4,#fff2ce,#d9efff);
+}
+
+.brand {
+  color: #b38a36;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+header h1 {
+  font-size: 46px;
+  color: #397b42;
+  margin: 18px 0;
+}
+
+header p {
+  font-size: 23px;
+  color: #806b99;
+  line-height: 1.5;
+}
+
+.heroes {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 25px auto;
+}
+
+.heroes img {
+  width: 180px;
+  height: 190px;
+  object-fit: contain;
+  transition: transform .3s;
+}
+
+.heroes img:hover {
+  transform: translateY(-8px);
+}
+
+nav {
+  background: #ffffff;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 4px 15px #42634d12;
+}
+
+nav a {
+  display: inline-block;
+  margin: 6px 15px;
+  color: #477b67;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+nav a:hover {
+  color: #b38a36;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+h2 {
+  text-align: center;
+  color: #477b67;
+  font-size: 30px;
+  line-height: 1.4;
+}
+
+.intro {
+  background: #ffffff;
+  border-radius: 30px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 5px 20px #42634d12;
+}
+
+.intro p {
+  font-size: 19px;
+  line-height: 1.8;
+  color: #55665a;
+}
+
+.section-title {
+  margin: 35px 0 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: white;
+  padding: 25px;
+  border: 2px solid #e3eedb;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 6px 18px #42634d12;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px #42634d22;
+}
+
+.card img {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+}
+
+.card h3 {
+  color: #477b67;
+  font-size: 25px;
+  margin: 18px 0 8px;
+}
+
+.card p {
+  color: #55665a;
+  font-size: 18px;
+  line-height: 1.7;
+  flex-grow: 1;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 25px;
+  margin: 10px 0;
+  background: linear-gradient(120deg,#d9efc8,#bfe3be);
+  color: #376b49;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+
+.button:hover {
+  background: #b4dda9;
+  transform: scale(1.03);
+}
+
+.note {
+  margin-top: 30px;
+  padding: 30px;
+  background: linear-gradient(135deg,#eff8df,#fff4d8);
+  border: 2px solid #e0ebc9;
+  border-radius: 30px;
+  text-align: center;
+}
+
+.note p {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.little-friends {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.little-friends img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.achievements {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.achievement {
+  background: rgba(255,255,255,.85);
+  border-radius: 20px;
+  padding: 20px 10px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.achievement span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.contact {
+  background: linear-gradient(135deg,#e4f2ff,#f0e9fa);
+  border-radius: 30px;
+  padding: 30px;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.contact img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+
+.contact p {
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.experience {
+  display: inline-block;
+  background: white;
+  color: #477b67;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+footer {
+  padding: 30px 15px;
+  background: #477b67;
+  color: white;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+footer strong {
+  font-size: 22px;
+}
+
+@media(max-width:850px) {
+
+  header h1 {
+    font-size: 36px;
+  }
+
+  .heroes img {
+    width: 140px;
+    height: 150px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .achievements {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:550px) {
+
+  header {
+    padding: 30px 10px;
+  }
+
+  header h1 {
+    font-size: 30px;
+  }
+
+  header p {
+    font-size: 18px;
+  }
+
+  .brand {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  .heroes {
+    gap: 5px;
+  }
+
+  .heroes img {
+    width: 29%;
+    height: auto;
+  }
+
+  nav a {
+    font-size: 15px;
+    margin: 8px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-size: 25px;
+  }
+
+  .intro,
+  .note,
+  .contact {
+    padding: 20px;
+  }
+
+  .little-friends img {
+    width: 115px;
+    height: 115px;
+  }
+
+}
+
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>🏰 Сказочный мир знаний ✨</h1>
-    <p>Учимся, играем, открываем новое вместе!</p>
-    <p>🦊 🦉 🐻 Добро пожаловать в нашу сказку! 🐰 🦋</p>
-  </header>
+<header>
 
-  <nav>
-    <a href="index.html">Главная</a>
-    <a href="world.html">Наш мир</a>
-    <a href="games.html">Игры и задания</a>
-    <a href="parents.html">Родителям</a>
-  </nav>
+  <div class="brand">Учимся вместе</div>
 
-  <main class="container">
+  <h1>Лесная академия знаний</h1>
 
-    <section class="intro">
-      <div class="emoji">🌈 📚 ⭐</div>
-      <h2>Добро пожаловать!</h2>
+  <p>
+    Большие открытия для маленьких исследователей!
+  </p>
 
-      <p>
-        Здесь начинается удивительное путешествие в мир знаний!
-        Вместе с весёлыми сказочными героями дети знакомятся
-        с буквами и цифрами, учатся читать, писать и считать.
-      </p>
+  <div class="heroes">
 
-      <p>
-        Мы верим, что учёба может быть интересной,
-        увлекательной и радостной!
-      </p>
-    </section>
+    <img src="images/fox.png"
+         alt="Лисёнок">
 
-    <h2>🌸 Открой для себя наш мир!</h2>
+    <img src="images/owl.png.png"
+         alt="Сова-профессор">
 
-    <section class="cards">
+    <img src="images/bear.png"
+         alt="Медвежонок">
 
-      <div class="card">
-        <div class="emoji">🦉</div>
-        <h3>Мир знаний</h3>
-        <p>
-          Подготовка к школе, обучение грамоте,
-          математика и развитие мышления.
-        </p>
-        <a class="button" href="world.html">Путешествовать</a>
-      </div>
+  </div>
 
-      <div class="card">
-        <div class="emoji">🦊</div>
-        <h3>Игры и задания</h3>
-        <p>
-          Загадки, раскраски, лабиринты,
-          весёлые упражнения и головоломки.
-        </p>
-        <a class="button" href="games.html">Играть</a>
-      </div>
+  <a class="button" href="games.html">
+    🌿 Начать путешествие
+  </a>
 
-      <div class="card">
-        <div class="emoji">🐻</div>
-        <h3>Родителям</h3>
-        <p>
-          Информация о занятиях, подготовке
-          к школе и помощи ученикам начальных классов.
-        </p>
-        <a class="button" href="parents.html">Узнать больше</a>
-      </div>
+</header>
 
-    </section>
+<nav>
 
-    <section class="note">
-      <div class="emoji">🦋 🌷 🦋</div>
-      <h2>Наши маленькие открытия</h2>
+  <a href="index.html">🏡 Главная</a>
 
-      <p>
-        Каждая новая буква, решённая задачка
-        и самостоятельно выполненное задание —
-        это маленькая победа!
-      </p>
+  <a href="world.html">🌳 Наш мир</a>
 
-      <p>
-        В нашем сказочном мире мы учимся
-        с интересом, терпением и хорошим настроением.
-      </p>
-    </section>
+  <a href="games.html">🎠 Игры и задания</a>
 
-    <section class="contact">
-      <div class="emoji">💌</div>
-      <h2>Приглашаю в мир знаний!</h2>
+  <a href="parents.html">💌 Родителям</a>
+
+</nav>
+
+<main class="container">
+
+  <section class="intro">
+
+    <h2>Добро пожаловать в сказочный мир!</h2>
+
+    <p>
+      Здесь начинается удивительное путешествие
+      в страну знаний!
+    </p>
+
+    <p>
+      Вместе с мудрой Совой, любознательным
+      Лисёнком, добрым Медвежонком и их друзьями
+      мы будем знакомиться с буквами и цифрами,
+      учиться читать, писать, считать,
+      фантазировать и открывать новое.
+    </p>
+
+    <p>
+      <strong>
+        Мы верим, что учёба может быть
+        интересной, увлекательной и радостной!
+      </strong>
+    </p>
+
+  </section>
+
+  <h2 class="section-title">
+    🌸 Открой для себя наш мир!
+  </h2>
+
+  <section class="cards">
+
+    <div class="card">
+
+      <img src="images/owl.png.png"
+           alt="Сова-профессор">
+
+      <h3>Мир знаний</h3>
 
       <p>
-        Подготовка дошкольников к школе
-        и помощь ученикам 1–4 классов.
+        Вместе с Совой-профессором учимся
+        читать, писать и считать,
+        развиваем внимание, память и мышление.
       </p>
 
-      <p>
-        Более 15 лет опыта индивидуальных занятий.
-      </p>
-
-      <a class="phone" href="tel:+79362435866">
-        +7 936 243-58-66
+      <a class="button" href="world.html">
+        Путешествовать 🌿
       </a>
-    </section>
 
-  </main>
+    </div>
 
-  <footer>
-    <p>🌟 Сказочный мир — учимся вместе с удовольствием! 🌟</p>
-  </footer>
+    <div class="card">
+
+      <img src="images/fox.png"
+           alt="Лисёнок">
+
+      <h3>Игры и задания</h3>
+
+      <p>
+        Лисёнок приглашает отгадывать загадки,
+        проходить лабиринты, раскрашивать
+        картинки и собирать звёздочки!
+      </p>
+
+      <a class="button" href="games.html">
+        Играть ⭐
+      </a>
+
+    </div>
+
+    <div class="card">
+
+      <img src="images/bear.png"
+           alt="Медвежонок">
+
+      <h3>Родителям</h3>
+
+      <p>
+        Знакомимся с программой занятий,
+        подготовкой к школе и помощью
+        ученикам начальных классов.
+      </p>
+
+      <a class="button" href="parents.html">
+        Узнать больше 🌷
+      </a>
+
+    </div>
+
+  </section>
+
+  <section class="note">
+
+    <div class="little-friends">
+
+      <img src="images/rabbit.png"
+           alt="Зайчик">
+
+      <img src="images/squirrel.png"
+           alt="Белочка">
+
+    </div>
+
+    <h2>Наши маленькие открытия</h2>
+
+    <p>
+      Каждая новая буква, решённая задачка
+      и самостоятельно выполненное задание —
+      это маленькая победа!
+    </p>
+
+    <div class="achievements">
+
+      <div class="achievement">
+        <span>📚</span>
+        Учимся читать
+      </div>
+
+      <div class="achievement">
+        <span>🔢</span>
+        Учимся считать
+      </div>
+
+      <div class="achievement">
+        <span>🧩</span>
+        Развиваем мышление
+      </div>
+
+      <div class="achievement">
+        <span>🎨</span>
+        Раскрываем творчество
+      </div>
+
+    </div>
+
+    <p>
+      Учимся с удовольствием,
+      растём с уверенностью!
+    </p>
+
+  </section>
+
+  <section class="contact">
+
+    <img src="images/owl.png.png"
+         alt="Сова-профессор">
+
+    <h2>Приглашаю в мир знаний!</h2>
+
+    <p>
+      Подготовка дошкольников к школе
+      и помощь ученикам 1–4 классов.
+    </p>
+
+    <p>
+      Индивидуальный подход,
+      увлекательные задания
+      и поддержка на пути к новым знаниям.
+    </p>
+
+    <div class="experience">
+      ⭐ Более 15 лет педагогического опыта
+    </div>
+
+    <p>
+      <a class="button" href="parents.html">
+        💌 Подробнее о занятиях
+      </a>
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <strong>Учимся вместе</strong>
+
+  <p>
+    Лесная академия знаний
+  </p>
+
+  <p>
+    🌿 Учимся, играем, открываем новое вместе! 🌿
+  </p>
+
+</footer>
 
 </body>
 </html>
-
