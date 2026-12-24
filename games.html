@@ -4,267 +4,871 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Игровая страна — Сказочный мир</title>
+
+<title>Игровая страна — Лесная академия знаний</title>
+
 <style>
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  color: #55416c;
-  background: #fff9f0;
+  color: #42634d;
+  background: linear-gradient(135deg,#fff9e9,#edf8e8,#eaf5ff);
 }
+
 header {
   text-align: center;
-  padding: 45px 15px;
-  background: linear-gradient(120deg,#fbd2e5,#d9d2ff,#c9edff);
+  padding: 45px 20px 35px;
+  background:
+    linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.90)),
+    url("images/forest-background.png") center/cover no-repeat,
+    linear-gradient(135deg,#e1f4d4,#fff2ce,#d9efff);
 }
-header h1 { font-size: 40px; margin: 10px; }
-header p { font-size: 18px; }
+
+.brand {
+  color: #b38a36;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+header h1 {
+  font-size: 46px;
+  color: #397b42;
+  margin: 18px 0;
+}
+
+header p {
+  font-size: 23px;
+  color: #806b99;
+  line-height: 1.5;
+}
+
+.heroes {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 25px auto;
+}
+
+.heroes img {
+  width: 180px;
+  height: 190px;
+  object-fit: contain;
+  transition: transform .3s;
+}
+
+.heroes img:hover {
+  transform: translateY(-8px);
+}
+
 nav {
   background: white;
-  padding: 16px;
+  padding: 18px;
   text-align: center;
-  box-shadow: 0 3px 12px #ddd;
+  box-shadow: 0 4px 15px #42634d12;
 }
+
 nav a {
   display: inline-block;
-  margin: 7px 12px;
-  color: #8056a5;
+  margin: 6px 15px;
+  color: #477b67;
   text-decoration: none;
   font-weight: bold;
+  font-size: 17px;
 }
-main { max-width: 1050px; margin: auto; padding: 25px; }
-h2 { text-align: center; color: #8757a7; }
+
+nav a:hover,
+nav a.active {
+  color: #b38a36;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+h2 {
+  text-align: center;
+  color: #477b67;
+  font-size: 30px;
+  line-height: 1.4;
+}
+
 .intro {
   background: white;
-  border-radius: 25px;
-  padding: 25px;
+  border-radius: 30px;
+  padding: 30px;
   text-align: center;
-  line-height: 1.7;
-  box-shadow: 0 4px 15px #eadff0;
+  box-shadow: 0 5px 20px #42634d12;
 }
+
+.intro p {
+  font-size: 19px;
+  line-height: 1.8;
+  color: #55665a;
+}
+
+.section-title {
+  margin: 40px 0 25px;
+}
+
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-  margin-top: 25px;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 22px;
 }
+
 .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background: white;
-  border-radius: 22px;
-  padding: 25px;
+  padding: 24px 18px;
+  border: 2px solid #e3eedb;
+  border-radius: 28px;
   text-align: center;
-  box-shadow: 0 4px 15px #eadff0;
+  box-shadow: 0 6px 18px #42634d12;
+  transition: transform .3s, box-shadow .3s;
 }
-.emoji { font-size: 55px; }
-.card h3 { color: #8757a7; }
-.card p { line-height: 1.6; }
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px #42634d22;
+  border-color: #b9dca7;
+}
+
+.card img {
+  width: 180px;
+  height: 185px;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform .3s;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card h3 {
+  color: #477b67;
+  font-size: 23px;
+  line-height: 1.4;
+  margin: 18px 0 8px;
+}
+
+.card p {
+  color: #55665a;
+  font-size: 17px;
+  line-height: 1.7;
+  flex-grow: 1;
+}
+
+.category {
+  display: inline-block;
+  padding: 6px 13px;
+  margin-top: 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.math {
+  background: #e6f3df;
+  color: #477b67;
+}
+
+.letters {
+  background: #e6efff;
+  color: #52779c;
+}
+
+.logic {
+  background: #fff1d2;
+  color: #98732c;
+}
+
+.creative {
+  background: #f3e7fa;
+  color: #8965a2;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 25px;
+  margin: 12px 0 0;
+  background: linear-gradient(120deg,#d9efc8,#bfe3be);
+  color: #376b49;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+
+.button:hover {
+  background: #b4dda9;
+  transform: scale(1.03);
+}
+
+a:focus-visible {
+  outline: 3px solid #b38a36;
+  outline-offset: 4px;
+}
+
+.note {
+  margin-top: 35px;
+  padding: 30px;
+  background: linear-gradient(135deg,#eff8df,#fff4d8);
+  border: 2px solid #e0ebc9;
+  border-radius: 30px;
+  text-align: center;
+}
+
+.note p {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.little-friends {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.little-friends img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
 footer {
-  background: #72558c;
+  padding: 30px 15px;
+  background: #477b67;
   color: white;
   text-align: center;
-  padding: 25px;
+  font-size: 17px;
+  line-height: 1.6;
 }
+
+footer strong {
+  font-size: 22px;
+}
+
+footer a {
+  color: white;
+}
+
+@media(max-width:1050px) {
+
+  .cards {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+}
+
+@media(max-width:800px) {
+
+  header h1 {
+    font-size: 36px;
+  }
+
+  .heroes img {
+    width: 140px;
+    height: 150px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+}
+
+@media(max-width:550px) {
+
+  header {
+    padding: 30px 10px;
+  }
+
+  header h1 {
+    font-size: 30px;
+  }
+
+  header p {
+    font-size: 18px;
+  }
+
+  .brand {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  .heroes {
+    gap: 5px;
+  }
+
+  .heroes img {
+    width: 29%;
+    height: auto;
+  }
+
+  nav a {
+    font-size: 15px;
+    margin: 8px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-size: 25px;
+  }
+
+  .intro,
+  .note {
+    padding: 20px;
+  }
+
+  .little-friends img {
+    width: 115px;
+    height: 115px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
-  <div style="font-size:60px">🦊 🦉 🐰</div>
-  <h1>🎠 Игровая страна</h1>
-  <p>Здесь живут загадки, весёлые задания и маленькие открытия!</p>
+
+  <div class="brand">Учимся вместе</div>
+
+  <h1>Игровая страна</h1>
+
+  <p>
+    Волшебные приключения
+    в Лесной академии знаний!
+  </p>
+
+  <div class="heroes">
+
+    <img src="images/fox.png"
+         alt="Лисёнок">
+
+    <img src="images/owl.png.png"
+         alt="Сова-профессор">
+
+    <img src="images/bear.png"
+         alt="Медвежонок">
+
+  </div>
+
+  <a class="button" href="#games">
+    🌿 Выбрать игру
+  </a>
+
 </header>
 
 <nav>
+
   <a href="index.html">🏡 Главная</a>
+
   <a href="world.html">🌳 Наш мир</a>
-  <a href="games.html">🎠 Игры</a>
+
+  <a href="games.html"
+     class="active"
+     aria-current="page">
+    🎠 Игры и задания
+  </a>
+
   <a href="parents.html">💌 Родителям</a>
+
 </nav>
 
-<main>
-  <div class="intro">
+<main class="container">
+
+  <section class="intro">
+
     <h2>Добро пожаловать в игровую страну!</h2>
+
     <p>
-      Наши сказочные друзья приготовили для вас
-      интересные задания. Здесь можно фантазировать,
-      разгадывать загадки, рисовать и узнавать новое!
+      Наши лесные друзья приготовили для тебя
+      удивительные приключения,
+      весёлые загадки и интересные задания!
     </p>
-    <div style="font-size:55px">🌈 ⭐ 🧩 ⭐ 🌈</div>
-  </div>
 
-  <h2>Наши развлечения</h2>
+    <p>
+      Здесь ты сможешь изучать буквы и цифры,
+      решать задачки, проходить лабиринты,
+      раскрашивать картинки
+      и собирать золотые звёздочки.
+    </p>
 
-  <div class="cards">
-    <div class="card">
- 
-<img src="images/fox.png"
-     alt="Лисёнок"
-     style="width:130px; height:130px; object-fit:contain;">
+    <p>
+      <strong>
+        Выбирай любимую игру
+        и отправляйся навстречу открытиям!
+      </strong>
+    </p>
 
-<h3>Загадки Лисёнка</h3>
+  </section>
 
-  <p>Отгадываем загадки, выбираем ответы и собираем звёздочки!</p>
-  <a href="riddles.html" style="
-    display:inline-block;
-    margin-top:12px;
-    padding:12px 22px;
-    background:#d9eedf;
-    color:#477b67;
-    border-radius:25px;
-    text-decoration:none;
-    font-weight:bold;">
-    Начать игру 🌟
-  </a>
-</div>
-<div class="card">
-  <div class="emoji">🦉</div>
-  <h3>Математическая полянка</h3>
-  <p>Считаем яблоки, цветочки, бабочек и учимся узнавать цифры от 1 до 5!</p>
-  <a href="math-game.html" style="display:inline-block; padding:12px 22px; margin-top:12px; background:#d9eedf; color:#477b67; border-radius:25px; text-decoration:none; font-weight:bold;">
-    Начать игру 🌸
-  </a>
-</div>
+  <h2 class="section-title" id="games">
+    🌸 Выбери своё приключение!
+  </h2>
 
-<div class="card">
-  <div class="emoji">🦉</div>
-  <h3>Буквенная полянка</h3>
-  <p>Изучаем русский алфавит, ищем буквы и подбираем первые буквы к картинкам!</p>
-  <a href="alphabet-game.html" style="display:inline-block; padding:12px 22px; margin-top:12px; background:#d9eedf; color:#477b67; border-radius:25px; text-decoration:none; font-weight:bold;">
-    Начать игру 🌸
-  </a>
-</div>
-<div class="card">
-  <div class="emoji">🐿️</div>
-  <h3>Собери слово</h3>
-  <p>Помогаем лесным зверятам собирать слова из русских букв!</p>
-  <a href="word-game.html" style="display:inline-block; padding:12px 22px; margin-top:12px; background:#d9eedf; color:#477b67; border-radius:25px; text-decoration:none; font-weight:bold;">
-    Начать игру 🌟
-  </a>
-</div>
+  <section class="cards">
 
-<div class="card">
-  <img src="images/bear.png"
-       alt="Медвежонок"
-       style="width:130px; height:130px; object-fit:contain;">
-
-  <h3>Математика</h3>
-
-  <p>Путешествуем по волшебному лесу, учимся считать, сравниваем числа, решаем задачки и собираем золотые звёздочки!</p>
-
-  <button onclick="window.location.href='forest-math.html'"
-    style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
-    Играть 🌿
-  </button>
-</div>
-
-
-    
-<div class="card">
-  <img src="images/owl.png.png"
-       alt="Сова-профессор"
-       style="width:130px; height:130px; object-fit:contain;">
-
-  <h3>Буквы и слова</h3>
-
-  <p>Путешествуем по волшебному лесу, изучаем звуки, делим слова на слоги, определяем ударение и собираем золотые звёздочки!</p>
-
-  <button onclick="window.location.href='letters-words.html'"
-    style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
-    Играть 🌿
-  </button>
-</div>
-
+    <!-- ИГРА 1 -->
 
     <div class="card">
-  <div class="emoji">🐰</div>
-  <h3>Лабиринт лесных зверят</h3>
-  <p>Помогаем зайчику, лисёнку и медвежонку найти дорогу к цели!</p>
-  <button onclick="window.location.href='maze-game.html'" style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
-  Начать игру 🌿
-</button>
-</div>
 
+      <img src="images/fox.png"
+           alt="Лисёнок">
 
-<div class="card">
-  <div class="emoji">🦊</div>
-  <h3>Лесная логика</h3>
-  <p>Находим лишнее, продолжаем ряды и решаем весёлые задачки!</p>
-  <button onclick="window.location.href='logic-game.html'" style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
-    Играть 🌿
-  </button>
-</div>
+      <span class="category logic">
+        Внимание и мышление
+      </span>
 
+      <h3>Загадки Лисёнка</h3>
 
-<div class="card">
-  <div class="emoji">🦉</div>
-  <h3>Волшебная полянка памяти</h3>
-  <p>Запоминаем картинки, тренируем внимание и зрительную память!</p>
-  <button onclick="window.location.href='memory-game.html'" style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
-    Играть 🌿
-  </button>
-</div>
+      <p>
+        Отгадываем весёлые загадки в стихах,
+        выбираем правильные картинки
+        и собираем золотые звёздочки!
+      </p>
 
-<div class="card">
-  <div class="emoji">🎨</div>
-  <h3>Волшебная мастерская раскрасок</h3>
-  <p>Выбирай картинки, раскрашивай мышкой и распечатывай свои работы!</p>
-  <button onclick="window.location.href='coloring.html'" style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
-    Открыть раскраски 🌿
-  </button>
-</div>
+      <a class="button" href="riddles.html">
+        Играть 🌿
+      </a>
 
-<div class="card">
-  <div class="emoji">🍎</div>
-  <h3>Помоги Лисёнку собрать яблоки</h3>
-  <p>Учимся считать от 1 до 5, знакомимся с цифрами и тренируем внимание!</p>
-  <button onclick="window.location.href='apple-game.html'" style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
-    Играть 🍏
-  </button>
-</div>
+    </div>
 
-<div class="card">
-  <div class="emoji">🌼</div>
-  <h3>Математическая полянка</h3>
-  <p>Отправляемся в волшебный лес вместе с Лисёнком, Совушкой и Медвежонком! Считаем, сравниваем и выполняем интересные задания.</p>
-  <button onclick="window.location.href='math-meadow.html'" style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
-    Играть 🌿
-  </button>
-</div>
+    <!-- ИГРА 2 -->
 
-<div class="card">
-  <div class="emoji">🏡</div>
-  <h3>Домики для цифр</h3>
-  <p>Помогаем Совушке расселить лесных зверят по домикам! Учимся считать от 1 до 10.</p>
-  <button onclick="window.location.href='number-houses.html'" style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
-    Играть 🏡
-  </button>
-</div>
-<div class="card">
-  <div class="emoji">🔢</div>
-  <h3>Волшебный мир цифр</h3>
-  <p>Знакомимся с цифрами от 0 до 10, слушаем их названия, считаем предметы и учимся писать цифры!</p>
-  <button onclick="window.location.href='numbers-world.html'" style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
-    Изучать цифры 🌈
-  </button>
-</div>
-<div class="card">
-  <div class="emoji">⚖️</div>
-  <h3>Где больше, где меньше?</h3>
-  <p>Сравниваем яблоки, грибочки, цветы и учимся понимать, где больше, меньше или поровну!</p>
-  <button onclick="window.location.href='more-less.html'" style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
+    <div class="card">
 
-    Играть 🌿
-  </button>
-</div>
+      <img src="images/owl.png.png"
+           alt="Сова-профессор">
 
-  </div>
+      <span class="category math">
+        Математика
+      </span>
+
+      <h3>Математическая полянка</h3>
+
+      <p>
+        Считаем яблоки, цветочки и бабочек.
+        Знакомимся с цифрами от 1 до 5!
+      </p>
+
+      <a class="button" href="math-game.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 3 -->
+
+    <div class="card">
+
+      <img src="images/owl.png.png"
+           alt="Сова-профессор">
+
+      <span class="category letters">
+        Грамота
+      </span>
+
+      <h3>Буквенная полянка</h3>
+
+      <p>
+        Изучаем русский алфавит,
+        узнаём буквы и подбираем
+        первые буквы к картинкам.
+      </p>
+
+      <a class="button" href="alphabet-game.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 4 -->
+
+    <div class="card">
+
+      <img src="images/squirrel.png"
+           alt="Белочка">
+
+      <span class="category letters">
+        Грамота
+      </span>
+
+      <h3>Собери слово</h3>
+
+      <p>
+        Помогаем Белочке и лесным друзьям
+        собирать слова из русских букв.
+      </p>
+
+      <a class="button" href="word-game.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 5 -->
+
+    <div class="card">
+
+      <img src="images/bear.png"
+           alt="Медвежонок">
+
+      <span class="category math">
+        Математика
+      </span>
+
+      <h3>Математика</h3>
+
+      <p>
+        Путешествуем по волшебному лесу,
+        считаем, сравниваем числа,
+        решаем задачки и собираем звёздочки!
+      </p>
+
+      <a class="button" href="forest-math.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 6 -->
+
+    <div class="card">
+
+      <img src="images/owl.png.png"
+           alt="Сова-профессор">
+
+      <span class="category letters">
+        Грамота
+      </span>
+
+      <h3>Буквы и слова</h3>
+
+      <p>
+        Изучаем звуки, делим слова на слоги,
+        определяем ударение
+        и собираем золотые звёздочки!
+      </p>
+
+      <a class="button" href="letters-words.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 7 -->
+
+    <div class="card">
+
+      <img src="images/rabbit.png"
+           alt="Зайчик">
+
+      <span class="category logic">
+        Внимание и логика
+      </span>
+
+      <h3>Лабиринт лесных зверят</h3>
+
+      <p>
+        Помогаем Зайчику, Лисёнку
+        и Медвежонку найти правильную
+        дорогу к цели.
+      </p>
+
+      <a class="button" href="maze-game.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 8 -->
+
+    <div class="card">
+
+      <img src="images/fox.png"
+           alt="Лисёнок">
+
+      <span class="category logic">
+        Логика
+      </span>
+
+      <h3>Лесная логика</h3>
+
+      <p>
+        Находим лишние предметы,
+        продолжаем закономерности
+        и решаем весёлые головоломки.
+      </p>
+
+      <a class="button" href="logic-game.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 9 -->
+
+    <div class="card">
+
+      <img src="images/squirrel.png"
+           alt="Белочка">
+
+      <span class="category logic">
+        Память и внимание
+      </span>
+
+      <h3>Волшебная полянка памяти</h3>
+
+      <p>
+        Вместе с Белочкой запоминаем картинки,
+        тренируем внимание
+        и зрительную память.
+      </p>
+
+      <a class="button" href="memory-game.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 10 -->
+
+    <div class="card">
+
+      <img src="images/rabbit.png"
+           alt="Зайчик">
+
+      <span class="category creative">
+        Творчество
+      </span>
+
+      <h3>Волшебная мастерская раскрасок</h3>
+
+      <p>
+        Выбираем любимые картинки,
+        раскрашиваем их
+        и распечатываем свои работы.
+      </p>
+
+      <a class="button" href="coloring.html">
+        Раскрашивать 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 11 -->
+
+    <div class="card">
+
+      <img src="images/apple.png"
+           alt="Красное яблоко">
+
+      <span class="category math">
+        Математика
+      </span>
+
+      <h3>Помоги Лисёнку собрать яблоки</h3>
+
+      <p>
+        Собираем спелые яблочки,
+        учимся считать от 1 до 5
+        и тренируем внимание.
+      </p>
+
+      <a class="button" href="apple-game.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 12 -->
+
+    <div class="card">
+
+      <img src="images/mushroom.png"
+           alt="Лесной грибочек">
+
+      <span class="category math">
+        Математика
+      </span>
+
+      <h3>Математическая полянка</h3>
+
+      <p>
+        Отправляемся в волшебный лес,
+        считаем, сравниваем
+        и выполняем интересные задания.
+      </p>
+
+      <a class="button" href="math-meadow.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 13 -->
+
+    <div class="card">
+
+      <img src="images/house.png"
+           alt="Сказочный домик">
+
+      <span class="category math">
+        Математика
+      </span>
+
+      <h3>Домики для цифр</h3>
+
+      <p>
+        Помогаем Совушке расселить
+        лесных зверят по домикам.
+        Учимся считать от 1 до 10.
+      </p>
+
+      <a class="button" href="number-houses.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 14 -->
+
+    <div class="card">
+
+      <img src="images/bear.png"
+           alt="Медвежонок">
+
+      <span class="category math">
+        Математика
+      </span>
+
+      <h3>Волшебный мир цифр</h3>
+
+      <p>
+        Знакомимся с цифрами от 0 до 10,
+        слушаем их названия,
+        считаем предметы и учимся писать цифры.
+      </p>
+
+      <a class="button" href="numbers-world.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+    <!-- ИГРА 15 -->
+
+    <div class="card">
+
+      <img src="images/pear.png"
+           alt="Спелая груша">
+
+      <span class="category math">
+        Математика
+      </span>
+
+      <h3>Где больше, где меньше?</h3>
+
+      <p>
+        Сравниваем яблоки, грибочки и цветы.
+        Учимся понимать,
+        где больше, меньше или поровну.
+      </p>
+
+      <a class="button" href="more-less.html">
+        Играть 🌿
+      </a>
+
+    </div>
+
+  </section>
+
+  <section class="note">
+
+    <div class="little-friends">
+
+      <img src="images/rabbit.png"
+           alt="Зайчик">
+
+      <img src="images/squirrel.png"
+           alt="Белочка">
+
+    </div>
+
+    <h2>Каждая игра — маленькое открытие!</h2>
+
+    <p>
+      Не бойся ошибаться,
+      пробуй снова,
+      узнавай новое
+      и радуйся своим успехам!
+    </p>
+
+    <p>
+      <strong>
+        Наши лесные друзья желают тебе
+        интересных приключений
+        и замечательного настроения!
+      </strong>
+    </p>
+
+    <a class="button" href="#games">
+      ⭐ Выбрать другую игру
+    </a>
+
+  </section>
+
 </main>
 
 <footer>
-  <div style="font-size:35px">🦊 🦉 🌸</div>
-  <p>Сказочный мир — учимся играя!</p>
-  <a href="index.html" style="color:white">Вернуться на главную</a>
+
+  <strong>Учимся вместе</strong>
+
+  <p>Лесная академия знаний</p>
+
+  <p>
+    🌿 Учимся, играем,
+    открываем новое вместе! 🌿
+  </p>
+
+  <a href="index.html">
+    Вернуться на главную
+  </a>
+
 </footer>
 
 </body>
