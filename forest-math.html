@@ -1,0 +1,882 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Лесная школа математики</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #355b38;
+  background: linear-gradient(135deg,
+    #c5edb5, #fff4bf, #cceeff);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px;
+  background: #fffffff5;
+  border-radius: 35px;
+  box-shadow: 0 8px 30px #477b6740;
+}
+
+.academy {
+  color: #b17a25;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+h1 {
+  font-size: 36px;
+  color: #39813d;
+  margin: 12px 0;
+}
+
+.subtitle {
+  font-size: 21px;
+  color: #78619c;
+}
+
+.heroes {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.heroes img {
+  width: 140px;
+  height: 155px;
+  object-fit: contain;
+}
+
+.progress {
+  height: 18px;
+  background: #e2efd9;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 22px 0 10px;
+}
+
+#bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg,
+    #a9df58, #43ad60);
+  transition: width .4s;
+}
+
+#counter {
+  font-size: 18px;
+  color: #64834e;
+  margin-bottom: 12px;
+}
+
+#stars {
+  font-size: 30px;
+  color: #e9aa22;
+  min-height: 40px;
+  overflow-wrap: anywhere;
+}
+
+.task {
+  background: linear-gradient(145deg,
+    #f1fbe4, #fff9dc);
+  border: 2px solid #d5eabf;
+  border-radius: 28px;
+  padding: 22px;
+  min-height: 350px;
+}
+
+#speaker {
+  width: 100px;
+  height: 115px;
+  object-fit: contain;
+}
+
+#question {
+  font-size: 25px;
+  line-height: 1.4;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+#picture {
+  margin: 20px 0;
+}
+
+.objects {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.objects img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.number-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 65px;
+  height: 75px;
+  padding: 8px;
+  background: #ffffff;
+  border: 3px solid #b5dca0;
+  border-radius: 17px;
+  font-size: 38px;
+  font-weight: bold;
+  color: #477b67;
+}
+
+.missing {
+  background: #fff1bd;
+  border-color: #e7b956;
+  color: #b17a25;
+}
+
+.expression {
+  font-size: 46px;
+  font-weight: bold;
+  color: #477b67;
+  margin: 20px 0;
+}
+
+.comparison {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.group {
+  padding: 12px;
+  background: white;
+  border: 2px solid #b5dca0;
+  border-radius: 20px;
+}
+
+.group .objects img {
+  width: 65px;
+  height: 65px;
+}
+
+.answers {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.answer {
+  background: white;
+  border: 3px solid #b5dca0;
+  border-radius: 23px;
+  padding: 18px;
+  min-width: 95px;
+  min-height: 85px;
+  color: #426c40;
+  font-size: 36px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+
+.answer:hover:not(:disabled) {
+  transform: scale(1.05);
+  background: #e8f7da;
+}
+
+.answer.correct {
+  background: #c9f1bd;
+  border-color: #52b45e;
+}
+
+.answer.wrong {
+  background: #ffe4d7;
+  border-color: #efad8a;
+}
+
+.answer:disabled {
+  cursor: default;
+}
+
+.answer img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+#feedback {
+  min-height: 45px;
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 15px;
+  color: #498b43;
+}
+
+button.main, a.main {
+  display: inline-block;
+  background: linear-gradient(135deg,
+    #d7efbd, #bce3ba);
+  color: #386b43;
+  border: none;
+  border-radius: 25px;
+  padding: 15px 23px;
+  margin: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button.main:hover:not(:disabled),
+a.main:hover {
+  background: #b1dfa1;
+}
+
+button.main:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+#audioStatus {
+  font-size: 15px;
+  color: #8a795b;
+  min-height: 22px;
+  margin-top: 10px;
+}
+
+@media(max-width:600px) {
+
+  body {
+    padding: 8px;
+  }
+
+  .container {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .heroes {
+    gap: 5px;
+  }
+
+  .heroes img {
+    width: 29%;
+    height: 115px;
+  }
+
+  #question {
+    font-size: 21px;
+  }
+
+  .task {
+    padding: 12px;
+  }
+
+  .objects img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .group .objects img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .number {
+    min-width: 38px;
+    height: 55px;
+    font-size: 27px;
+  }
+
+  .number-row {
+    gap: 5px;
+  }
+
+  .answer {
+    min-width: 70px;
+    min-height: 65px;
+    font-size: 28px;
+    padding: 10px;
+  }
+
+  .answer img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .expression {
+    font-size: 36px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="academy">
+    ЛЕСНАЯ АКАДЕМИЯ ЗНАНИЙ
+  </div>
+
+  <h1>Лесная школа математики</h1>
+
+  <div class="subtitle">
+    Волшебное путешествие в страну чисел
+  </div>
+
+  <div class="heroes">
+    <img src="images/fox.png" alt="Лисёнок">
+    <img src="images/owl.png.png" alt="Сова-профессор">
+    <img src="images/bear.png" alt="Медвежонок">
+  </div>
+
+  <button class="main" onclick="greet()">
+    🔊 Поздороваться с друзьями
+  </button>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <div id="counter"></div>
+
+  <div id="stars"></div>
+
+  <div class="task">
+
+    <img id="speaker"
+         src="images/owl.png.png"
+         alt="Лесной герой">
+
+    <div id="question"></div>
+
+    <div id="picture"></div>
+
+    <div class="answers" id="answers"></div>
+
+    <div id="feedback" aria-live="polite"></div>
+
+  </div>
+
+  <button class="main" id="listen"
+          onclick="speakQuestion()">
+    🔊 Послушать задание
+  </button>
+
+  <button class="main" id="next"
+          onclick="nextTask()" disabled>
+    Следующее задание ➜
+  </button>
+
+  <button class="main" onclick="restart()">
+    🔄 Начать сначала
+  </button>
+
+  <a class="main" href="games.html">
+    🏡 Вернуться к играм
+  </a>
+
+  <div id="audioStatus" aria-live="polite"></div>
+
+</div>
+
+<script>
+
+// Озвучивание подключим после загрузки записей.
+
+const audioEnabled = false;
+
+const player = new Audio();
+
+function stopAudio() {
+  player.pause();
+  player.currentTime = 0;
+}
+
+function playAudio(file) {
+
+  stopAudio();
+
+  if (!audioEnabled) {
+    document.getElementById("audioStatus").textContent =
+      "Озвучивание будет добавлено позже.";
+    return;
+  }
+
+  document.getElementById("audioStatus").textContent = "";
+
+  player.src = "audio/" + file;
+
+  player.play().catch(() => {
+    document.getElementById("audioStatus").textContent =
+      "Не удалось воспроизвести запись: " + file;
+  });
+}
+
+function greet() {
+  playAudio("forest-math-hello.mp3");
+}
+
+// Наши лесные герои
+
+const owl = "owl.png.png";
+const fox = "fox.png";
+const bear = "bear.png";
+const rabbit = "rabbit.png";
+
+// Функция для создания картинок предметов
+
+function objects(file, count) {
+
+  let html = '<div class="objects">';
+
+  for (let i = 0; i < count; i++) {
+    html += '<img src="images/' + file +
+            '" alt="Предмет">';
+  }
+
+  return html + '</div>';
+}
+
+// Функция для создания числового ряда
+
+function numberRow(numbers) {
+
+  return '<div class="number-row">' +
+
+    numbers.map(n =>
+      '<div class="number ' +
+      (n === "?" ? "missing" : "") +
+      '">' + n + '</div>'
+    ).join("") +
+
+    '</div>';
+}
+
+// Все десять заданий
+
+const tasks = [
+
+  // Задание 1. Счёт предметов
+
+  {
+    hero: owl,
+    q: "Посчитай, сколько грибочков нашёл Медвежонок.",
+    picture: objects("mushroom.png", 5),
+    options: ["4", "5", "6"],
+    correct: 1
+  },
+
+  // Задание 2. Узнаём цифру
+
+  {
+    hero: fox,
+    q: "Посчитай яблоки и выбери нужную цифру.",
+    picture: objects("apple.png", 7),
+    options: ["7", "8", "9"],
+    correct: 0
+  },
+
+  // Задание 3. Числовой ряд
+
+  {
+    hero: rabbit,
+    q: "Какое число спряталось в числовом ряду?",
+    picture: numberRow([1, 2, 3, "?", 5, 6]),
+    options: ["3", "5", "4"],
+    correct: 2
+  },
+
+  // Задание 4. Соседи числа
+
+  {
+    hero: bear,
+    q: "Какое число стоит перед числом 8?",
+    picture: numberRow([6, "?", 8, 9]),
+    options: ["7", "9", "10"],
+    correct: 0
+  },
+
+  // Задание 5. Сравнение
+
+  {
+    hero: owl,
+    q: "Сравни количество яблок и груш. Выбери нужный знак.",
+
+    picture:
+      '<div class="comparison">' +
+        '<div class="group">' +
+          objects("apple.png", 4) +
+        '</div>' +
+        '<div class="number missing">?</div>' +
+        '<div class="group">' +
+          objects("pear.png", 6) +
+        '</div>' +
+      '</div>',
+
+    options: [">", "=", "<"],
+    correct: 2
+  },
+
+  // Задание 6. Состав числа
+
+  {
+    hero: fox,
+    q: "У Лисёнка три яблока. Сколько ещё нужно, чтобы стало пять?",
+
+    picture:
+      objects("apple.png", 3) +
+      '<div class="expression">3 + ? = 5</div>',
+
+    options: ["1", "2", "3"],
+    correct: 1
+  },
+
+  // Задание 7. Сложение
+
+  {
+    hero: bear,
+    q: "Посчитай, сколько всего грибочков.",
+
+    picture:
+      '<div class="comparison">' +
+        objects("mushroom.png", 4) +
+        '<div class="expression">+</div>' +
+        objects("mushroom.png", 2) +
+      '</div>' +
+      '<div class="expression">4 + 2 = ?</div>',
+
+    options: ["5", "7", "6"],
+    correct: 2
+  },
+
+  // Задание 8. Вычитание
+
+  {
+    hero: rabbit,
+    q: "Было шесть груш. Две груши съели. Сколько осталось?",
+
+    picture:
+      '<div class="objects">' +
+      '<img src="images/pear.png" alt="Груша">'.repeat(4) +
+      '<span style="position:relative;display:inline-block">' +
+        '<img src="images/pear.png" alt="Съеденная груша" style="opacity:.35">' +
+        '<span style="position:absolute;inset:0;display:grid;place-items:center;color:#c94c4c;font-size:65px">×</span>' +
+      '</span>'.repeat(1) +
+      '<span style="position:relative;display:inline-block">' +
+        '<img src="images/pear.png" alt="Съеденная груша" style="opacity:.35">' +
+        '<span style="position:absolute;inset:0;display:grid;place-items:center;color:#c94c4c;font-size:65px">×</span>' +
+      '</span>' +
+      '</div>' +
+      '<div class="expression">6 − 2 = ?</div>',
+
+    options: ["4", "3", "5"],
+    correct: 0
+  },
+
+  // Задание 9. Математическая задача
+
+  {
+    hero: owl,
+    q: "Медвежонок нашёл пять грибочков, а Лисёнок — ещё три. Сколько грибочков нашли друзья вместе?",
+
+    picture:
+      '<div class="comparison">' +
+        '<div class="group">' +
+          '<img src="images/bear.png" alt="Медвежонок" style="width:90px;height:100px;object-fit:contain">' +
+          objects("mushroom.png", 5) +
+        '</div>' +
+        '<div class="group">' +
+          '<img src="images/fox.png" alt="Лисёнок" style="width:90px;height:100px;object-fit:contain">' +
+          objects("mushroom.png", 3) +
+        '</div>' +
+      '</div>',
+
+    options: ["7", "8", "9"],
+    correct: 1
+  },
+
+  // Задание 10. Логика
+
+  {
+    hero: fox,
+    q: "Посмотри внимательно. Какая картинка должна быть следующей?",
+
+    picture:
+      '<div class="objects">' +
+        '<img src="images/apple.png" alt="Яблоко">' +
+        '<img src="images/pear.png" alt="Груша">' +
+        '<img src="images/mushroom.png" alt="Гриб">' +
+        '<img src="images/apple.png" alt="Яблоко">' +
+        '<img src="images/pear.png" alt="Груша">' +
+        '<div class="number missing">?</div>' +
+      '</div>',
+
+    options: [
+      {img:"pear.png", name:"Груша"},
+      {img:"apple.png", name:"Яблоко"},
+      {img:"mushroom.png", name:"Гриб"}
+    ],
+
+    correct: 2
+  }
+
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let finished = false;
+
+function speakQuestion() {
+
+  if (!finished) {
+    playAudio(
+      "forest-math-task-" +
+      (current + 1) + ".mp3"
+    );
+  }
+}
+
+function updateStars() {
+
+  document.getElementById("stars").textContent =
+    "★".repeat(score) +
+    "☆".repeat(tasks.length - score);
+
+  document.getElementById("bar").style.width =
+    (score / tasks.length * 100) + "%";
+}
+
+function showTask() {
+
+  stopAudio();
+
+  answered = false;
+  finished = false;
+
+  const task = tasks[current];
+
+  document.getElementById("counter").textContent =
+    "Задание " + (current + 1) +
+    " из " + tasks.length;
+
+  document.getElementById("speaker").src =
+    "images/" + task.hero;
+
+  document.getElementById("question").textContent =
+    task.q;
+
+  document.getElementById("picture").innerHTML =
+    task.picture || "";
+
+  document.getElementById("feedback").textContent = "";
+
+  document.getElementById("audioStatus").textContent = "";
+
+  document.getElementById("next").disabled = true;
+
+  document.getElementById("listen").disabled = false;
+
+  document.getElementById("next").textContent =
+    current === tasks.length - 1
+    ? "Получить награду 🏆"
+    : "Следующее задание ➜";
+
+  const area = document.getElementById("answers");
+
+  area.innerHTML = "";
+
+  task.options.forEach((option, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "answer";
+
+    if (typeof option === "object" && option.img) {
+
+      button.innerHTML =
+        '<img src="images/' + option.img +
+        '" alt="' + option.name + '">';
+
+    } else {
+
+      button.textContent = option;
+
+    }
+
+    button.onclick = () => checkAnswer(index, button);
+
+    area.appendChild(button);
+
+  });
+
+  updateStars();
+}
+
+function checkAnswer(index, button) {
+
+  if (answered || finished) return;
+
+  const task = tasks[current];
+
+  const feedback =
+    document.getElementById("feedback");
+
+  if (index === task.correct) {
+
+    answered = true;
+    score++;
+
+    button.classList.remove("wrong");
+    button.classList.add("correct");
+
+    feedback.textContent =
+      "Молодец! Совершенно верно! ⭐";
+
+    document.querySelectorAll(".answer").forEach(b => {
+      b.disabled = true;
+    });
+
+    document.getElementById("next").disabled = false;
+
+    updateStars();
+
+    if (audioEnabled) {
+      playAudio("forest-math-praise.mp3");
+    }
+
+  } else {
+
+    button.classList.add("wrong");
+
+    feedback.textContent =
+      "Не спеши! Посмотри внимательно и попробуй ещё раз!";
+
+    if (audioEnabled) {
+      playAudio("forest-math-retry.mp3");
+    }
+
+    setTimeout(() => {
+      button.classList.remove("wrong");
+    }, 700);
+
+  }
+}
+
+function nextTask() {
+
+  if (!answered || finished) return;
+
+  if (current < tasks.length - 1) {
+
+    current++;
+
+    showTask();
+
+    if (audioEnabled) {
+      speakQuestion();
+    }
+
+  } else {
+
+    finish();
+
+  }
+}
+
+function finish() {
+
+  stopAudio();
+
+  finished = true;
+
+  document.getElementById("bar").style.width =
+    "100%";
+
+  document.getElementById("counter").textContent =
+    "Все задания выполнены!";
+
+  document.getElementById("question").textContent =
+    "Поздравляем, юный математик!";
+
+  document.getElementById("picture").innerHTML =
+    '<img src="images/owl.png.png" alt="Сова-профессор" style="width:190px;height:200px;object-fit:contain">';
+
+  document.getElementById("answers").innerHTML = "";
+
+  document.getElementById("feedback").innerHTML =
+    '<div style="font-size:75px">🏆</div>' +
+    'Ты отлично справился со всеми заданиями!' +
+    '<br>Лесная академия гордится тобой!' +
+    '<br>Твои звёздочки: ' +
+    score + ' из ' + tasks.length + '!';
+
+  document.getElementById("next").disabled = true;
+
+  document.getElementById("listen").disabled = true;
+
+  if (audioEnabled) {
+    playAudio("forest-math-finish.mp3");
+  }
+}
+
+function restart() {
+
+  stopAudio();
+
+  current = 0;
+  score = 0;
+  answered = false;
+  finished = false;
+
+  showTask();
+
+  if (audioEnabled) {
+    speakQuestion();
+  }
+}
+
+showTask();
+
+</script>
+
+</body>
+</html>
