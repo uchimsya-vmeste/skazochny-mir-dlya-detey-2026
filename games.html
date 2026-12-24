@@ -138,11 +138,47 @@ footer {
   </a>
 </div>
 
-    <div class="card">
-      <div class="emoji">🔢</div>
-      <h3>Математика</h3>
-      <p>Знакомимся с числами и решаем интересные задачки.</p>
-    </div>
+// Озвучивание подключим после загрузки записей.
+
+const audioEnabled = true;
+
+const player = new Audio();
+
+function stopAudio() {
+  player.pause();
+  player.currentTime = 0;
+}
+
+function playAudio(file) {
+
+  stopAudio();
+
+  if (!audioEnabled) {
+    document.getElementById("audioStatus").textContent =
+      "Озвучивание будет добавлено позже.";
+    return;
+  }
+
+  document.getElementById("audioStatus").textContent = "";
+
+  player.src = "audio/" + file + ".m4a";
+
+  player.play().catch(() => {
+    document.getElementById("audioStatus").textContent =
+      "Не удалось воспроизвести запись: " + file;
+  });
+}
+
+function greet() {
+  playAudio("forest-math-hello.mp3");
+}
+
+// Наши лесные герои
+
+const owl = "owl.png.png";
+const fox = "fox.png";
+const bear = "bear.png";
+const rabbit = "rabbit.png";
 
     
 <div class="card">
