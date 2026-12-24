@@ -4,177 +4,1019 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Буквенная полянка</title>
+
+<title>Буквенная полянка — Лесная академия знаний</title>
+
+<link rel="icon" type="image/png" href="images/logo.png">
+
 <style>
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: linear-gradient(#e9f8ff, #f4ffe9);
-  color: #385b4b;
-  text-align: center;
+  color: #42634d;
+  background: linear-gradient(135deg,#fff9e9,#edf8e8,#eaf5ff);
 }
+
 header {
-  padding: 25px 15px;
-  background: #d7f0dc;
+  text-align: center;
+  padding: 30px 15px;
+  background:
+    linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.45)),
+    url("images/forest-background.png") center/cover no-repeat,
+    #e1f4d4;
 }
-h1 { color: #397b60; margin: 8px; }
-.container {
-  max-width: 850px;
-  margin: auto;
-  padding: 20px;
+
+.logo {
+  width: 140px;
+  max-width: 40%;
+  border-radius: 50%;
+  box-shadow: 0 5px 18px #42634d25;
 }
-.owl { font-size: 75px; }
-.card {
+
+.brand {
+  color: #925300;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 15px;
+  text-shadow: 0 0 5px white,0 0 10px white;
+}
+
+header h1 {
+  font-size: 42px;
+  color: #185c28;
+  font-weight: 800;
+  margin: 18px 0;
+  text-shadow: 0 0 5px white,0 0 10px white;
+}
+
+header p {
+  font-size: 23px;
+  color: #592780;
+  font-weight: bold;
+  line-height: 1.5;
+  text-shadow: 0 0 5px white,0 0 10px white;
+}
+
+nav {
   background: white;
-  border-radius: 25px;
-  padding: 25px 18px;
-  margin: 18px auto;
-  box-shadow: 0 5px 16px #b8d7c5;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 4px 15px #42634d12;
 }
-.question { font-size: 23px; margin: 15px; }
-.picture { font-size: 65px; margin: 15px; }
-.options {
+
+nav a {
+  display: inline-block;
+  margin: 6px 15px;
+  color: #477b67;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #b38a36;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px 15px;
+}
+
+.game {
+  background: white;
+  border: 3px solid #cce5b5;
+  border-radius: 35px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 8px 25px #42634d22;
+}
+
+.heroes {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 25px;
+}
+
+.heroes img {
+  width: 145px;
+  height: 155px;
+  max-width: 40%;
+  object-fit: contain;
+}
+
+.speech {
+  background: #fff4d8;
+  border: 2px solid #f0d58b;
+  border-radius: 22px;
+  padding: 15px;
+  margin: 15px auto;
+  font-size: 20px;
+  font-weight: bold;
+  color: #926020;
+  line-height: 1.5;
+}
+
+.progress {
+  height: 20px;
+  background: #e6efdc;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#85cf51,#35b86b);
+  transition: width .4s;
+}
+
+#number {
+  color: #9861ad;
+  font-size: 25px;
+}
+
+.stars {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 6px;
+  margin: 15px 0;
 }
-button {
-  border: 0;
-  border-radius: 18px;
-  padding: 13px 22px;
-  font-size: 23px;
-  background: #e2f2d9;
-  color: #38664e;
+
+.star {
+  font-size: 30px;
+  color: #d7dfd1;
+}
+
+.star.earned {
+  color: #ffbf00;
+  text-shadow: 0 2px 3px #dca53155;
+}
+
+#question {
+  color: #276b3b;
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+.meadow {
+  min-height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  margin: 20px 0;
+  border: 3px solid #b5d98b;
+  border-radius: 30px;
+  background:
+    linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.65)),
+    url("images/forest-background.png") center/cover no-repeat,
+    #e8f6d5;
+}
+
+.picture {
+  width: 220px;
+  height: 240px;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 3px #42634d25);
+  animation: appear .4s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.answers {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.answers button {
+  width: 105px;
+  height: 105px;
+  border: 3px solid transparent;
+  border-radius: 25px;
+  font-size: 55px;
+  font-weight: bold;
   cursor: pointer;
+  box-shadow: 0 5px 0 #00000018;
+  transition: transform .2s;
+}
+
+.answers button:nth-child(1) {
+  background: #ffd6d6;
+  color: #b64242;
+}
+
+.answers button:nth-child(2) {
+  background: #ffe8ad;
+  color: #a76b12;
+}
+
+.answers button:nth-child(3) {
+  background: #d5eaff;
+  color: #346fae;
+}
+
+.answers button:hover:not(:disabled) {
+  transform: translateY(-5px);
+}
+
+.answers button:disabled {
+  cursor: default;
+  opacity: .65;
+}
+
+.answers button.correct {
+  background: #b9ef99;
+  color: #246b27;
+  border-color: #49ae43;
+  opacity: 1;
+}
+
+.answers button.wrong {
+  background: #ffdada;
+  border-color: #e77b7b;
+  animation: shake .35s;
+}
+
+@keyframes shake {
+  0%,100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+#result {
+  min-height: 40px;
+  font-size: 23px;
   font-weight: bold;
+  line-height: 1.5;
 }
-button:hover { background: #c8e8bd; }
-.letter { min-width: 65px; }
-#feedback {
-  min-height: 35px;
-  font-size: 20px;
+
+#score {
+  font-size: 21px;
   font-weight: bold;
-  margin: 18px;
+  color: #a67413;
 }
-#next {
-  background: #ffdf9e;
-  display: none;
-  font-size: 18px;
-}
-.score { font-size: 18px; color: #64836d; }
-.back {
+
+.button,
+.next,
+.sound-button {
   display: inline-block;
-  margin: 20px;
-  color: #397b60;
-  text-decoration: none;
+  padding: 15px 28px;
+  margin: 10px;
+  border: 0;
+  border-radius: 30px;
+  background: linear-gradient(120deg,#d9efc8,#bfe3be);
+  color: #376b49;
+  font-size: 19px;
   font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
 }
+
+.button:hover,
+.next:hover {
+  background: #b4dda9;
+}
+
+.sound-button {
+  background: #e8ddff;
+  color: #7353a5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #926020;
+  outline-offset: 4px;
+}
+
+.finish {
+  padding: 25px 5px;
+}
+
+.finish h2 {
+  font-size: 36px;
+  color: #387c32;
+}
+
+.finish p {
+  font-size: 23px;
+  line-height: 1.6;
+}
+
+.trophy {
+  font-size: 95px;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 12px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 100;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  padding: 25px 15px;
+  background: #477b67;
+  color: white;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media(max-width:600px) {
+
+  header h1 {
+    font-size: 29px;
+  }
+
+  header p {
+    font-size: 18px;
+  }
+
+  .brand {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  nav a {
+    font-size: 15px;
+    margin: 8px;
+  }
+
+  .game {
+    padding: 15px;
+  }
+
+  .heroes img {
+    width: 110px;
+    height: 120px;
+  }
+
+  #question {
+    font-size: 22px;
+  }
+
+  .picture {
+    width: 170px;
+    height: 185px;
+  }
+
+  .meadow {
+    min-height: 210px;
+    padding: 15px;
+  }
+
+  .answers {
+    gap: 12px;
+  }
+
+  .answers button {
+    width: 75px;
+    height: 80px;
+    font-size: 40px;
+    border-radius: 20px;
+  }
+
+  .star {
+    font-size: 24px;
+  }
+
+  #result {
+    font-size: 19px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="owl">🦉</div>
-  <h1>Буквенная полянка</h1>
-  <p>Помоги Совушке собрать волшебные буквы!</p>
+
+  <img class="logo"
+       src="images/logo.png"
+       alt="Логотип Лесной академии знаний">
+
+  <div class="brand">Учимся вместе</div>
+
+  <h1>🌸 Буквенная полянка 🌸</h1>
+
+  <p>
+    Помоги Сове-профессору
+    собрать волшебные буквы!
+  </p>
+
 </header>
 
-<div class="container">
-  <div class="card">
-    <div class="score" id="progress">Задание 1 из 10</div>
-    <div class="question" id="question"></div>
-    <div class="picture" id="picture"></div>
-    <div class="options" id="options"></div>
-    <div id="feedback"></div>
-    <button id="next" onclick="nextQuestion()">Следующее задание ➜</button>
-    <div class="score" id="score">Звёздочки: 0 ⭐</div>
-  </div>
-  <a class="back" href="games.html">← Вернуться к играм</a>
-</div>
+<nav>
+
+  <a href="index.html">🏡 Главная</a>
+  <a href="world.html">🌳 Наш мир</a>
+  <a href="games.html">🎠 Игры и задания</a>
+  <a href="parents.html">💌 Родителям</a>
+
+</nav>
+
+<main class="container">
+
+  <section class="game">
+
+    <div class="heroes">
+
+      <img src="images/owl.png.png"
+           alt="Сова-профессор">
+
+      <img src="images/squirrel.png"
+           alt="Белочка">
+
+    </div>
+
+    <div id="welcome">
+
+      <div class="speech">
+        Привет! Добро пожаловать
+        на волшебную буквенную полянку!
+      </div>
+
+      <h2>Отправимся на поиски букв?</h2>
+
+      <p style="font-size:21px;line-height:1.6">
+        Рассматривай картинки,
+        называй предметы,
+        определяй первый звук
+        и выбирай нужную букву!
+      </p>
+
+      <p style="font-size:21px;line-height:1.6">
+        Выполни 10 заданий
+        и собери золотые звёздочки!
+      </p>
+
+      <button class="next" onclick="startGame()">
+        🌿 Начать игру
+      </button>
+
+    </div>
+
+    <div id="playing" hidden>
+
+      <div class="progress"
+           id="progress"
+           role="progressbar"
+           aria-label="Пройдено заданий"
+           aria-valuemin="0"
+           aria-valuemax="10"
+           aria-valuenow="0">
+
+        <div class="progress-fill"
+             id="progressFill"></div>
+
+      </div>
+
+      <h2 id="number"></h2>
+
+      <div class="stars" id="stars"></div>
+
+      <button class="sound-button"
+              id="soundButton"
+              onclick="repeatTask()"
+              hidden>
+        🔊 Послушать задание
+      </button>
+
+      <h3 id="question"></h3>
+
+      <div class="meadow">
+
+        <img class="picture"
+             id="picture"
+             alt="">
+
+      </div>
+
+      <div class="answers"
+           id="answers"></div>
+
+      <p id="result"
+         aria-live="polite"></p>
+
+      <p id="score"></p>
+
+      <button class="next"
+              id="next"
+              onclick="nextTask()"
+              hidden>
+        Следующее задание ➜
+      </button>
+
+    </div>
+
+    <div class="finish" id="finish" hidden>
+
+      <div class="trophy">🏆</div>
+
+      <h2>Ура! Ты справился!</h2>
+
+      <div class="stars"
+           id="finalStars"></div>
+
+      <p>
+        Ты собрал все 10 золотых звёздочек!
+      </p>
+
+      <p>
+        Сова-профессор и Белочка
+        очень рады твоим успехам!
+      </p>
+
+      <p>
+        Ты настоящий знаток букв!
+      </p>
+
+      <button class="next"
+              onclick="startGame()">
+        🔄 Играть ещё раз
+      </button>
+
+      <a class="button" href="games.html">
+        🎠 Выбрать другую игру
+      </a>
+
+    </div>
+
+  </section>
+
+  <p style="text-align:center">
+
+    <a class="button" href="games.html">
+      🌿 Вернуться к играм
+    </a>
+
+  </p>
+
+</main>
+
+<footer>
+
+  <strong>Учимся вместе</strong>
+
+  <p>Лесная академия знаний</p>
+
+  🌷 Учимся, играем и открываем новое вместе! 🌷
+
+</footer>
+
+<audio id="voice" preload="none"></audio>
 
 <script>
+
+const firstQuestion =
+  "Назови картинку. Какой звук слышишь в начале слова? Выбери букву.";
+
 const tasks = [
- {q:"Найди букву А",p:"🍉",a:"А",o:["А","О","У"]},
- {q:"С какой буквы начинается слово БЕЛКА?",p:"🐿️",a:"Б",o:["В","Б","Д"]},
- {q:"Найди первую букву слова ВОЛК",p:"🐺",a:"В",o:["В","Л","М"]},
- {q:"С какой буквы начинается слово ГРИБ?",p:"🍄",a:"Г",o:["К","Г","Р"]},
- {q:"Найди букву, с которой начинается слово ДОМ",p:"🏠",a:"Д",o:["Б","Д","Т"]},
- {q:"Какая буква первая в слове ЗАЯЦ?",p:"🐰",a:"З",o:["С","З","Ж"]},
- {q:"Найди первую букву слова КОТ",p:"🐱",a:"К",o:["К","Т","П"]},
- {q:"С какой буквы начинается слово ЛИСА?",p:"🦊",a:"Л",o:["М","Л","Н"]},
- {q:"Найди гласную букву",p:"🎵",a:"О",o:["Б","О","М"]},
- {q:"Найди согласную букву",p:"🌳",a:"М",o:["А","У","М"]}
+
+  {
+    question: firstQuestion,
+    image: "watermelon.png",
+    name: "Арбуз",
+    correct: "А",
+    options: ["А","О","У"],
+    explanation: "Арбуз — первый звук [а]. Буква А."
+  },
+
+  {
+    question: firstQuestion,
+    image: "squirrel.png",
+    name: "Белка",
+    correct: "Б",
+    options: ["В","Б","Д"],
+    explanation: "Белка — первый звук [б’]. Буква Б."
+  },
+
+  {
+    question: firstQuestion,
+    image: "mushroom.png",
+    name: "Гриб",
+    correct: "Г",
+    options: ["К","Г","Р"],
+    explanation: "Гриб — первый звук [г]. Буква Г."
+  },
+
+  {
+    question: firstQuestion,
+    image: "house.png",
+    name: "Дом",
+    correct: "Д",
+    options: ["Б","Т","Д"],
+    explanation: "Дом — первый звук [д]. Буква Д."
+  },
+
+  {
+    question: firstQuestion,
+    image: "rabbit.png",
+    name: "Заяц",
+    correct: "З",
+    options: ["З","С","Ж"],
+    explanation: "Заяц — первый звук [з]. Буква З."
+  },
+
+  {
+    question: firstQuestion,
+    image: "cat.png",
+    name: "Кот",
+    correct: "К",
+    options: ["П","Т","К"],
+    explanation: "Кот — первый звук [к]. Буква К."
+  },
+
+  {
+    question: firstQuestion,
+    image: "fox.png",
+    name: "Лиса",
+    correct: "Л",
+    options: ["М","Л","Н"],
+    explanation: "Лиса — первый звук [л’]. Буква Л."
+  },
+
+  {
+    question: firstQuestion,
+    image: "car.png",
+    name: "Машина",
+    correct: "М",
+    options: ["М","Н","Л"],
+    explanation: "Машина — первый звук [м]. Буква М."
+  },
+
+  {
+    question: "Найди букву, которая обозначает гласный звук.",
+    image: "owl.png.png",
+    name: "Сова-профессор",
+    correct: "У",
+    options: ["Б","У","М"],
+    explanation: "У — буква, обозначающая гласный звук [у]."
+  },
+
+  {
+    question: "Найди букву, которая обозначает согласный звук.",
+    image: "owl.png.png",
+    name: "Сова-профессор",
+    correct: "М",
+    options: ["А","М","О"],
+    explanation: "М — буква, обозначающая согласные звуки [м] и [м’]."
+  }
+
+];
+
+const praises = [
+
+  "🌟 Молодец!",
+  "🌟 Замечательно!",
+  "🌟 Умница!",
+  "🌟 Прекрасно!",
+  "🌟 Всё правильно!"
+
 ];
 
 let current = 0;
 let score = 0;
 let answered = false;
 
-function showQuestion() {
- const t = tasks[current];
- answered = false;
- document.getElementById("progress").textContent =
-   "Задание " + (current+1) + " из " + tasks.length;
- document.getElementById("question").textContent = t.q;
- document.getElementById("picture").textContent = t.p;
- document.getElementById("feedback").textContent = "";
- document.getElementById("next").style.display = "none";
- document.getElementById("options").innerHTML = "";
+// Озвучку включим после загрузки аудиофайлов.
 
- t.o.forEach(letter => {
-   const b = document.createElement("button");
-   b.className = "letter";
-   b.textContent = letter;
-   b.onclick = () => checkAnswer(letter);
-   document.getElementById("options").appendChild(b);
- });
+const audioEnabled = false;
+
+const player = document.getElementById("voice");
+
+function playVoice(file) {
+
+  if (!audioEnabled) return;
+
+  player.pause();
+
+  player.src = "audio/" + file + ".mp3.m4a";
+
+  player.play().catch(() => {});
+
 }
 
-function checkAnswer(letter) {
- if (answered) return;
- answered = true;
- if (letter === tasks[current].a) {
-   score++;
-   document.getElementById("feedback").textContent = "Правильно! Молодец! ⭐";
- } else {
-   document.getElementById("feedback").textContent =
-     "Попробуй ещё раз в следующий раз! Правильный ответ: " + tasks[current].a;
- }
- document.getElementById("score").textContent = "Звёздочки: " + score + " ⭐";
- document.getElementById("next").style.display = "inline-block";
- document.getElementById("next").textContent =
-   current === tasks.length - 1 ? "Посмотреть результат 🌟" : "Следующее задание ➜";
+function repeatTask() {
+
+  playVoice("alphabet-game-task-" + (current + 1));
+
 }
 
-function nextQuestion() {
- if (current < tasks.length - 1) {
-   current++;
-   showQuestion();
- } else {
-   document.querySelector(".card").innerHTML =
-    "<div class='owl'>🦉</div><h2>Путешествие завершено!</h2>" +
-    "<p style='font-size:24px'>Ты собрал(а) " + score +
-    " из " + tasks.length + " звёздочек! ⭐</p>" +
-    "<button onclick='restart()'>Играть ещё раз</button>";
- }
+function startGame() {
+
+  current = 0;
+  score = 0;
+  answered = false;
+
+  document.getElementById("welcome").hidden = true;
+  document.getElementById("finish").hidden = true;
+  document.getElementById("playing").hidden = false;
+
+  document.getElementById("soundButton").hidden =
+    !audioEnabled;
+
+  showTask();
+
 }
 
-function restart() {
- current = 0;
- score = 0;
- document.querySelector(".card").innerHTML =
-  "<div class='score' id='progress'></div>" +
-  "<div class='question' id='question'></div>" +
-  "<div class='picture' id='picture'></div>" +
-  "<div class='options' id='options'></div>" +
-  "<div id='feedback'></div>" +
-  "<button id='next' onclick='nextQuestion()'>Следующее задание ➜</button>" +
-  "<div class='score' id='score'>Звёздочки: 0 ⭐</div>";
- showQuestion();
+function updateProgress() {
+
+  const percent = score / tasks.length * 100;
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+
+  document.getElementById("progress").setAttribute(
+    "aria-valuenow", score
+  );
+
+  const stars = document.getElementById("stars");
+
+  stars.innerHTML = "";
+
+  for (let i = 0; i < tasks.length; i++) {
+
+    const star = document.createElement("span");
+
+    star.className =
+      i < score ? "star earned" : "star";
+
+    star.textContent =
+      i < score ? "★" : "☆";
+
+    stars.appendChild(star);
+
+  }
+
+  stars.setAttribute(
+    "aria-label",
+    "Собрано звёздочек: " + score
+  );
+
+  document.getElementById("score").textContent =
+    "Золотые звёздочки: " + score + " из " + tasks.length;
+
 }
-showQuestion();
+
+function showTask() {
+
+  answered = false;
+
+  const task = tasks[current];
+
+  document.getElementById("number").textContent =
+    "Задание " + (current + 1) + " из " + tasks.length;
+
+  document.getElementById("question").textContent =
+    task.question;
+
+  const picture = document.getElementById("picture");
+
+  picture.src = "images/" + task.image;
+  picture.alt = task.name;
+
+  picture.style.animation = "none";
+
+  void picture.offsetWidth;
+
+  picture.style.animation = "";
+
+  const result = document.getElementById("result");
+
+  result.textContent = "Выбери правильную букву!";
+  result.style.color = "#477b67";
+
+  const next = document.getElementById("next");
+
+  next.hidden = true;
+
+  next.textContent = "Следующее задание ➜";
+
+  const answers = document.getElementById("answers");
+
+  answers.innerHTML = "";
+
+  task.options.forEach(letter => {
+
+    const button = document.createElement("button");
+
+    button.textContent = letter;
+
+    button.onclick = () => checkAnswer(letter,button);
+
+    answers.appendChild(button);
+
+  });
+
+  updateProgress();
+
+  repeatTask();
+
+}
+
+function checkAnswer(letter,button) {
+
+  if (answered) return;
+
+  const task = tasks[current];
+
+  const result = document.getElementById("result");
+
+  if (letter === task.correct) {
+
+    answered = true;
+    score++;
+
+    button.classList.add("correct");
+
+    const praise =
+      praises[Math.floor(Math.random() * praises.length)];
+
+    result.textContent =
+      praise + " " + task.explanation;
+
+    result.style.color = "#32853d";
+
+    document.querySelectorAll(".answers button")
+      .forEach(btn => btn.disabled = true);
+
+    updateProgress();
+
+    playVoice("alphabet-game-praise");
+
+    const next = document.getElementById("next");
+
+    next.hidden = false;
+
+    if (current === tasks.length - 1) {
+
+      next.textContent = "🏆 Получить награду";
+
+    }
+
+  } else {
+
+    button.classList.add("wrong");
+
+    result.textContent =
+      "Попробуй ещё раз! Подумай внимательно.";
+
+    result.style.color = "#b36b28";
+
+    playVoice("alphabet-game-retry");
+
+    setTimeout(() => {
+
+      button.classList.remove("wrong");
+
+    },600);
+
+  }
+
+}
+
+function nextTask() {
+
+  if (!answered) return;
+
+  current++;
+
+  if (current < tasks.length) {
+
+    showTask();
+
+  } else {
+
+    finishGame();
+
+  }
+
+}
+
+function finishGame() {
+
+  document.getElementById("playing").hidden = true;
+  document.getElementById("finish").hidden = false;
+
+  const finalStars =
+    document.getElementById("finalStars");
+
+  finalStars.innerHTML = "";
+
+  for (let i = 0; i < score; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star earned";
+    star.textContent = "★";
+
+    finalStars.appendChild(star);
+
+  }
+
+  celebrate();
+
+  playVoice("alphabet-game-finish");
+
+}
+
+function celebrate() {
+
+  if (window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches) return;
+
+  const colors = [
+
+    "#ffce43",
+    "#f58ab2",
+    "#8fd66b",
+    "#78baff",
+    "#b893f0"
+
+  ];
+
+  for (let i = 0; i < 70; i++) {
+
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+
+    piece.style.left =
+      Math.random() * 100 + "vw";
+
+    piece.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.animationDelay =
+      Math.random() * 1.5 + "s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(),5000);
+
+  }
+
+}
+
 </script>
+
 </body>
 </html>
