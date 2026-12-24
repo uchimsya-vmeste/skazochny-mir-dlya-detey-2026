@@ -138,47 +138,21 @@ footer {
   </a>
 </div>
 
-// Озвучивание подключим после загрузки записей.
+<div class="card">
+  <img src="images/bear.png"
+       alt="Медвежонок"
+       style="width:130px; height:130px; object-fit:contain;">
 
-const audioEnabled = true;
+  <h3>Математика</h3>
 
-const player = new Audio();
+  <p>Путешествуем по волшебному лесу, учимся считать, сравниваем числа, решаем задачки и собираем золотые звёздочки!</p>
 
-function stopAudio() {
-  player.pause();
-  player.currentTime = 0;
-}
+  <button onclick="window.location.href='forest-math.html'"
+    style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
+    Играть 🌿
+  </button>
+</div>
 
-function playAudio(file) {
-
-  stopAudio();
-
-  if (!audioEnabled) {
-    document.getElementById("audioStatus").textContent =
-      "Озвучивание будет добавлено позже.";
-    return;
-  }
-
-  document.getElementById("audioStatus").textContent = "";
-
-  player.src = "audio/" + file + ".m4a";
-
-  player.play().catch(() => {
-    document.getElementById("audioStatus").textContent =
-      "Не удалось воспроизвести запись: " + file;
-  });
-}
-
-function greet() {
-  playAudio("forest-math-hello.mp3");
-}
-
-// Наши лесные герои
-
-const owl = "owl.png.png";
-const fox = "fox.png";
-const bear = "bear.png";
-const rabbit = "rabbit.png";
 
     
 <div class="card">
@@ -274,10 +248,13 @@ const rabbit = "rabbit.png";
   <h3>Где больше, где меньше?</h3>
   <p>Сравниваем яблоки, грибочки, цветы и учимся понимать, где больше, меньше или поровну!</p>
   <button onclick="window.location.href='more-less.html'" style="display:inline-block; padding:12px 22px; margin-top:12px; background-color:#d9eedf; color:#477b67; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">
+
     Играть 🌿
   </button>
 </div>
 
+  </div>
+</main>
 
 <footer>
   <div style="font-size:35px">🦊 🦉 🌸</div>
