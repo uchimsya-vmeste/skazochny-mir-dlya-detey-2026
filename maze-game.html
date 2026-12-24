@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -587,6 +586,23 @@ a:focus-visible {
 
 }
 
+/* Единая лесная полянка и непрерывные тропинки */
+#maze { gap:0; background:#83b956; padding:6px; }
+#maze .cell { border-radius:0; }
+#maze .path { background:#f7e0ad; }
+#maze .trail { background:#efd096; }
+#maze .wall { background:#83b956; box-shadow:none; }
+#maze .wall img { width:100%; height:100%; }
+#maze .water { background:linear-gradient(90deg,#62bce4,#9ee5fa,#62bce4); }
+#maze .bridge { background:#83cce8 url("images/bridge.png") center/contain no-repeat; }
+#maze .bridge:not(.player) { background-image:none; }
+#maze .goal { background:#ffe7a0; border-radius:12%; }
+#maze .player { background-color:#fff1a2; border-radius:18%; }
+#maze .hint { box-shadow:inset 0 0 0 4px #ffb700; }
+.level-star img { width:36px; height:36px; }
+#reward img { width:38px; height:38px; vertical-align:middle; object-fit:contain; }
+.final-stars { display:grid; grid-template-columns:repeat(5,minmax(0,55px)); justify-content:center; gap:8px; }
+.final-stars img { width:100%; aspect-ratio:1; object-fit:contain; }
 </style>
 </head>
 
@@ -782,8 +798,7 @@ a:focus-visible {
 
     <p class="total">
 
-      ⭐ ⭐ ⭐ ⭐ ⭐<br>
-      ⭐ ⭐ ⭐ ⭐ ⭐
+      <span class="final-stars" id="finalStars"></span>
 
     </p>
 
@@ -962,7 +977,16 @@ const levels = [
 // ИЗОБРАЖЕНИЯ ПРЕДМЕТОВ
 
 const itemImages = {
-  "🍄":"mushroom.png"
+  "🍄":"mushroom.png",
+  "🥕":"carrot.png",
+  "🌰":"nuts.png",
+  "🍯":"honey.png",
+  "🔑":"key.png",
+  "🧰":"chest.png",
+  "🌹":"flower-red.png",
+  "🌻":"flower-yellow.png",
+  "🪻":"flower-blue.png",
+  "⭐":"star.png"
 };
 
 
@@ -1181,8 +1205,11 @@ function showMenu() {
 
     star.className = "level-star";
 
-    star.textContent =
-      passed.includes(index) ? "★" : "☆";
+    if (passed.includes(index)) {
+      star.appendChild(makeImage("star.png","Пройдено"));
+    } else {
+      star.textContent = "☆";
+    }
 
     card.appendChild(star);
 
@@ -1573,23 +1600,15 @@ function draw() {
 
         div.classList.add("wall");
 
-        const decoration =
-          ["🌲","🌳","🌿","🌲","🌳","🌼"];
-
         if (px === riverColumn) {
 
           div.classList.add("water");
 
-          div.textContent = "💧";
+          div.setAttribute("aria-label","Речка");
 
         } else {
 
-          const span = document.createElement("span");
-
-          span.textContent =
-            decoration[(px * 7 + py * 3) % decoration.length];
-
-          div.appendChild(span);
+          div.appendChild(makeImage("tree.png","Дерево"));
 
         }
 
@@ -1628,7 +1647,11 @@ function draw() {
           !allCollected()
         ) {
 
-          div.textContent = "🔒";
+          div.appendChild(makeImage("gate.png","Закрытые ворота"));
+
+        } else if (same(position,bridgeCell)) {
+
+          div.appendChild(makeImage("bridge.png","Мостик"));
 
         } else if (same(position,end)) {
 
@@ -1757,7 +1780,7 @@ function collectObject() {
     if (object.index !== next.index) {
 
       setMessage(
-        "Сначала найди " + next.token + "!",
+        "Сначала найди " + ({"🌹":"красный цветок","🌻":"жёлтый цветок","🪻":"синий цветок"}[next.token] || next.token) + "!",
         "#b36b28"
       );
 
@@ -1976,8 +1999,7 @@ function completeLevel() {
     "#32853d"
   );
 
-  el("reward").textContent =
-    "⭐ Золотая звёздочка получена!";
+  el("reward").replaceChildren(makeImage("star.png","Звёздочка"),document.createTextNode(" Золотая звёздочка получена!"));
 
   el("tools").hidden = true;
 
@@ -2035,6 +2057,7 @@ function finishGame() {
   el("playing").hidden = true;
   el("menu").hidden = true;
   el("finish").hidden = false;
+  el("finalStars").replaceChildren(...Array.from({length:10},()=>makeImage("star.png","Звёздочка")));
 
   celebrate(90);
 
