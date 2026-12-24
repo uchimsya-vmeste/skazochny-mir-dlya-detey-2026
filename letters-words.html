@@ -399,6 +399,7 @@ const rabbit = "rabbit.png";
 
 // Все десять заданий
 
+
 const tasks = [
 
   {
@@ -451,11 +452,11 @@ const tasks = [
     q: "Произнеси слово «дом». Какой звук слышится в конце слова?",
     picture: "house.png",
     options: [
-      {text:"М", sound:"sound-m.mp3"},
       {text:"Д", sound:"sound-d.mp3"},
-      {text:"О", sound:"sound-o.mp3"}
+      {text:"О", sound:"sound-o.mp3"},
+      {text:"М", sound:"sound-m.mp3"}
     ],
-    correct: 0
+    correct: 2
   },
 
   {
@@ -494,16 +495,15 @@ const tasks = [
     correct: 0
   },
 
-    {
+  {
     hero: fox,
-    q: "Произнеси слово «дом». Какой звук слышится в конце слова?",
-    picture: "house.png",
+    q: "Произнеси слово «лиса». Какой слог звучит сильнее: первый или второй?",
+    picture: "fox.png",
     options: [
-      {text:"Д", sound:"sound-d.mp3"},
-      {text:"О", sound:"sound-o.mp3"},
-      {text:"М", sound:"sound-m.mp3"}
+      {stress:1},
+      {stress:2}
     ],
-    correct: 2
+    correct: 1
   },
 
   {
@@ -520,6 +520,7 @@ const tasks = [
 ];
 
 let current = 0;
+
 let score = 0;
 let answered = false;
 let finished = false;
