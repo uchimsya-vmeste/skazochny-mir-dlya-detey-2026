@@ -357,7 +357,7 @@ button.main:disabled {
 // После загрузки новых записей
 // изменим false на true.
 
-const audioEnabled = false;
+const audioEnabled = true;
 
 const player = new Audio();
 
@@ -378,7 +378,7 @@ function playAudio(file) {
 
   document.getElementById("audioStatus").textContent = "";
 
-  player.src = "audio/" + file;
+  player.src = "audio/" + file + ".m4a";
 
   player.play().catch(() => {
     document.getElementById("audioStatus").textContent =
