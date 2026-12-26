@@ -8,7 +8,7 @@
 
 <link rel="icon" type="image/png" href="images/logo.png">
 
-<style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=hzRzZhWqSN66R6f0aZ0V-1GDLkj-8Cw-uSzQcXj3PZuitBaui7tnW0jxr8H7lTFHEwc-1oZfm_zfi3-WCZqFpxQKiXuIXrOWGJFvoxuADDhGDLf5liYUX7oA8nMBN_Sdu7oaWREJ33GfmPJnzWRabWjtHKH_5amNrv0YiK2JWMtDTaLT_AwfnfhUUgqZsezPUKFIJCFK2VI3m5Uc4pQPplRj5K2tm5mU2ij9aa1eYgZtfnL3Min9x6oLfTRmThCZYrys3cQJMI5aUqVdtE36WkQvxlq4mx-mtNtQTx-1TY_Ym9D5k9LDG_vH-9cyjUXT" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMDk1MzQ5MjBhODY0YzA4NzYxZmZmODI5NyZmbj1tYXplLWdhbWUuaHRtbCZjZD1hdHRhY2htZW50JnRzPTQ5OTUxOCZwPWZzJmNpZD0xJnNpZz04MzNiNTcwNWJjM2MyNjYyMWJhMmExYTg1MzA2MTQ0NGQ4NWM3MTk3ZjExNGE0NTM2YjYxN2FkMjU2MjU5MzI4JnY9MA"/><style>
 
 * {
   box-sizing: border-box;
@@ -660,6 +660,8 @@ a:focus-visible {
 
     </div>
 
+    <button class="button sound-button" onclick="playVoice('maze-hello')">🔊 Послушать приветствие</button>
+
     <h2>Карта лесных приключений</h2>
 
     <p class="total" id="menuScore"></p>
@@ -746,7 +748,7 @@ a:focus-visible {
       </button>
 
       <button class="button reset-button"
-              onclick="restartLevel()">
+              onclick="restartLevel(); repeatTask()">
 
         🔄 Начать заново
 
@@ -1018,7 +1020,8 @@ let passed = loadProgress();
 
 // ОЗВУЧКА
 
-const audioEnabled = false;
+const audioEnabled = true;
+let praiseIndex = 0;
 
 const player = document.getElementById("voice");
 
@@ -1030,7 +1033,7 @@ function playVoice(file) {
 
   player.src = "audio/" + file + ".mp3.m4a";
 
-  player.play().catch(() => {});
+  player.play().catch(error => console.warn("Не удалось воспроизвести:", file, error));
 
 }
 
@@ -1783,6 +1786,7 @@ function collectObject() {
         "Сначала найди " + ({"🌹":"красный цветок","🌻":"жёлтый цветок","🪻":"синий цветок"}[next.token] || next.token) + "!",
         "#b36b28"
       );
+      playVoice("maze-retry");
 
       return;
 
@@ -1810,7 +1814,7 @@ function collectObject() {
 
   }
 
-  playVoice("maze-collect");
+
 
 }
 
@@ -1830,6 +1834,7 @@ function move(dx,dy) {
       "Здесь нет тропинки. Выбери другое направление.",
       "#926020"
     );
+    playVoice("maze-retry");
 
     return;
 
@@ -1844,6 +1849,7 @@ function move(dx,dy) {
       "Ворота закрыты! Сначала собери все сокровища.",
       "#926020"
     );
+    playVoice("maze-retry");
 
     return;
 
@@ -1874,6 +1880,7 @@ function move(dx,dy) {
         "Ты нашёл цель! Но сначала собери все предметы.",
         "#b36b28"
       );
+      playVoice("maze-retry");
 
     }
 
@@ -1958,6 +1965,7 @@ function showHint() {
       "💡 Посмотри на золотую клеточку!",
       "#a67413"
     );
+    playVoice("maze-hint");
 
     draw();
 
@@ -2012,7 +2020,8 @@ function completeLevel() {
 
   celebrate(35);
 
-  playVoice("maze-praise");
+  playVoice("maze-praise-" + (praiseIndex % 4 + 1));
+  praiseIndex++;
 
 }
 
