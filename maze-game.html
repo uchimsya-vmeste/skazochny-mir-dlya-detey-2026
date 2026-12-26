@@ -1786,8 +1786,7 @@ function collectObject() {
         "Сначала найди " + ({"🌹":"красный цветок","🌻":"жёлтый цветок","🪻":"синий цветок"}[next.token] || next.token) + "!",
         "#b36b28"
       );
-      playVoice("maze-retry");
-
+     
       return;
 
     }
@@ -1834,8 +1833,7 @@ function move(dx,dy) {
       "Здесь нет тропинки. Выбери другое направление.",
       "#926020"
     );
-    playVoice("maze-retry");
-
+   
     return;
 
   }
@@ -1849,7 +1847,7 @@ function move(dx,dy) {
       "Ворота закрыты! Сначала собери все сокровища.",
       "#926020"
     );
-    playVoice("maze-retry");
+    
 
     return;
 
@@ -1880,8 +1878,7 @@ function move(dx,dy) {
         "Ты нашёл цель! Но сначала собери все предметы.",
         "#b36b28"
       );
-      playVoice("maze-retry");
-
+     
     }
 
   }
