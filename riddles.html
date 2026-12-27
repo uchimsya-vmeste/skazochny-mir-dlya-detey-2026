@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Загадки Лисёнка — Лесная академия знаний</title>
 
-<style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=HNNlCfaommcJU0v6N7srtTpw2EEW_cHVVtYKx0ZuG1-nJSf_uLFRh4j-o8UGb_6Zu9C0W0-9d-_JNiCSzAnpoIkXShLl9fzgufeQPVGNgbzLax8B8IWJwuX0cc2rz6rA0SXzHjTkobeb6KDKPg7eTMCaUXb7NdCRfijqCpzcZ8ct9dxWYlXSa5YWHCKtmp9Gb9Izmi8NxfmqEmZHVQaskyA9dGA6Om5gOoBKJaER1eJpfDq4kttdG1H2JvIHOQo2OAl7CXLEtfvc9lSSdsK41A" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMDBlOTA5MjEwYTk0ZWM1MDZlM2Q2MjkwZCZ0cz00OTk1NDMmcD1mcyZjaWQ9MSZzaWc9ZTZmMTQyZGY0ODQ4YWEzNWQyZWZlMDYwYWE1ZGM1ZDg1YmUwZDBiODBlYWJkN2Y5NTU3NDkxOGJiYWY4ZTJjOCZ2PTA"/><style>
 * {
   box-sizing: border-box;
 }
@@ -382,6 +382,34 @@ function playAudio(file) {
   });
 }
 
+// Шесть вариантов похвалы: случайный порядок без повторов.
+const praiseFiles = [
+  "riddles-praise.mp3",
+  "riddles-praise-2",
+  "riddles-praise-3",
+  "riddles-praise-4",
+  "riddles-praise-5",
+  "riddles-praise-6"
+];
+let praiseQueue = [];
+let lastPraise = null;
+
+function playPraise() {
+  if (praiseQueue.length === 0) {
+    praiseQueue = [...praiseFiles];
+    for (let i = praiseQueue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [praiseQueue[i], praiseQueue[j]] = [praiseQueue[j], praiseQueue[i]];
+    }
+    if (praiseQueue[0] === lastPraise) {
+      const j = 1 + Math.floor(Math.random() * (praiseQueue.length - 1));
+      [praiseQueue[0], praiseQueue[j]] = [praiseQueue[j], praiseQueue[0]];
+    }
+  }
+  lastPraise = praiseQueue.shift();
+  playAudio(lastPraise);
+}
+
 function greet() {
   playAudio("riddles-hello.mp3");
 }
@@ -608,7 +636,7 @@ function checkAnswer(index) {
 
     updateStars();
 
-    playAudio("riddles-praise.mp3");
+    playPraise();
 
   } else {
 
