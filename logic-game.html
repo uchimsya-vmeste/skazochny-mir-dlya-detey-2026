@@ -14,7 +14,33 @@ case 2:{const p=el('div','pairboard');$('board').append(p);const left=el('div','
 case 3:{const r=row();['apple','pear','mushroom','star'].forEach(k=>tile(r,k));const b=el('button','button','Готово');$('board').append(b);b.onclick=()=>{phase=1;$('board').replaceChildren();$('task').textContent='Какой предмет исчез?';const a=row();['apple','pear','key','star'].forEach(k=>tile(a,k));options(['mushroom','pear','star'],'mushroom','Исчез гриб, а вместо него появился ключ.');say('')};break}
 case 4:{const r=row();['large','small','medium'].forEach((size,i)=>tile(r,'tree',n=>{if(size===['small','medium','large'][step]){n.classList.add('good');n.disabled=true;step++;if(step===3)win('Деревья расположены по размеру.');else say('Теперь выбери следующее по размеру дерево.')}else say('Посмотри на размеры ещё раз.');},'',size));break}
 case 5:{tile(row(),'rabbit');options(['bear','fox','rabbit','squirrel'],'rabbit','У Зайчика длинные уши.','shadow');break}
-case 6:{const r=row();const entries=[['open','Открытый сундук'],['closed','Закрытый сундук'],['key','Ключ']];entries.forEach(([k,label])=>{const n=textTile(r,label,b=>{if(k===['closed','key','open'][step]){b.classList.add('good');b.disabled=true;step++;if(step===3)win('Сначала сундук закрыт, затем его открывают ключом.');else say('Что дальше?')}else say('Подумай, что происходит раньше.');});if(k==='key')n.prepend(img('key'));else{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 80');s.innerHTML=k==='closed'?'<rect x="12" y="30" width="76" height="42" rx="5" fill="#a86528" stroke="#71411b" stroke-width="3"/><path d="M12 30 Q12 6 50 6 Q88 6 88 30Z" fill="#d99a43" stroke="#71411b" stroke-width="3"/><rect x="43" y="25" width="14" height="18" fill="#ffd65a"/>':'<path d="M12 32 L22 5 H88 L78 32Z" fill="#d99a43" stroke="#71411b" stroke-width="3"/><rect x="12" y="32" width="76" height="40" rx="5" fill="#a86528" stroke="#71411b" stroke-width="3"/><path d="M20 33 L35 17 L48 33 L62 12 L79 33" fill="#ffd65a"/><rect x="43" y="34" width="14" height="12" fill="#ffd65a"/>';n.prepend(s)}});break}
+case 6:{
+  const r=row();
+  const entries=[
+    ['chest-open','Открытый сундук'],
+    ['chest-closed','Закрытый сундук'],
+    ['key','Ключ']
+  ];
+
+  entries.forEach(([k,label])=>{
+    tile(r,k,n=>{
+      if(k===['chest-closed','key','chest-open'][step]){
+        n.classList.add('good');
+        n.disabled=true;
+        step++;
+
+        if(step===3){
+          win('Молодец! Ты открыл волшебный сундук!');
+        }else{
+          say('Что дальше?');
+        }
+      }else{
+        say('Подумай, что происходит раньше.');
+      }
+    },label);
+  });
+  break;
+}
 case 7:{const r=row();[['circle','#e85b59','Красный круг'],['triangle','#e85b59','Красный треугольник'],['circle','#4b8cdb','Синий круг'],['square','#e85b59','Красный квадрат']].forEach(([shape,color,label],i)=>{const n=tile(r,null,b=>choose(b,i===0,'Красный круг не имеет углов.'));n.setAttribute('aria-label',label);const s=el('span','shape '+shape);s.style.background=color;n.append(s)});break}
 case 8:{const r=row();tile(r,'squirrel');textTile(r,'?',null,'slot');tile(r,'bear');const a=row();['Слева','Посередине','Справа'].forEach((label,i)=>tile(a,'house',n=>choose(n,i===1,'Лисёнок живёт посередине.'),label));break}
 case 9:pattern(['star','key','mushroom','star','key']);options(['star','mushroom','key'],'mushroom','Секрет сундука разгадан!');break}}
