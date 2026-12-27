@@ -42,7 +42,34 @@ case 6:{
   break;
 }
 case 7:{const r=row();[['circle','#e85b59','Красный круг'],['triangle','#e85b59','Красный треугольник'],['circle','#4b8cdb','Синий круг'],['square','#e85b59','Красный квадрат']].forEach(([shape,color,label],i)=>{const n=tile(r,null,b=>choose(b,i===0,'Красный круг не имеет углов.'));n.setAttribute('aria-label',label);const s=el('span','shape '+shape);s.style.background=color;n.append(s)});break}
-case 8:{const r=row();tile(r,'squirrel');textTile(r,'?',null,'slot');tile(r,'bear');const a=row();['Слева','Посередине','Справа'].forEach((label,i)=>tile(a,'house',n=>choose(n,i===1,'Лисёнок живёт посередине.'),label));break}
+case 8:{
+  const r=row();
+  tile(r,'squirrel');
+
+  const empty=textTile(r,'?',null,'slot');
+
+  tile(r,'bear');
+
+  const a=row();
+
+  ['Слева','Посередине','Справа'].forEach((label,i)=>{
+    tile(a,'house',n=>{
+      if(i===1){
+        empty.replaceChildren(img('fox'));
+        empty.classList.remove('slot');
+        empty.classList.add('good');
+
+        n.classList.add('good');
+
+        win('Лисёнок нашёл свой домик!');
+      }else{
+        say('Попробуй выбрать другой домик.');
+      }
+    },label);
+  });
+
+  break;
+}
 case 9:pattern(['star','key','mushroom','star','key']);options(['star','mushroom','key'],'mushroom','Секрет сундука разгадан!');break}}
 $('hint').onclick=()=>{if(solved)return;say(current===3&&phase===0?'Запомни картинки по порядку.':tasks[current][2]);voice('hint')};$('repeat').hidden=!audioEnabled;$('repeat').onclick=()=>voice('task-'+(current+1));$('next').onclick=()=>{if(!solved)return;if(current<9){current++;render()}else{$('game').hidden=true;$('finish').hidden=false;stars('finalStars',10);voice('finish')}};function start(){current=0;score=0;$('welcome').hidden=true;$('finish').hidden=true;$('game').hidden=false;render()}$('start').onclick=start;$('again').onclick=start;
 </script></body></html>
