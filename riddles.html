@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Загадки Лисёнка — Лесная академия знаний</title>
 
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=HNNlCfaommcJU0v6N7srtTpw2EEW_cHVVtYKx0ZuG1-nJSf_uLFRh4j-o8UGb_6Zu9C0W0-9d-_JNiCSzAnpoIkXShLl9fzgufeQPVGNgbzLax8B8IWJwuX0cc2rz6rA0SXzHjTkobeb6KDKPg7eTMCaUXb7NdCRfijqCpzcZ8ct9dxWYlXSa5YWHCKtmp9Gb9Izmi8NxfmqEmZHVQaskyA9dGA6Om5gOoBKJaER1eJpfDq4kttdG1H2JvIHOQo2OAl7CXLEtfvc9lSSdsK41A" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMDBlOTA5MjEwYTk0ZWM1MDZlM2Q2MjkwZCZ0cz00OTk1NDMmcD1mcyZjaWQ9MSZzaWc9ZTZmMTQyZGY0ODQ4YWEzNWQyZWZlMDYwYWE1ZGM1ZDg1YmUwZDBiODBlYWJkN2Y5NTU3NDkxOGJiYWY4ZTJjOCZ2PTA"/><style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=fTPdopbDg6k_RXroImESVv4vu4l20kOjrZNXVuS3qutJ1fd6Rjp-0Txr6wGPCFbQoV59xulTypgDS9Th8Ji1Qj9K8nPO9AinMhaip7SolHf23AVPXR5ivLb1dIhbaCowdPwy4M4xjURGPBA-YmOKaF3PiHQHShx0PBeYRAaTbtKBvwcbpwMd4zwoNQuZ3-t3ZY1ldA2o9UKF57vpxn_5w6mhFAmVjSvWt-lxns7TS5i7Y7cXxvHuYmRbQCdZajAJ07hrqvPqCKG8LbONchb1SuTnl4Gt9aHzJFZZH7LbNF8FQ_MmyRd23dzYGmANI6K1" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMGUzNWM5MjEwODBjYmM5ZThlZDY4MDU4MSZmbj1yaWRkbGVzLmh0bWwmY2Q9YXR0YWNobWVudCZ0cz00OTk1NDMmcD1mcyZjaWQ9MSZzaWc9Zjk0MDA2MDkzZDI1ZmVkNTRmOTNkNGFmNDdiNDMxYjcyNmI3NDNlYmYzMzgwMWJjYjA5ZjBhY2E3NWU3MmE2OSZ2PTA"/><style>
 * {
   box-sizing: border-box;
 }
@@ -276,6 +275,15 @@ footer {
     font-size: 23px;
   }
 }
+.picker { background:#edf8e8; border-radius:22px; padding:15px; margin:18px 0; }
+.picker h2 { font-size:21px; margin:0 0 12px; }
+.picker-grid { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px; }
+.pick { border:2px solid #e6d5a5; border-radius:15px; background:#fff4d8; color:#477b67; font:bold 20px Arial; padding:8px 0; cursor:pointer; }
+.pick span { display:block; font-size:19px; color:#b89c58; }
+.pick.done { background:#d9eedf; border-color:#65b96b; }
+.pick.done span { color:#b68100; }
+.pick.current { outline:3px solid #547a9c; outline-offset:2px; }
+@media(max-width:600px){.picker-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
 </style>
 </head>
 
@@ -306,6 +314,10 @@ footer {
     </div>
   </div>
 
+  <section class="picker" id="picker">
+    <h2>Выбери загадку</h2>
+    <div class="picker-grid" id="pickerGrid"></div>
+  </section>
   <div class="stars" id="stars"></div>
 
   <div class="progress">
@@ -514,6 +526,24 @@ const riddles = [
 let current = 0;
 let score = 0;
 let answered = false;
+const completed = new Set();
+function updatePicker() {
+  const grid = document.getElementById("pickerGrid");
+  grid.replaceChildren();
+  riddles.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pick" + (completed.has(i) ? " done" : "") + (i === current ? " current" : "");
+    b.setAttribute("aria-label", "Загадка " + (i+1) + (completed.has(i) ? ", отгадана" : ""));
+    b.setAttribute("aria-current", i === current ? "true" : "false");
+    b.textContent = i+1;
+    const star = document.createElement("span");
+    star.textContent = completed.has(i) ? "★" : "☆";
+    b.appendChild(star);
+    b.onclick = () => { current = i; showQuestion(); listenQuestion(); };
+    grid.appendChild(b);
+  });
+}
 
 function updateStars() {
 
@@ -525,9 +555,9 @@ function updateStars() {
 
     const star = document.createElement("span");
 
-    star.className = i < score ? "star active" : "star";
+    star.className = completed.has(i) ? "star active" : "star";
 
-    star.textContent = i < score ? "★" : "☆";
+    star.textContent = completed.has(i) ? "★" : "☆";
 
     stars.appendChild(star);
   }
@@ -565,7 +595,7 @@ function showQuestion() {
 
   next.hidden = true;
 
-  next.textContent = current === riddles.length - 1
+  next.textContent = score === riddles.length
     ? "Получить награду 🏆"
     : "Следующая загадка 🌿";
 
@@ -602,6 +632,7 @@ function showQuestion() {
   });
 
   updateStars();
+  updatePicker();
 }
 
 function checkAnswer(index) {
@@ -618,7 +649,8 @@ function checkAnswer(index) {
 
     answered = true;
 
-    score++;
+    completed.add(current);
+    score = completed.size;
 
     buttons[index].classList.add("correct");
 
@@ -634,7 +666,9 @@ function checkAnswer(index) {
 
     document.getElementById("next").hidden = false;
 
+    document.getElementById("next").textContent = score === riddles.length ? "Получить награду 🏆" : "Следующая загадка 🌿";
     updateStars();
+    updatePicker();
 
     playPraise();
 
@@ -655,27 +689,17 @@ function checkAnswer(index) {
 }
 
 function nextQuestion() {
-
   if (!answered) return;
-
   stopAudio();
-
-  if (current < riddles.length - 1) {
-
-    current++;
-
-    showQuestion();
-
-    listenQuestion();
-
-  } else {
-
-    showFinish();
-
+  if (score === riddles.length) { showFinish(); return; }
+  for (let offset = 1; offset <= riddles.length; offset++) {
+    const i = (current + offset) % riddles.length;
+    if (!completed.has(i)) { current = i; showQuestion(); listenQuestion(); return; }
   }
 }
 
 function showFinish() {
+  document.getElementById("picker").hidden = true;
 
   document.getElementById("game").innerHTML = `
     <div class="finish">
