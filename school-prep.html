@@ -140,29 +140,9 @@ footer strong{color:#3e704c;font-size:17px}
     <li>Решаем примеры и простые задачи</li>
     <li>Развиваем логику и самостоятельность</li>
    </ul>
-   <button class="route-button" id="readerButton" type="button" aria-expanded="false" aria-controls="readerDetail">Открыть маршрут →</button>
+   <a class="route-button" href="young-experts.html">Открыть маршрут →</a>
   </section>
  </div>
- <section class="detail" id="readerDetail" hidden aria-labelledby="readerTitle">
-  <div class="detail-heading">
-   <img data-art="owl" alt="" width="90" height="90" decoding="async">
-   <div><h2 id="readerTitle" tabindex="-1">Юные знатоки</h2><p>Закрепляем чтение и усложняем задания для подготовки к школе.</p></div>
-  </div>
-  <div class="modules">
-   <div class="module"><h3>Грамота</h3><p>Звуковой анализ, слоги, ударение, чтение слов и предложений.</p></div>
-   <div class="module"><h3>Математика</h3><p>Числовой ряд, состав чисел, сравнение, примеры и задачи.</p></div>
-   <div class="module"><h3>Внимание и логика</h3><p>Закономерности, головоломки, рассуждения и память.</p></div>
-   <div class="module"><h3>Самостоятельность</h3><p>Учимся понимать условия заданий, проверять решения и объяснять ответы.</p></div>
-  </div>
-  <h3 class="practice-title">Уже можно потренироваться</h3>
-  <div class="practice-grid">
-   <a class="practice-link" href="letters-words.html">Буквы и слова</a>
-   <a class="practice-link" href="number-houses.html">Домики для цифр</a>
-   <a class="practice-link" href="more-less.html">Где больше, где меньше?</a>
-  </div>
-  <div class="status">Последовательные занятия и рабочие листы будут добавляться по мере подготовки.</div>
-  <button class="close" type="button" data-close="reader">Свернуть маршрут</button>
- </section>
  <section class="lesson">
   <h2>Как устроено занятие</h2>
   <p class="duration">60 минут обучения через сказку и игру</p>
@@ -2442,19 +2422,6 @@ const art=Object.fromEntries(Object.entries(JSON.parse($('embeddedArtwork').text
 const preloaded=Object.values(art).map(src=>{const img=new Image();img.src=src;if(typeof img.decode==='function')img.decode().catch(()=>{});return img;});
 document.documentElement.style.setProperty('--forest-art','url("'+art.forest+'")');
 document.querySelectorAll('img[data-art]').forEach(img=>{img.src=art[img.getAttribute('data-art')];});
-function setReader(active,move=true){
- $('readerDetail').hidden=!active;
- $('readerButton').setAttribute('aria-expanded',String(active));
- $('readerButton').textContent=active?'Свернуть маршрут':'Открыть маршрут →';
- $('route-reader').setAttribute('aria-current',String(active));
- if(active&&move){
-  $('readerTitle').focus({preventScroll:true});
-  $('readerDetail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
- }
-}
-$('readerButton').onclick=()=>setReader($('readerDetail').hidden);
-document.querySelector('[data-close="reader"]').onclick=()=>{setReader(false,false);$('readerButton').focus();};
-setReader(false,false);
 </script>
 </body>
 </html>
