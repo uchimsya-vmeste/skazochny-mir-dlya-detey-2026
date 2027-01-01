@@ -95,6 +95,15 @@ summary{cursor:pointer;font-size:18px;color:#356943;font-weight:bold;line-height
 .achievements input{width:20px;height:20px;flex:0 0 auto;accent-color:#5b9b4c}
 .progress-note{font-size:14px;line-height:1.5;color:#697b60;margin:12px 0 0}
 .panel-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.invite{margin-top:24px;padding:clamp(20px,3vw,30px);display:flex;align-items:center;gap:22px;border:2px solid #b8d7a2;background:linear-gradient(125deg,#e5f3d4,#fff7df);border-radius:28px;box-shadow:0 6px 20px #55733714}
+.invite>img{width:115px;height:115px;object-fit:contain;flex:0 0 auto}
+.invite-content{flex:1;min-width:0}
+.invite h2{color:#2e6540;font-size:clamp(23px,3.4vw,30px);margin:0 0 9px}
+.invite p{color:#526d53;font-size:17px;line-height:1.55;margin:0 0 15px}
+.invite-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.invite-info>div{border:1px solid #cfdfbd;border-radius:15px;background:#fffdf6;padding:12px 14px;line-height:1.45;color:#436344}
+.invite-info strong,.invite-info span{display:block}.invite-info strong{font-size:17px;margin-bottom:4px}.invite-info span{font-size:15px}
+@media(max-width:680px){.invite{flex-direction:column;text-align:center;gap:9px}.invite>img{width:94px;height:94px}.invite-info{grid-template-columns:1fr}}
 .bottom{text-align:center;margin:25px 0 0}
 .bottom a{font-weight:bold;text-decoration:underline;text-underline-offset:4px;color:#376d45}
 footer{text-align:center;padding:20px;background:#fffef8;color:#598064;border-top:1px solid #dfe9d2;line-height:1.7}
@@ -125,31 +134,30 @@ footer{text-align:center;padding:20px;background:#fffef8;color:#598064;border-to
 </nav>
 <main id="lessons">
  <section class="intro">
-  <h2>Выбери занятие</h2>
-  <p>Первые буквы и числа для детей 5–6 лет, которые ещё не читают. В каждом занятии — 30 минут грамоты и 30 минут математики. Взрослый читает задания вслух.</p>
+  <h2>Пробные занятия</h2>
+  <p>Познакомьтесь с методикой Лесной академии! Два небольших фрагмента занятий для детей 5–6 лет, которые ещё не читают. Попробуйте задания вместе с ребёнком. Полная программа проходит на занятиях с педагогом.</p>
  </section>
  <div class="lesson-grid">
   <article class="lesson-card" id="card1">
-   <p class="label">Занятие 1 · Знакомство</p>
+   <p class="label">Пробное занятие 1 · Знакомство</p>
    <div class="lesson-symbols"><span class="tile">А</span><img data-art="fox" alt="" width="98" height="98"><span class="tile number">1</span></div>
    <h2>Первые открытия</h2>
    <p class="description">Лисёнок находит волшебную букву А и знакомится с числом один.</p>
-   <div class="subjects"><div class="subject"><strong>Грамота · 30 мин</strong>Звук [а] и буква А</div><div class="subject math"><strong>Математика · 30 мин</strong>Число и цифра 1. Один и много</div></div>
-   <button class="button" data-open="1" aria-controls="lesson1" aria-expanded="false">Открыть занятие →</button>
+   <div class="subjects"><div class="subject"><strong>Грамота</strong>Звук [а] и буква А</div><div class="subject math"><strong>Математика</strong>Число и цифра 1. Один и много</div></div>
+   <button class="button" data-open="1" aria-controls="lesson1" aria-expanded="false">Попробовать задания →</button>
   </article>
   <article class="lesson-card second" id="card2">
-   <p class="label">Занятие 2 · Закрепление</p>
+   <p class="label">Пробное занятие 2 · Закрепление</p>
    <div class="lesson-symbols"><span class="tile">А</span><img data-art="owl" alt="" width="98" height="98"><span class="tile number">1</span></div>
    <h2>Лесные находки</h2>
    <p class="description">Совушка поможет вспомнить знакомый звук и собрать по одному предмету.</p>
-   <div class="subjects"><div class="subject"><strong>Грамота · 30 мин</strong>Узнаём А, слышим [а] в словах</div><div class="subject math"><strong>Математика · 30 мин</strong>Закрепляем число и цифру 1</div></div>
-   <button class="button" data-open="2" aria-controls="lesson2" aria-expanded="false">Открыть занятие →</button>
+   <div class="subjects"><div class="subject"><strong>Грамота</strong>Узнаём А, слышим [а] в словах</div><div class="subject math"><strong>Математика</strong>Закрепляем число и цифру 1</div></div>
+   <button class="button" data-open="2" aria-controls="lesson2" aria-expanded="false">Попробовать задания →</button>
   </article>
  </div>
  <section class="panel" id="lesson1" hidden aria-labelledby="title1">
-  <div class="panel-header"><img data-art="fox" alt="" width="86" height="86"><div><h2 id="title1" tabindex="-1">Занятие 1. Первые открытия</h2><p>Буква А и число 1 · 60 минут</p></div></div>
+  <div class="panel-header"><img data-art="fox" alt="" width="86" height="86"><div><h2 id="title1" tabindex="-1">Пробное занятие 1. Первые открытия</h2><p>Буква А и число 1 · 4 пробных задания</p></div></div>
   <div class="story">Лисёнок нашёл на тропинке букву А. Совушка предлагает познакомиться с её голосом — звуком [а]. А на поляне нас ждёт первое число: один!</div>
-  <details><summary>Конспект для взрослого · 30 + 30 минут</summary><div class="plan-grid"><div class="plan"><h4>Грамота · 30 минут</h4><ol><li><strong>5 мин</strong> — Поздороваться с героями сказки. Передать по кругу хлопок: один хлопок, два хлопка.</li><li><strong>7 мин</strong> — Произнести протяжно [а]. Посмотреть в зеркало: воздух проходит свободно, звук можно петь. Это гласный звук.</li><li><strong>7 мин</strong> — Рассмотреть букву А. Составить её из трёх палочек. Взрослый произносит «аист», «мак», «кот»: услышал [а] — хлопни.</li><li><strong>8 мин</strong> — Найти букву А среди других букв, обвести её по образцу на бумаге, выполнить первые два задания на экране.</li><li><strong>3 мин</strong> — Вспомнить, какой звук изучили. Пальчиковая разминка.</li></ol></div><div class="plan"><h4>Математика · 30 минут</h4><ol><li><strong>5 мин</strong> — На полянке один зайчик. Показать один палец, один предмет, сделать один шаг.</li><li><strong>7 мин</strong> — Сравнить группы: один предмет и много предметов. Подвести к знаку 1, обозначающему количество один.</li><li><strong>7 мин</strong> — Показать цифру 1. Обвести её пальчиком в воздухе, выложить палочками.</li><li><strong>8 мин</strong> — Разложить предметы: по одному в каждую коробочку. Выполнить два задания на экране про число 1.</li><li><strong>3 мин</strong> — Вспомнить, что обозначает цифра 1. Похвалить ребёнка за старание.</li></ol></div></div></details>
   <h3>Задания на экране</h3>
   <p class="progress-note">Взрослый читает вопрос, а ребёнок выбирает ответ.</p>
   <div class="quiz">
@@ -161,18 +169,17 @@ footer{text-align:center;padding:20px;background:#fffef8;color:#598064;border-to
    <div class="quiz-controls"><button type="button" class="button" id="next1" hidden>Следующее задание →</button><button type="button" class="small-button" id="restart1" hidden>Пройти ещё раз</button></div>
   </div>
   <div class="extra">
-   <div class="note"><h3>✏️ Рабочие листы</h3><p>Грамота и математика — два листа А4. Пока можно выполнять упражнения из конспекта на бумаге; иллюстрированные листы добавим после проверки их окончательных версий.</p></div>
-   <div class="note home"><h3>🏡 Домашнее задание</h3><ul><li>Найди дома букву А на упаковке или в книге.</li><li>Произнеси вместе со взрослым слова «аист», «мак», «кот»: есть ли звук [а]?</li><li>Нарисуй одно яблоко и цифру 1 рядом.</li></ul><p class="progress-note">5–10 минут, без спешки. Взрослый помогает прочитать задания.</p></div>
+   <div class="note"><h3>✏️ Работа на занятиях</h3><p>С педагогом ребёнок выполняет красочные рабочие листы по грамоте и математике, тренирует внимание, память и готовит руку к письму.</p></div>
+   <div class="note home"><h3>🏡 Попробуйте дома</h3><ul><li>Найди дома букву А на упаковке или в книге.</li><li>Произнеси вместе со взрослым слова «аист», «мак», «кот»: есть ли звук [а]?</li><li>Нарисуй одно яблоко и цифру 1 рядом.</li></ul><p class="progress-note">5–10 минут, без спешки. Взрослый помогает прочитать задания.</p></div>
   </div>
   <h3>Дополнительные игры</h3><div class="games"><a href="alphabet-game.html">Буквы и звуки</a><a href="numbers-world.html">Волшебный мир цифр</a><a href="coloring.html">Мастерская раскрасок</a></div>
   <p class="progress-note">В играх могут встречаться и другие буквы и числа.</p>
   <div class="achievements"><h3>⭐ Мои достижения</h3><p class="progress-note">Отметь то, что получилось сегодня.</p><label><input type="checkbox"> Я узнаю букву А.</label><label><input type="checkbox"> Я могу произнести звук [а].</label><label><input type="checkbox"> Я могу показать один предмет.</label><label><input type="checkbox"> Я узнаю цифру 1.</label></div>
-  <div class="panel-bottom"><button type="button" class="small-button" id="close1">← К списку занятий</button><button type="button" class="button" id="go2">К занятию 2 →</button></div>
+  <div class="panel-bottom"><button type="button" class="small-button" id="close1">← К пробным занятиям</button><button type="button" class="button" id="go2">К пробному занятию 2 →</button></div>
  </section>
 <section class="panel" id="lesson2" hidden aria-labelledby="title2">
-  <div class="panel-header"><img data-art="owl" alt="" width="86" height="86"><div><h2 id="title2" tabindex="-1">Занятие 2. Лесные находки</h2><p>Буква А и число 1 · 60 минут</p></div></div>
+  <div class="panel-header"><img data-art="owl" alt="" width="86" height="86"><div><h2 id="title2" tabindex="-1">Пробное занятие 2. Лесные находки</h2><p>Буква А и число 1 · 4 пробных задания</p></div></div>
   <div class="story">Совушка потеряла свои карточки. Поможем ей найти букву А, услышать знакомый звук и собрать по одному яблоку для каждого лесного друга.</div>
-  <details><summary>Конспект для взрослого · 30 + 30 минут</summary><div class="plan-grid"><div class="plan"><h4>Грамота · 30 минут</h4><ol><li><strong>5 мин</strong> — Вспомнить сказку прошлого занятия. Назвать знакомый звук и показать букву А.</li><li><strong>7 мин</strong> — Взрослый произносит слова «аист», «мак», «лиса», «кот». Хлопнуть, если слышится [а].</li><li><strong>7 мин</strong> — Услышать, где находится [а]: в начале слова «аист», в середине «мак». Найти А среди других букв.</li><li><strong>8 мин</strong> — Выложить букву А из палочек, обвести образец, выполнить первые два задания на экране.</li><li><strong>3 мин</strong> — Вспомнить различие: звук слышим и произносим, букву видим и пишем. Размять пальчики.</li></ol></div><div class="plan"><h4>Математика · 30 минут</h4><ol><li><strong>5 мин</strong> — Вспомнить число 1: показать один предмет, один палец, выполнить один хлопок.</li><li><strong>7 мин</strong> — Разложить игрушки по одному в каждую корзинку. Сравнить один и много.</li><li><strong>7 мин</strong> — Выбрать карточку с цифрой 1 среди 2 и 3. Обвести цифру по образцу на бумаге.</li><li><strong>8 мин</strong> — Найти одинаковое количество предметов в разных группах, выполнить два задания на экране про один предмет.</li><li><strong>3 мин</strong> — Показать один предмет и подходящую цифру. Обсудить, что получилось.</li></ol></div></div></details>
   <h3>Задания на экране</h3>
   <p class="progress-note">Взрослый читает вопрос, а ребёнок выбирает ответ.</p>
   <div class="quiz">
@@ -184,13 +191,25 @@ footer{text-align:center;padding:20px;background:#fffef8;color:#598064;border-to
    <div class="quiz-controls"><button type="button" class="button" id="next2" hidden>Следующее задание →</button><button type="button" class="small-button" id="restart2" hidden>Пройти ещё раз</button></div>
   </div>
   <div class="extra">
-   <div class="note"><h3>✏️ Рабочие листы</h3><p>Грамота и математика — два листа А4. Пока можно выполнять упражнения из конспекта на бумаге; иллюстрированные листы добавим после проверки их окончательных версий.</p></div>
-   <div class="note home"><h3>🏡 Домашнее задание</h3><ul><li>Вместе со взрослым нарисуй букву А и раскрась её.</li><li>Назови, где слышится [а] в словах «аист» и «мак».</li><li>Положи по одной игрушке в каждую из двух коробочек. Обведи цифру 1 по образцу взрослого.</li></ul><p class="progress-note">5–10 минут, без спешки. Взрослый помогает прочитать задания.</p></div>
+   <div class="note"><h3>✏️ Работа на занятиях</h3><p>С педагогом ребёнок выполняет красочные рабочие листы по грамоте и математике, тренирует внимание, память и готовит руку к письму.</p></div>
+   <div class="note home"><h3>🏡 Попробуйте дома</h3><ul><li>Вместе со взрослым нарисуй букву А и раскрась её.</li><li>Назови, где слышится [а] в словах «аист» и «мак».</li><li>Положи по одной игрушке в каждую из двух коробочек. Обведи цифру 1 по образцу взрослого.</li></ul><p class="progress-note">5–10 минут, без спешки. Взрослый помогает прочитать задания.</p></div>
   </div>
   <h3>Дополнительные игры</h3><div class="games"><a href="alphabet-game.html">Буквы и звуки</a><a href="numbers-world.html">Волшебный мир цифр</a><a href="coloring.html">Мастерская раскрасок</a></div>
   <p class="progress-note">В играх могут встречаться и другие буквы и числа.</p>
   <div class="achievements"><h3>⭐ Мои достижения</h3><p class="progress-note">Отметь то, что получилось сегодня.</p><label><input type="checkbox"> Я нахожу букву А среди других букв.</label><label><input type="checkbox"> Я слышу звук [а] в знакомых словах.</label><label><input type="checkbox"> Я различаю один предмет и много.</label><label><input type="checkbox"> Я соотношу один предмет с цифрой 1.</label></div>
-  <div class="panel-bottom"><button type="button" class="small-button" id="close2">← К списку занятий</button></div>
+  <div class="panel-bottom"><button type="button" class="small-button" id="close2">← К пробным занятиям</button></div>
+ </section>
+ <section class="invite" aria-labelledby="inviteTitle">
+  <img data-art="owl" alt="Совушка" width="115" height="115">
+  <div class="invite-content">
+   <h2 id="inviteTitle">Продолжим учиться вместе!</h2>
+   <p>На полноценных занятиях мы постепенно знакомимся с новыми буквами и числами, развиваем речь, мышление и самостоятельность. Задания подбираются с учётом подготовки ребёнка.</p>
+   <div class="invite-info">
+    <div><strong>60 минут</strong><span>30 минут грамоты и 30 минут математики</span></div>
+    <div><strong>Формат занятий</strong><span>Индивидуально, в небольших группах и онлайн</span></div>
+   </div>
+   <a class="button" href="parents.html">🌿 Записаться на занятие →</a>
+  </div>
  </section>
  <div class="bottom"><a href="school-prep.html">← Вернуться к выбору маршрута</a></div>
 </main>
