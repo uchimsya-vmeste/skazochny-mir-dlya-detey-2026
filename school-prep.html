@@ -128,7 +128,7 @@ footer strong{color:#3e704c;font-size:17px}
     <li>Развиваем речь, внимание и память</li>
     <li>Готовим руку к письму</li>
    </ul>
-   <button class="route-button" id="beginnerButton" type="button" aria-expanded="false" aria-controls="beginnerDetail">Открыть маршрут →</button>
+   <a class="route-button" href="first-steps.html">Открыть маршрут →</a>
   </section>
   <section class="route reading" id="route-reader">
    <img data-art="owl" alt="Сова-профессор" width="158" height="158" decoding="async">
@@ -143,26 +143,6 @@ footer strong{color:#3e704c;font-size:17px}
    <button class="route-button" id="readerButton" type="button" aria-expanded="false" aria-controls="readerDetail">Открыть маршрут →</button>
   </section>
  </div>
- <section class="detail" id="beginnerDetail" hidden aria-labelledby="beginnerTitle">
-  <div class="detail-heading">
-   <img data-art="fox" alt="" width="90" height="90" decoding="async">
-   <div><h2 id="beginnerTitle" tabindex="-1">Первые шаги</h2><p>Учимся от простого к сложному в комфортном темпе.</p></div>
-  </div>
-  <div class="modules">
-   <div class="module"><h3>Грамота</h3><p>Речь, звуки, буквы, первые слоги и подготовка к чтению.</p></div>
-   <div class="module"><h3>Математика</h3><p>Количество, числа, цифры, сравнение и состав числа.</p></div>
-   <div class="module"><h3>Память и внимание</h3><p>Наблюдаем, запоминаем, ищем отличия и закономерности.</p></div>
-   <div class="module"><h3>Подготовка к письму</h3><p>Обводим, рисуем, раскрашиваем и развиваем мелкую моторику.</p></div>
-  </div>
-  <h3 class="practice-title">Уже можно потренироваться</h3>
-  <div class="practice-grid">
-   <a class="practice-link" href="alphabet-game.html">Буквы и звуки</a>
-   <a class="practice-link" href="numbers-world.html">Волшебный мир цифр</a>
-   <a class="practice-link" href="coloring.html">Мастерская раскрасок</a>
-  </div>
-  <div class="status">Последовательные занятия и рабочие листы будут добавляться по мере подготовки. Начнём со знакомства с буквой А и числом 1.</div>
-  <button class="close" type="button" data-close="beginner">Свернуть маршрут</button>
- </section>
  <section class="detail" id="readerDetail" hidden aria-labelledby="readerTitle">
   <div class="detail-heading">
    <img data-art="owl" alt="" width="90" height="90" decoding="async">
@@ -2462,29 +2442,19 @@ const art=Object.fromEntries(Object.entries(JSON.parse($('embeddedArtwork').text
 const preloaded=Object.values(art).map(src=>{const img=new Image();img.src=src;if(typeof img.decode==='function')img.decode().catch(()=>{});return img;});
 document.documentElement.style.setProperty('--forest-art','url("'+art.forest+'")');
 document.querySelectorAll('img[data-art]').forEach(img=>{img.src=art[img.getAttribute('data-art')];});
-let selected=null;
-function setRoute(name,move=true){
- if(name!==null&&name!=='beginner'&&name!=='reader')return;
- selected=name;
- for(const route of ['beginner','reader']){
-  const active=selected===route;
-  $(route+'Detail').hidden=!active;
-  $(route+'Button').setAttribute('aria-expanded',String(active));
-  $(route+'Button').textContent=active?'Свернуть маршрут':'Открыть маршрут →';
-  $('route-'+route).setAttribute('aria-current',String(active));
- }
- if(move&&name){
-  $(name+'Title').focus({preventScroll:true});
-  $(name+'Detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+function setReader(active,move=true){
+ $('readerDetail').hidden=!active;
+ $('readerButton').setAttribute('aria-expanded',String(active));
+ $('readerButton').textContent=active?'Свернуть маршрут':'Открыть маршрут →';
+ $('route-reader').setAttribute('aria-current',String(active));
+ if(active&&move){
+  $('readerTitle').focus({preventScroll:true});
+  $('readerDetail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
  }
 }
-for(const name of ['beginner','reader']){
- $(name+'Button').onclick=()=>setRoute(selected===name?null:name);
-}
-document.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>{
- const name=button.getAttribute('data-close');setRoute(null,false);$(name+'Button').focus();
-});
-setRoute(null,false);
+$('readerButton').onclick=()=>setReader($('readerDetail').hidden);
+document.querySelector('[data-close="reader"]').onclick=()=>{setReader(false,false);$('readerButton').focus();};
+setReader(false,false);
 </script>
 </body>
 </html>
