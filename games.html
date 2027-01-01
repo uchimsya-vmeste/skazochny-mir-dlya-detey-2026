@@ -7,7 +7,7 @@
 
 <title>Игровая страна — Лесная академия знаний</title>
 
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=2ZSdWZgHEqI9VM5Ed0-K-bs6JkU-I_2GvJe73qVGtWg_zaK31uE5kIjahZKCIGHpdJ_YCal2ZqhpDeSh1BTyE7N7YDfsdo9Kyw5_1hxAGZ8nOKiwpSjPqGlfdI7dF7LXcl9VhkoXVEPlVygMyexUozL30QA626txP3ntVQ5KP0Im35sCQJKWJ-eLUuAsjSqNVOYwI1BLBpePApRQvFH5dlzrLXPasCefyiMLg7kWkuOIkGuOwzsf_zyIavwHIaXUaaYWuWsodF50cjxbr5Q7j9z6H4lQSqTmYtZ5V4eBNjD7DYHH4Bl9Ldek_zbKW6pU" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMGVkYjQ5MjEwYjI2NDcwZWJmZGQ5MDY1OSZmbj1nYW1lcy5odG1sJmNkPWF0dGFjaG1lbnQmdHM9NDk5NjcwJnA9ZnMmY2lkPTEmc2lnPWFlMjBhY2U2YTEzNTU1ZDNiMzRmYWY5MjU4MDdhMWIwMjZhYzkwNjU1YjkwNGQxYjk4YTMwYTJiYWU5ZGYxM2Qmdj0w"/><style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=sM3UtVJEeAHPdYABK8MnQM5ECEUntTHL6saCWMsJ5dKvQMCDt4Oap7ah_6oyUc58Cvco6-3kFmhFr0TXwTamdss_L_5hhlk4qpx6HEvcNwXLVG0QOd39Cpq9Qh2f69RvPpXC5qK59RyOuy_lI8cZuIydTknJYX4NUgRC-w1fpAbsos639tT6q1jxn-y6TeueE45_3fz-vq-P7Ws5djmS2g1sL4HIHTuG9KzhXl-dRRQkFP3HSRWC9syJepO8uiaF-Ma75Tp7OTnaaZGfyLX0-hGLNYvn4cpSMxmHDkcXzY3KDPB4dPGRE9gKEnJ6wXH1" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMGEzOGM5MjEwYjk0YzNhNmNhMTkyMjgxZCZmbj1nYW1lcy5odG1sJmNkPWF0dGFjaG1lbnQmdHM9NDk5NjcxJnA9ZnMmY2lkPTEmc2lnPTY2MDIyOTA5MTY5YjhmZDdhYmI2ODMxYzllMmQyZWFlNTZjNTAzNDQ4NzgzZDE0NjNjNjBhNWFiODg3MjY1Yzcmdj0w"/><style>
 
 * {
   box-sizing: border-box;
@@ -267,6 +267,17 @@ footer strong {
 
 footer a {
   color: white;
+}
+
+/* Match the desktop hero height to the main page. */
+@media (min-width: 801px) {
+  header {
+    min-height: 770px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 @media(max-width:1050px) {
