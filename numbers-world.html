@@ -1,526 +1,414 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Волшебный мир цифр</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Волшебный мир цифр — Лесная академия знаний</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  color: #42634d;
-  background: linear-gradient(135deg, #dff4ff, #fff1d8, #e8f8dc);
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font-family:Arial,sans-serif;color:#28573e;background:#f0f7e7;font-size:16px;--green:#347c49;--muted:#577261;--edge:#d4e5c4}
+body{margin:0;min-height:100vh;background:linear-gradient(130deg,#fff8e4,#edf7e4 52%,#e0f2f7)}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #8657b8;outline-offset:3px}
+.site-head{background:linear-gradient(90deg,#ffffff24,#ffffffcb 49%,#ffffff24),url('images/forest-background.png') center 53%/cover no-repeat,#d9eed0;text-align:center;padding:24px 18px 30px;border-bottom:1px solid #b8dba4}
+.back{display:inline-block;background:#fffffff0;color:#285e3a;text-decoration:none;padding:9px 16px;border-radius:26px;font-size:15px;font-weight:bold}
+.site-head h1{font-size:clamp(29px,4.4vw,47px);color:#205d36;margin:18px 0 7px;line-height:1.12;text-shadow:0 2px 0 #ffffffa0}
+.site-head p{margin:0;font-size:clamp(16px,2.1vw,21px);line-height:1.4;color:#386b4a;font-weight:bold}
+main{width:min(1120px,100%);margin:24px auto 40px;padding:0 16px}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 auto 18px;max-width:760px}
+.mode{border:2px solid #c1d9ad;border-radius:18px;background:#fffef7;color:#386a45;padding:14px 12px;font-size:clamp(16px,2vw,20px);font-weight:bold;box-shadow:0 3px 0 #dce8ca}
+.mode[aria-pressed=true]{background:linear-gradient(#ddf2c8,#c5e5a1);border-color:#85b36c;color:#245a31;box-shadow:0 3px 0 #a6c58e}
+.panel{padding:clamp(15px,3vw,30px);border:2px solid var(--edge);background:#fffdf6;border-radius:29px;box-shadow:0 10px 28px #496b3020}
+.intro-heading{display:flex;align-items:center;gap:15px;margin-bottom:16px}
+.guide-art{width:88px;height:88px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 3px 3px #38522918)}
+.intro-heading h2{margin:0 0 5px;color:#245a36;font-size:clamp(23px,3vw,31px);line-height:1.14}
+.intro-heading p{margin:0;color:var(--muted);font-size:17px;line-height:1.4}
+.number-picks{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:7px;margin:17px 0 24px}
+.pick{height:clamp(47px,7vw,72px);font-size:clamp(24px,3.8vw,35px);font-weight:900;background:#fff;border:2px solid #b8d6a5;border-radius:16px;color:#357049;box-shadow:0 3px 0 #e0ead3}
+.pick:hover,.answer-key:hover:not(:disabled),.choice:hover:not(:disabled){background:#e8f4d9}
+.pick[aria-pressed=true]{color:white;background:linear-gradient(#f7ad43,#e38427);border-color:#c77a2a;box-shadow:0 3px 0 #d9a25b;text-shadow:0 2px 0 #aa631e}
+.learn-grid{display:grid;grid-template-columns:minmax(190px,.68fr) minmax(0,1.65fr);gap:20px;align-items:stretch}
+.digit-card{border:2px solid #f0dfb9;border-radius:24px;background:radial-gradient(ellipse at 50% 40%,#fff 4%,#fff4d8 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;padding:12px;text-align:center}
+.big-digit{font-size:clamp(108px,15vw,172px);font-weight:900;line-height:1.02;letter-spacing:-.06em;margin-right:.05em;color:var(--digit,#df8737);text-shadow:3px 4px 0 #d4ae7350,-1px -1px 0 #fff}
+.digit-name{margin:8px 0 2px;font-size:clamp(20px,3vw,29px);font-weight:900;text-transform:uppercase;letter-spacing:.03em}
+.digit-caption{font-size:15px;color:#6b725d;margin:6px 0 0}
+.meadow{border:2px solid #c7dfab;background:linear-gradient(180deg,#e3f5d4,#d8efc5 74%,#c2e3a4);border-radius:24px;min-height:260px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.meadow h3{margin:0 0 13px;font-size:clamp(18px,2.4vw,23px);line-height:1.25;color:#33683c}
+.objects{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:540px;gap:10px;justify-content:center;align-content:center;min-height:105px}
+.objects[data-count="1"]{grid-template-columns:minmax(0,120px)}
+.objects[data-count="2"]{grid-template-columns:repeat(2,minmax(0,116px))}
+.objects[data-count="3"]{grid-template-columns:repeat(3,minmax(0,105px))}
+.objects[data-count="4"]{grid-template-columns:repeat(4,minmax(0,100px))}
+.objects[data-count="0"]{display:flex;justify-content:center;align-items:center}
+.object{aspect-ratio:1;display:grid;place-items:center;position:relative;min-width:0}
+.object img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #4f663527)}
+.object .fallback{font-size:clamp(28px,6vw,67px)}
+.empty{border:2px dashed #96bd79;border-radius:18px;padding:20px;background:#ffffff65;color:#56794d;font-size:17px;line-height:1.4;max-width:320px}
+.learn-note{margin:20px 0 0;text-align:center;color:#4e7051;font-size:17px;font-weight:bold}
+.learn-bottom{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:18px}
+.soft,.primary,.next,.hint-button{border:2px solid #abc994;background:#f7fbef;color:#376645;padding:11px 16px;border-radius:15px;font-size:17px;font-weight:bold}
+.soft:disabled{opacity:.42}
+.primary,.next{background:linear-gradient(#d5eeae,#add884);border-color:#85b56b;color:#245934;box-shadow:0 3px 0 #a4c88b}
+.primary:hover,.next:hover{background:#c9e8a4}
+.learn-bottom .primary{padding:11px 20px}
+.levels{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.level-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.level{font-weight:bold;padding:10px 15px;border:2px solid #c6dbb7;background:white;color:#376b47;border-radius:16px;font-size:17px}
+.level[aria-pressed=true]{background:#d8efc1;border-color:#82b36a}
+.score{border:1px solid #ecda9f;background:#fff0c1;border-radius:19px;color:#835d14;padding:10px 15px;font-weight:900;white-space:nowrap}
+.progress-row{display:flex;align-items:center;gap:12px;margin:15px 0 19px;font-weight:bold;color:#56745a;font-size:16px}
+.progress-track{height:12px;border-radius:12px;flex:1;background:#e4eedb;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#8ec54f,#3e985c);border-radius:12px;transition:width .25s ease}
+.task{border:2px solid #d6e5c7;border-radius:24px;background:linear-gradient(#fffefb,#f9fbee);padding:clamp(14px,3vw,25px)}
+.task-head{display:flex;align-items:center;gap:16px;margin-bottom:17px}
+.task-head .guide-art{height:79px;width:79px}
+.task-heading{min-width:0;flex:1}
+.task-kind{font-size:14px;color:#6a8a62;font-weight:bold;margin:0 0 6px}
+.question{font-size:clamp(23px,3.7vw,32px);line-height:1.23;color:#245b36;margin:0;font-weight:900}
+.task-instruction{font-size:17px;line-height:1.4;margin:8px 0 0;color:#58745d}
+.board{padding:clamp(12px,2vw,24px);border:2px solid #bcdca6;border-radius:21px;background:linear-gradient(145deg,#e1f4d1,#c8e8b3);display:grid;gap:18px;min-height:150px;align-content:center;text-align:center}
+.number-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.tile{min-width:clamp(44px,9vw,76px);height:clamp(56px,9vw,76px);display:grid;place-items:center;border:2px solid #b1c99b;border-radius:16px;background:#fffdf5;font-weight:900;color:#335f43;font-size:clamp(28px,4.7vw,40px);line-height:1;box-shadow:0 3px 0 #adc59166;padding:6px}
+.tile.target{background:#f9af43;border-color:#d9892d;color:white;text-shadow:0 2px 0 #be751c}
+.tile.missing{color:#8e6e2d;border:3px dashed #d1a353;background:#fff3ca}
+.tile.active{outline:3px solid #edbb51;outline-offset:2px;color:#865b00}
+.tile.filled{background:#d5f3bd;border-color:#71aa59;color:#307139}
+.tile.clickable:hover:not(:disabled){background:#fff0bb;border-color:#c99a3d}
+.tile.error-pick{background:#ffdcd4;border-color:#c75b43}
+.tile.corrected{background:#d5f3bd;border-color:#72ac58;color:#307139}
+.arrow{color:#497b46;font-size:clamp(16px,3vw,28px);font-weight:bold}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.answer-key,.choice{height:clamp(62px,10vw,83px);min-width:clamp(65px,12vw,100px);padding:8px;border:2px solid #b2d49f;border-radius:18px;background:white;color:#28633d;font-size:clamp(30px,5vw,39px);font-weight:900;box-shadow:0 4px 0 #d8e8cb}
+.answer-key:disabled,.choice:disabled{opacity:.42;box-shadow:none}
+.answer-key.bad,.choice.bad{background:#ffe5df;border-color:#d4775e;color:#a84131}
+.feedback{color:#527754;min-height:45px;padding:9px 4px 4px;text-align:center;font-size:18px;font-weight:bold;line-height:1.4}
+.feedback.wrong{color:#a34831}
+.feedback.good{color:#267040}
+.task-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.hint-button{background:#fffdf4}
+.hint-button:disabled{opacity:.45}
+.hint-box{margin-top:12px;padding:12px;border:1px solid #d3ddba;border-radius:16px;background:#fff;line-height:1.4;text-align:center;color:#536d4e}
+.hint-box p{margin:0 0 9px;font-weight:bold}
+.hint-line{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.hint-num{background:#edf5df;border:1px solid #c1d5aa;color:#3e7046;min-width:34px;padding:6px 5px;border-radius:9px;font-weight:900;font-size:20px}
+.footer-actions{display:flex;justify-content:center;margin-top:19px}
+.finish{border:2px solid #efd89c;background:linear-gradient(#fff8df,#fffdf4);border-radius:25px;padding:28px 18px;text-align:center}
+.finish img{width:118px;height:118px;object-fit:contain}
+.finish h2{font-size:clamp(28px,4.5vw,39px);color:#2c6e40;margin:5px 0 10px}
+.finish p{font-size:18px;line-height:1.45;margin:8px}
+.finish-stars{font-size:clamp(22px,5vw,34px);color:#df9c1e;display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:16px 0}
+.finish-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:720px){
+ main{margin:15px auto 28px;padding:0 10px}
+ .site-head{padding:17px 12px 21px}
+ .panel{border-radius:21px;padding:15px}
+ .mode-switch{gap:7px;margin-bottom:12px}
+ .mode{padding:12px 7px;border-radius:14px}
+ .guide-art{height:66px;width:66px}
+ .intro-heading{gap:10px}
+ .intro-heading p{font-size:15px}
+ .number-picks{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:14px 0 17px}
+ .learn-grid{grid-template-columns:1fr;gap:13px}
+ .digit-card{min-height:190px}
+ .big-digit{font-size:115px}
+ .meadow{min-height:180px;padding:13px}
+ .objects{gap:5px}
+ .learn-bottom{grid-template-columns:1fr 1fr}
+ .learn-bottom .primary{grid-column:1/-1;grid-row:2}
+ .learn-bottom #prevNumber{grid-column:1;grid-row:1}
+ .learn-bottom #nextNumber{grid-column:2;grid-row:1}
+ .task-head{gap:10px;align-items:flex-start}
+ .task-head .guide-art{width:58px;height:58px}
+ .task-instruction{font-size:15px}
+ .number-row{gap:6px}
+ .tile{min-width:43px;height:51px;font-size:27px;border-radius:11px}
+ .level,.score{font-size:15px;padding:9px 12px}
 }
-
-header {
-  padding: 25px 12px;
-  background: linear-gradient(120deg, #b8e9c5, #cceeff);
-  border-radius: 0 0 32px 32px;
-}
-
-h1 {
-  margin: 5px;
-  color: #34754a;
-  font-size: 32px;
-}
-
-.subtitle { font-size: 18px; }
-
-.container {
-  max-width: 850px;
-  margin: 22px auto;
-  padding: 18px;
-}
-
-.friends {
-  font-size: 48px;
-  margin: 10px;
-}
-
-.panel {
-  background: #fffdf3;
-  border: 4px solid #c5e9bd;
-  border-radius: 28px;
-  padding: 20px;
-  box-shadow: 0 5px 16px #8bbd8b44;
-  margin-bottom: 20px;
-}
-
-.numbers {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 9px;
-  margin: 18px 0;
-}
-
-.num-button {
-  min-height: 65px;
-  border: 3px solid #b8dfb0;
-  border-radius: 18px;
-  background: white;
-  color: #438354;
-  font-size: 30px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.num-button:hover,
-.num-button.active {
-  background: #c9f0c9;
-  border-color: #69b77b;
-  transform: scale(1.04);
-}
-
-.big-number {
-  font-size: 125px;
-  line-height: 1.1;
-  font-weight: bold;
-  color: #f08b62;
-  text-shadow: 3px 4px 0 #f9d6a5;
-}
-
-.number-name {
-  font-size: 25px;
-  color: #438354;
-  font-weight: bold;
-  margin: 5px;
-}
-
-.picture {
-  min-height: 130px;
-  padding: 15px;
-  margin: 18px 0;
-  background: #e8f8dc;
-  border-radius: 22px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  align-content: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.object {
-  font-size: 43px;
-  animation: appear .35s ease;
-}
-
-@keyframes appear {
-  from { transform: scale(.3); }
-  to { transform: scale(1); }
-}
-
-.description {
-  font-size: 19px;
-  margin: 12px;
-}
-
-button.action {
-  border: none;
-  border-radius: 25px;
-  background: #8bcf9b;
-  color: #245c39;
-  font-size: 17px;
-  font-weight: bold;
-  padding: 13px 20px;
-  margin: 6px;
-  cursor: pointer;
-}
-
-button.action:hover { background: #72bd85; }
-
-.quiz-options {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 15px;
-}
-
-.quiz-button {
-  width: 75px;
-  height: 70px;
-  border: 3px solid #b8dfb0;
-  border-radius: 18px;
-  background: white;
-  color: #438354;
-  font-size: 30px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.quiz-button:hover { background: #e0f6dc; }
-
-.message {
-  min-height: 38px;
-  font-size: 20px;
-  font-weight: bold;
-  margin: 12px;
-}
-
-.trace-area {
-  background: #fff;
-  border: 3px dashed #a8d7a5;
-  border-radius: 18px;
-  overflow: hidden;
-  touch-action: none;
-  margin: 15px auto;
-  max-width: 500px;
-}
-
-#trace {
-  display: block;
-  width: 100%;
-  height: 190px;
-  touch-action: none;
-  cursor: crosshair;
-}
-
-.back {
-  display: inline-block;
-  margin: 20px;
-  color: #477b67;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-@media(max-width: 520px) {
-  h1 { font-size: 25px; }
-  .container { padding: 10px; }
-  .panel { padding: 12px; }
-  .numbers { grid-template-columns: repeat(4, 1fr); }
-  .big-number { font-size: 100px; }
-  .object { font-size: 32px; }
-}
+@media(max-width:370px){.panel{padding:11px}.number-row{gap:4px}.tile{min-width:38px;height:47px;font-size:25px}.arrow{font-size:15px}.board{padding:10px}.task{padding:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>🌈 Волшебный мир цифр</h1>
-  <div class="subtitle">Учимся считать вместе с лесными друзьями!</div>
+<header class="site-head">
+ <a class="back" href="games.html">← Вернуться к играм</a>
+ <h1>Волшебный мир цифр</h1>
+ <p>Учимся считать вместе с лесными друзьями!</p>
 </header>
-
-<div class="container">
-
-  <div class="friends">🦊 🦉 🐻</div>
-
-  <div class="panel">
-    <h2>Выбери цифру от 0 до 10</h2>
-    <p>Нажми на любую цифру и познакомься с ней!</p>
-
-    <div class="numbers" id="numbers"></div>
-
-    <div class="big-number" id="bigNumber">1</div>
-    <div class="number-name" id="numberName">ОДИН</div>
-
-    <button class="action" onclick="speakNumber()">
-      🔊 Послушать цифру
-    </button>
-
-    <div class="description" id="description">
-      Один зайчик пришёл на полянку!
-    </div>
-
-    <div class="picture" id="picture"></div>
+<main>
+ <nav class="mode-switch" aria-label="Режим игры">
+  <button class="mode" id="learnMode" type="button" aria-pressed="true">🔢 Знакомимся с числами</button>
+  <button class="mode" id="practiceMode" type="button" aria-pressed="false">⭐ Выполняем задания</button>
+ </nav>
+ <section class="panel" id="learnPanel" aria-label="Знакомство с числами">
+  <div class="intro-heading">
+   <img class="guide-art" src="images/owl.png.png" alt="Совушка" width="88" height="88" decoding="async">
+   <div><h2>Выбери число от 0 до 10</h2><p>Нажми на число и посчитай, сколько предметов на полянке.</p></div>
   </div>
-
-  <div class="panel">
-    <h2>✏️ Попробуй написать цифру</h2>
-    <p>Сначала попробуй написать цифру сам, а потом нажми «Показать цифру».</p>
-
-    <div class="trace-area">
-      <canvas id="trace"></canvas>
-    </div>
-
-    <button class="action" onclick="clearTrace()">
-      🧹 Стереть
-    </button>
-
-    <button class="action" onclick="showTrace()">
-      👀 Показать цифру
-    </button>
+  <div id="numberPicks" class="number-picks" aria-label="Выбери число"></div>
+  <div class="learn-grid">
+   <div class="digit-card" id="digitCard">
+    <div class="big-digit" id="bigDigit">1</div>
+    <div class="digit-name" id="digitName">Один</div>
+    <div class="digit-caption" id="digitCaption">Число 1</div>
+   </div>
+   <div class="meadow">
+    <h3 id="learnStory">На полянке один зайчик!</h3>
+    <div class="objects" id="objects" data-count="1" role="img" aria-label="Один зайчик"></div>
+   </div>
   </div>
-
-  <div class="panel">
-    <h2>🎯 Найди нужную цифру!</h2>
-    <p id="quizQuestion">Сколько зайчиков на картинке?</p>
-
-    <div class="picture" id="quizPicture"></div>
-
-    <div class="quiz-options" id="quizOptions"></div>
-
-    <div class="message" id="quizMessage">
-      Выбери правильный ответ! 🌸
-    </div>
-
-    <button class="action" onclick="newQuiz()">
-      Новое задание 🔄
-    </button>
+  <p class="learn-note" id="learnNote">Число 1 показывает, что предмет один.</p>
+  <div class="learn-bottom">
+   <button id="prevNumber" class="soft" type="button">← Предыдущее</button>
+   <button id="startPractice" class="primary" type="button">Потренироваться</button>
+   <button id="nextNumber" class="soft" type="button">Следующее →</button>
   </div>
-
-</div>
-
-<a class="back" href="games.html">← Вернуться к играм</a>
-
+ </section>
+ <section class="panel" id="practicePanel" aria-label="Упражнения на числовой ряд" hidden>
+  <div class="levels">
+   <div class="level-buttons" aria-label="Сложность">
+    <button class="level" type="button" id="easy" aria-pressed="true">Числа до 5</button>
+    <button class="level" type="button" id="hard" aria-pressed="false">Числа до 10</button>
+   </div>
+   <div class="score" id="score" aria-live="polite">⭐ 0 / 10</div>
+  </div>
+  <div class="progress-row"><span id="progressText">Задание 1 из 10</span><div class="progress-track" role="progressbar" id="progressTrack" aria-label="Завершено заданий" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div></div>
+  <div class="task" id="task">
+   <div class="task-head">
+    <img class="guide-art" id="taskGuide" src="images/owl.png.png" alt="Совушка" width="79" height="79" decoding="async">
+    <div class="task-heading">
+     <p class="task-kind" id="taskKind"></p><h2 class="question" id="question"></h2><p class="task-instruction" id="taskInstruction"></p>
+    </div>
+   </div>
+   <div class="board"><div class="number-row" id="numberRow" aria-label="Числовой ряд"></div></div>
+   <div class="answer-row" id="answers" aria-label="Варианты ответа"></div>
+   <div class="feedback" id="feedback" aria-live="polite"></div>
+   <div class="task-actions">
+    <button type="button" id="hint" class="hint-button" aria-expanded="false">💡 Подсказка</button>
+    <button type="button" id="nextTask" class="next" hidden>Следующее задание →</button>
+   </div>
+   <div class="hint-box" id="hintBox" hidden><p id="hintText"></p><div class="hint-line" id="hintLine"></div></div>
+  </div>
+  <div class="finish" id="finish" hidden>
+   <img src="images/owl.png.png" width="118" height="118" alt="Совушка" decoding="async">
+   <h2>Молодец!</h2>
+   <p>Ты выполнил все 10 заданий!</p>
+   <div class="finish-stars" aria-label="Десять звёзд" id="finishStars"></div>
+   <p>Теперь ты отлично знаешь числовой ряд!</p>
+   <div class="finish-buttons">
+    <button type="button" class="primary" id="finishNext">Следующий уровень →</button>
+    <button type="button" class="soft" id="finishAgain">Играть ещё раз</button>
+   </div>
+  </div>
+  <div class="footer-actions"><button type="button" class="soft" id="restart">↻ Начать уровень заново</button></div>
+ </section>
+</main>
 <script>
-const data = [
-  { n: 0, name: "НОЛЬ", emoji: "🌟", word: "звёздочек", text: "Ноль — это когда предметов нет." },
-  { n: 1, name: "ОДИН", emoji: "🐰", word: "зайчика", text: "Один зайчик пришёл на полянку!" },
-  { n: 2, name: "ДВА", emoji: "🍎", word: "яблока", text: "Два красных яблочка!" },
-  { n: 3, name: "ТРИ", emoji: "🦋", word: "бабочки", text: "Три красивые бабочки!" },
-  { n: 4, name: "ЧЕТЫРЕ", emoji: "🍄", word: "грибочка", text: "Четыре грибочка в лесу!" },
-  { n: 5, name: "ПЯТЬ", emoji: "🌸", word: "цветочков", text: "Пять ярких цветочков!" },
-  { n: 6, name: "ШЕСТЬ", emoji: "🐞", word: "божьих коровок", text: "Шесть божьих коровок!" },
-  { n: 7, name: "СЕМЬ", emoji: "🍓", word: "ягод", text: "Семь сладких ягод!" },
-  { n: 8, name: "ВОСЕМЬ", emoji: "🐥", word: "цыплят", text: "Восемь пушистых цыплят!" },
-  { n: 9, name: "ДЕВЯТЬ", emoji: "🌼", word: "ромашек", text: "Девять белых ромашек!" },
-  { n: 10, name: "ДЕСЯТЬ", emoji: "🍏", word: "яблок", text: "Десять зелёных яблок!" }
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['Ноль','Один','Два','Три','Четыре','Пять','Шесть','Семь','Восемь','Девять','Десять'];
+const colors=['#7b68bc','#e58b34','#3685c1','#cb4762','#42954d','#9562be','#d9782f','#2b9792','#be527f','#4774be','#bc7a21'];
+const assets={
+ owl:{file:'owl.png.png',alt:'Совушка',emoji:'🦉'},
+ fox:{file:'fox.png',alt:'Лисёнок',emoji:'🦊'},
+ bear:{file:'bear.png',alt:'Медвежонок',emoji:'🐻'},
+ rabbit:{file:'rabbit.png',alt:'Зайчик',emoji:'🐰'},
+ apple:{file:'apple.png',alt:'Яблоко',emoji:'🍎'},
+ mushroom:{file:'mushroom.png',alt:'Гриб',emoji:'🍄'},
+ pear:{file:'pear.png',alt:'Груша',emoji:'🍐'},
+ squirrel:{file:'squirrel.png',alt:'Белочка',emoji:'🐿️'}
+};
+const examples=[
+ {asset:null,story:'На полянке нет ни одного предмета.',label:'Ноль предметов'},
+ {asset:'rabbit',story:'На полянке один зайчик!',label:'Один зайчик'},
+ {asset:'apple',story:'Лисёнок нашёл два яблока!',label:'Два яблока'},
+ {asset:'mushroom',story:'В лесу выросли три гриба!',label:'Три гриба'},
+ {asset:'squirrel',story:'На полянку пришли четыре белочки!',label:'Четыре белочки'},
+ {asset:'pear',story:'Медвежонок собрал пять груш!',label:'Пять груш'},
+ {asset:'apple',story:'Лисёнок собрал шесть яблок!',label:'Шесть яблок'},
+ {asset:'mushroom',story:'В лесу выросли семь грибов!',label:'Семь грибов'},
+ {asset:'pear',story:'Медвежонок нашёл восемь груш!',label:'Восемь груш'},
+ {asset:'rabbit',story:'На полянку прибежали девять зайчиков!',label:'Девять зайчиков'},
+ {asset:'apple',story:'Лисёнок собрал десять яблок!',label:'Десять яблок'}
 ];
-
-let selected = 1;
-
-function makeObjects(item) {
-  return Array(item.n).fill(
-    '<span class="object">' + item.emoji + '</span>'
-  ).join("");
+let selectedNumber=1, mode='learn', level='easy';
+const maxFor=name=>name==='easy'?5:10;
+const rand=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+function shuffle(values){const a=[...values];for(let i=a.length-1;i>0;i--){const j=rand(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function makeOptions(correct,max,howMany=4){
+ const others=range(0,max).filter(n=>n!==correct);
+ return shuffle([correct,...shuffle(others).slice(0,howMany-1)]);
 }
-
-function showNumber(n) {
-  selected = n;
-  const item = data[n];
-
-  document.getElementById("bigNumber").textContent = n;
-  document.getElementById("numberName").textContent = item.name;
-  document.getElementById("description").textContent = item.text;
-  document.getElementById("picture").innerHTML = makeObjects(item);
-
-  document.querySelectorAll(".num-button").forEach(button => {
-    button.classList.toggle(
-      "active",
-      Number(button.dataset.number) === n
-    );
-  });
-
-  clearTrace();
+function orderOptions(values){
+ const a=shuffle(values);if(a.every((n,i)=>n===values[i])) return [...a.slice(1),a[0]];return a;
 }
-
-function speakNumber() {
-  if (!("speechSynthesis" in window)) {
-    alert("К сожалению, этот браузер не поддерживает озвучивание.");
-    return;
+function makeTask(type,max){
+ const advanced=max===10;
+ const blockStart=(len)=>rand(advanced?Math.min(3,max-len+1):0,max-len+1);
+ if(type==='missing'){
+  const len=advanced?5:4,start=blockStart(len),values=range(start,start+len-1),index=rand(1,len-2);
+  return {type,title:'Пропущенное число',question:'Какого числа не хватает?',instruction:'Выбери число для пустого окошка.',guide:'owl',values,blanks:[index],targets:[values[index]],options:makeOptions(values[index],max),hint:'Посчитай по порядку.'};
+ }
+ if(type==='before'||type==='after'){
+  const isBefore=type==='before';
+  const n=rand(isBefore?(advanced?5:1):(advanced?4:0),isBefore?max:max-1);
+  const target=isBefore?n-1:n+1;
+  return {type,title:isBefore?'Предыдущее число':'Следующее число',question:isBefore?'Какое число стоит перед числом '+n+'?':'Какое число стоит после числа '+n+'?',instruction:'Выбери правильный ответ.',guide:isBefore?'fox':'bear',values:isBefore?[target,n]:[n,target],blanks:[isBefore?0:1],targets:[target],options:makeOptions(target,max),focus:isBefore?1:0,hint:isBefore?'Предыдущее число на один меньше.':'Следующее число на один больше.'};
+ }
+ if(type==='neighbors'){
+  const n=rand(advanced?5:1,max-1);
+  return {type,title:'Соседи числа',question:'Назови соседей числа '+n+'.',instruction:'Сначала выбери число слева, затем справа.',guide:'owl',values:[n-1,n,n+1],blanks:[0,2],targets:[n-1,n+1],focus:1,hint:'Слева число на один меньше, справа — на один больше.'};
+ }
+ if(type==='ascending'||type==='descending'){
+  const up=type==='ascending',len=advanced?5:4;
+  let values=shuffle(range(advanced?2:0,max)).slice(0,len).sort((a,b)=>up?a-b:b-a);
+  return {type,title:up?'От меньшего к большему':'От большего к меньшему',question:up?'Расставь числа по возрастанию.':'Расставь числа по убыванию.',instruction:up?'Нажимай числа от самого маленького к самому большому.':'Нажимай числа от самого большого к самому маленькому.',guide:up?'fox':'bear',values,blanks:range(0,len-1),targets:[...values],options:orderOptions(values),hint:up?'Начни с самого маленького числа.':'Начни с самого большого числа.'};
+ }
+ if(type==='error'){
+  const len=5,start=blockStart(len),values=range(start,start+len-1);
+  const index=rand(1,len-2),outside=range(0,max).filter(n=>!values.includes(n));
+  const shown=[...values];shown[index]=outside[rand(0,outside.length-1)];
+  return {type,title:'Ошибка в числовом ряду',question:'Какое число стоит не на своём месте?',instruction:'Числа должны идти по порядку. Нажми на неправильное число прямо в ряду.',guide:'fox',values,shown,errorIndex:index,targets:[index],hint:'Начни с первого числа и посчитай по порядку.'};
+ }
+ const len=advanced?6:5,start=blockStart(len),values=range(start,start+len-1);
+ const blanks=advanced?[1,4]:[1,3];
+ return {type:'restore',title:'Восстанови числовой ряд',question:'Какие числа пропущены?',instruction:'Заполняй пустые окошки слева направо.',guide:'owl',values,blanks,targets:blanks.map(i=>values[i]),hint:'Найди число, которое следует за предыдущим.'};
+}
+function makeLevel(name){
+ const max=maxFor(name);
+ const types=['missing','before','after','neighbors','ascending','descending','error','restore','neighbors','restore'];
+ return {tasks:types.map(type=>makeTask(type,max)),index:0,stars:0,step:0,done:false,showHint:false,wrong:null,message:'',finished:false};
+}
+let sessions={easy:makeLevel('easy'),hard:makeLevel('hard')};
+const session=()=>sessions[level];
+const task=()=>session().tasks[session().index];
+function setMode(name){
+ mode=name;$('learnPanel').hidden=name!=='learn';$('practicePanel').hidden=name!=='practice';
+ $('learnMode').setAttribute('aria-pressed',String(name==='learn'));
+ $('practiceMode').setAttribute('aria-pressed',String(name==='practice'));
+ if(name==='practice')renderPractice();
+}
+function createButton(text,cls,fn,label){
+ const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;b.onclick=fn;
+ if(label)b.setAttribute('aria-label',label);return b;
+}
+function renderLearn(){
+ const n=selectedNumber,ex=examples[n],root=$('numberPicks');
+ root.replaceChildren();
+ for(let i=0;i<=10;i++){
+  const b=createButton(i,'pick',()=>chooseNumber(i),'Число '+i);
+  b.setAttribute('aria-pressed',String(i===n));root.appendChild(b);
+ }
+ $('bigDigit').textContent=n;$('digitName').textContent=names[n];$('digitCaption').textContent='Число '+n;
+ $('digitCard').style.setProperty('--digit',colors[n]);$('learnStory').textContent=ex.story;
+ const objects=$('objects');objects.replaceChildren();objects.setAttribute('data-count',String(n));objects.setAttribute('aria-label',ex.label);
+ if(n===0){const empty=document.createElement('div');empty.className='empty';empty.textContent='Ноль — это когда предметов совсем нет.';objects.appendChild(empty);}
+ else{
+  const asset=assets[ex.asset];
+  for(let i=0;i<n;i++){
+   const el=document.createElement('div');el.className='object';el.setAttribute('aria-hidden','true');
+   const img=document.createElement('img');img.src='images/'+asset.file;img.alt='';img.decoding='async';img.width=110;img.height=110;
+   img.onerror=()=>{const fallback=document.createElement('span');fallback.className='fallback';fallback.textContent=asset.emoji;el.replaceChildren(fallback);};
+   el.appendChild(img);objects.appendChild(el);
   }
-
-  window.speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(
-    data[selected].name.toLowerCase()
-  );
-
-  utterance.lang = "ru-RU";
-  utterance.rate = 0.8;
-  utterance.pitch = 1.1;
-
-  window.speechSynthesis.speak(utterance);
+ }
+ $('learnNote').textContent=n===0?'Число 0 означает отсутствие предметов.':n===1?'Число 1 показывает, что предмет один.':'Всего предметов на полянке: '+n+'.';
+ $('prevNumber').disabled=n===0;$('nextNumber').disabled=n===10;
 }
-
-// Создаём кнопки с цифрами
-
-const numberButtons = document.getElementById("numbers");
-
-data.forEach(item => {
-  const button = document.createElement("button");
-  button.className = "num-button";
-  button.textContent = item.n;
-  button.dataset.number = item.n;
-  button.onclick = () => showNumber(item.n);
-  numberButtons.appendChild(button);
-});
-
-// Поле для написания цифр
-
-const canvas = document.getElementById("trace");
-const ctx = canvas.getContext("2d");
-
-let drawing = false;
-let lastPoint = null;
-
-function setupCanvas() {
-  const rect = canvas.getBoundingClientRect();
-  const ratio = window.devicePixelRatio || 1;
-
-  canvas.width = rect.width * ratio;
-  canvas.height = rect.height * ratio;
-
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-  clearTrace();
+function chooseNumber(n){if(n<0||n>10)return;selectedNumber=n;renderLearn();}
+function switchLevel(name){if(!sessions[name])return;level=name;renderPractice();}
+function startPractice(){level=selectedNumber<=5?'easy':'hard';setMode('practice');}
+function renderProgress(){
+ const s=session();
+ $('easy').setAttribute('aria-pressed',String(level==='easy'));$('hard').setAttribute('aria-pressed',String(level==='hard'));
+ $('score').textContent='⭐ '+s.stars+' / '+s.tasks.length;
+ $('progressText').textContent=s.finished?'Уровень завершён':'Задание '+(s.index+1)+' из '+s.tasks.length;
+ $('progressFill').style.width=(s.stars/s.tasks.length*100)+'%';$('progressTrack').setAttribute('aria-valuenow',String(s.stars));
 }
-
-// Показываем образец только по нажатию кнопки
-
-function showTrace() {
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-
-  ctx.clearRect(0, 0, width, height);
-
-  ctx.save();
-  ctx.font = "bold 140px Arial";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillStyle = "#c5e8c5";
-  ctx.fillText(selected, width / 2, height / 2);
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = "#78b987";
-  ctx.setLineDash([5, 5]);
-  ctx.strokeText(selected, width / 2, height / 2);
-  ctx.restore();
-}
-
-// Полностью очищаем поле
-
-function clearTrace() {
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-
-  ctx.clearRect(0, 0, width, height);
-}
-
-// Определяем положение указателя
-
-function getPoint(event) {
-  const rect = canvas.getBoundingClientRect();
-
-  return {
-    x: event.clientX - rect.left,
-    y: event.clientY - rect.top
-  };
-}
-
-// Начало рисования
-
-canvas.addEventListener("pointerdown", event => {
-  event.preventDefault();
-
-  drawing = true;
-  lastPoint = getPoint(event);
-
-  canvas.setPointerCapture(event.pointerId);
-
-  ctx.beginPath();
-  ctx.arc(lastPoint.x, lastPoint.y, 4.5, 0, Math.PI * 2);
-  ctx.fillStyle = "#e58a62";
-  ctx.fill();
-});
-
-// Продолжение рисования
-
-canvas.addEventListener("pointermove", event => {
-  if (!drawing) return;
-
-  event.preventDefault();
-
-  const point = getPoint(event);
-
-  ctx.beginPath();
-  ctx.moveTo(lastPoint.x, lastPoint.y);
-  ctx.lineTo(point.x, point.y);
-
-  ctx.strokeStyle = "#e58a62";
-  ctx.lineWidth = 9;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.stroke();
-
-  lastPoint = point;
-});
-
-function stopDrawing() {
-  drawing = false;
-  lastPoint = null;
-}
-
-canvas.addEventListener("pointerup", stopDrawing);
-canvas.addEventListener("pointercancel", stopDrawing);
-canvas.addEventListener("lostpointercapture", stopDrawing);
-
-// Игра «Найди цифру»
-
-let quizAnswer = 1;
-let quizLocked = false;
-
-function newQuiz() {
-  quizLocked = false;
-
-  quizAnswer = Math.floor(Math.random() * 11);
-
-  const item = data[quizAnswer];
-
-  document.getElementById("quizQuestion").textContent =
-    "Сколько " + item.word + " на картинке?";
-
-  document.getElementById("quizPicture").innerHTML =
-    makeObjects(item);
-
-  document.getElementById("quizMessage").textContent =
-    "Посчитай и найди правильную цифру! 🌸";
-
-  const choices = new Set([quizAnswer]);
-
-  while (choices.size < 3) {
-    choices.add(Math.floor(Math.random() * 11));
-  }
-
-  const options = Array.from(choices).sort(
-    () => Math.random() - 0.5
-  );
-
-  const area = document.getElementById("quizOptions");
-  area.innerHTML = "";
-
-  options.forEach(n => {
-    const button = document.createElement("button");
-    button.className = "quiz-button";
-    button.textContent = n;
-
-    button.onclick = () => {
-      if (quizLocked) return;
-
-      if (n === quizAnswer) {
-        quizLocked = true;
-
-        document.getElementById("quizMessage").textContent =
-          "🎉 Правильно! Ты замечательно считаешь!";
-
-        button.style.background = "#c9f3c9";
-      } else {
-        document.getElementById("quizMessage").textContent =
-          "🌷 Попробуй ещё раз! Посчитай предметы.";
-
-        button.style.background = "#ffe0df";
-      }
-    };
-
-    area.appendChild(button);
+function renderRow(t,s){
+ const row=$('numberRow');row.replaceChildren();
+ if(t.type==='error'){
+  t.shown.forEach((value,i)=>{
+   const text=s.done?t.values[i]:value;
+   const b=createButton(text,'tile clickable'+(s.done&&i===t.errorIndex?' corrected':'')+(s.wrong===i?' error-pick':''),()=>chooseAnswer(i),'Проверить число '+value+' на месте '+(i+1));
+   b.disabled=s.done;row.appendChild(b);
   });
+  return;
+ }
+ t.values.forEach((value,i)=>{
+  if(i>0){const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='→';arrow.setAttribute('aria-hidden','true');row.appendChild(arrow);}
+  const pos=t.blanks.indexOf(i),isBlank=pos!==-1,filled=isBlank&&pos<s.step,active=isBlank&&pos===s.step&&!s.done;
+  const tile=document.createElement('div');
+  tile.className='tile'+(i===t.focus?' target':'')+(isBlank?(filled?' filled':' missing'):'')+(active?' active':'');
+  tile.textContent=isBlank&&!filled?'?':value;
+  tile.setAttribute('aria-label',isBlank&&!filled?'Пустое окошко':String(value));row.appendChild(tile);
+ });
 }
-
-// Запуск игры
-
-setupCanvas();
-window.addEventListener("resize", setupCanvas);
-
-showNumber(1);
-newQuiz();
-
+function choicesFor(t,s,max){
+ if(t.options)return t.options;
+ if(!t.stepOptions)t.stepOptions=t.targets.map(value=>makeOptions(value,max));
+ return t.stepOptions[Math.min(s.step,t.targets.length-1)];
+}
+function renderPractice(){
+ const s=session();renderProgress();$('task').hidden=s.finished;$('finish').hidden=!s.finished;
+ if(s.finished){
+  $('finishStars').textContent='⭐'.repeat(s.tasks.length);$('finishNext').hidden=level==='hard';return;
+ }
+ const t=task(), max=maxFor(level),guide=assets[t.guide];
+ $('taskGuide').src='images/'+guide.file;$('taskGuide').alt=guide.alt;
+ $('taskKind').textContent=t.title;$('question').textContent=t.question;$('taskInstruction').textContent=t.instruction;
+ renderRow(t,s);
+ const answers=$('answers');answers.replaceChildren();answers.hidden=t.type==='error';
+ if(t.type!=='error'){
+  const order=t.type==='ascending'||t.type==='descending';
+  for(const n of choicesFor(t,s,max)){
+   const used=order&&t.targets.slice(0,s.step).includes(n);
+   const b=createButton(n,'answer-key'+(s.wrong===n?' bad':''),()=>chooseAnswer(n),'Выбрать число '+n);
+   b.disabled=s.done||used;answers.appendChild(b);
+  }
+ }
+ $('feedback').textContent=s.message||(t.type==='error'?'Выбери число в ряду.':'Выбери правильное число.');
+ $('feedback').className='feedback'+(s.wrong!==null?' wrong':s.done||s.step>0?' good':'');
+ $('nextTask').hidden=!s.done;$('nextTask').textContent=s.index===s.tasks.length-1?'Посмотреть результат →':'Следующее задание →';
+ $('hint').disabled=s.done;$('hint').textContent=s.showHint&&!s.done?'Скрыть подсказку':'💡 Подсказка';
+ $('hint').setAttribute('aria-expanded',String(s.showHint&&!s.done));$('hintBox').hidden=!s.showHint||s.done;
+ if(s.showHint&&!s.done){
+  $('hintText').textContent=t.hint;const line=$('hintLine');line.replaceChildren();
+  const values=range(0,max);if(t.type==='descending')values.reverse();
+  for(const n of values){const el=document.createElement('span');el.className='hint-num';el.textContent=n;line.appendChild(el);}
+ }
+}
+function chooseAnswer(n){
+ const s=session();if(s.done||s.finished)return false;
+ const t=task(), expected=t.targets[s.step];
+ if(n!==expected){s.wrong=n;s.message='Попробуй ещё раз! Ты обязательно справишься.';renderPractice();return false;}
+ s.wrong=null;s.step++;s.showHint=false;
+ if(s.step===t.targets.length){s.done=true;s.stars++;s.message='🌟 Правильно! Отличная работа!';}
+ else{s.message='Правильно! Теперь заполни следующее окошко.';}
+ renderPractice();return true;
+}
+function nextTask(){
+ const s=session();if(!s.done||s.finished)return;
+ if(s.index===s.tasks.length-1){s.finished=true;renderPractice();return;}
+ s.index++;s.step=0;s.done=false;s.showHint=false;s.wrong=null;s.message='';renderPractice();
+}
+function restartLevel(){sessions[level]=makeLevel(level);renderPractice();}
+$('learnMode').onclick=()=>setMode('learn');
+$('practiceMode').onclick=()=>setMode('practice');
+$('prevNumber').onclick=()=>chooseNumber(selectedNumber-1);
+$('nextNumber').onclick=()=>chooseNumber(selectedNumber+1);
+$('startPractice').onclick=startPractice;
+$('easy').onclick=()=>switchLevel('easy');
+$('hard').onclick=()=>switchLevel('hard');
+$('hint').onclick=()=>{const s=session();if(!s.done){s.showHint=!s.showHint;renderPractice();}};
+$('nextTask').onclick=nextTask;
+$('restart').onclick=restartLevel;
+$('finishAgain').onclick=restartLevel;
+$('finishNext').onclick=()=>switchLevel('hard');
+renderLearn();renderPractice();
 </script>
-
 </body>
 </html>
