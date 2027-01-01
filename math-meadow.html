@@ -1,599 +1,159 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Математическая полянка</title>
-
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  color: #42634d;
-  background: linear-gradient(135deg,#e8f8e9,#fff4d8,#e6f4ff);
-}
-
-.container {
-  max-width: 850px;
-  margin: auto;
-  padding: 25px;
-  background: rgba(255,255,255,.94);
-  border-radius: 28px;
-  box-shadow: 0 8px 25px #789b7a35;
-}
-
-h1 { color: #39845d; font-size: 32px; }
-.subtitle { font-size: 18px; }
-
-.friends {
-  font-size: 55px;
-  margin: 12px;
-}
-
-.progress {
-  height: 15px;
-  background: #e4eee2;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 20px 0;
-}
-
-#bar {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg,#8bd69b,#42aa78);
-  transition: width .3s;
-}
-
-.task {
-  padding: 22px;
-  border-radius: 22px;
-  background: #f3faed;
-  min-height: 270px;
-}
-
-#question {
-  font-size: 24px;
-  font-weight: bold;
-  color: #477b67;
-  margin: 15px 0;
-}
-
-#picture {
-  font-size: 43px;
-  line-height: 1.7;
-  min-height: 95px;
-  overflow-wrap: anywhere;
-}
-
-.answers {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 20px 0;
-}
-
-.answer {
-  min-width: 75px;
-  padding: 15px 23px;
-  font-size: 25px;
-  border: 2px solid #a8d7b1;
-  background: #fff;
-  color: #477b67;
-  border-radius: 18px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.answer:hover:not(:disabled) {
-  background: #e1f5df;
-  transform: scale(1.04);
-}
-
-.answer:disabled {
-  cursor: default;
-  opacity: .8;
-}
-
-button.main {
-  border: none;
-  border-radius: 25px;
-  padding: 14px 25px;
-  margin: 8px;
-  background: #d9eedf;
-  color: #477b67;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button.main:hover:not(:disabled) {
-  background: #c4e7ce;
-}
-
-button.main:disabled {
-  opacity: .5;
-  cursor: default;
-}
-
-#feedback {
-  min-height: 35px;
-  font-size: 20px;
-  font-weight: bold;
-  margin: 12px;
-}
-
-#score {
-  font-size: 18px;
-  color: #8a7047;
-}
-
-#audioStatus {
-  font-size: 14px;
-  min-height: 20px;
-  margin-top: 8px;
-}
-
-@media(max-width:500px) {
-  body { padding: 8px; }
-  .container { padding: 14px; }
-  h1 { font-size: 25px; }
-  #question { font-size: 20px; }
-  .answer { min-width: 65px; padding: 12px 17px; }
-}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лесные математические задачки — Лесная академия знаний</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=SndALI16g8_rwEiUvPQLw3_ns8D9nBrJF-CtxbXMHOM3KHTketWnYmh9q1dnc-RCcvVFw9Y2EkWGvlkvZRBuk_D5vyL9oZMSKRHXiSYXVJV9C0Q5VjwBgvrYLZM5vMp-JciFc2TK_wuRY-14OFajqKEjUudZ_9UXpN0hTq35kAv5qjCf2ga37--gMd6vnD6mXzqNg456jVnMEHE7e596sA6-qZLhm8UwMeLZECN6yVxvEbXRHjjFYKe3kC1iRyaZHTyHdoyCmvGhKKul_AoCjWt2VTffgp7M8HtqCQsiLyCRk7Y5TAdnlHeGdRSZWcwG" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMGUyOTQ5MjQzOTRhZmM0MmE2NzhmMmE5ZCZmbj1tYXRoLW1lYWRvdy5odG1sJmNkPWF0dGFjaG1lbnQmdHM9NDk5NjcwJnA9ZnMmY2lkPTEmc2lnPTQxYTU4NGU4NmFmNDk2OTk3NzlkZTY2MWYwMTY2MTZhN2ZlMjRkMzM4MTk1NzViNGMyYmVhNmJmNDJkOTMzYmQmdj0w"/><style>
+:root{--ink:#254e37;--green:#287445;--gold:#ffcb54;--paper:#fffdf5;--line:#c8dfb5;--muted:#53725b}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:18px/1.45 Arial,sans-serif;background:linear-gradient(180deg,#e1f3dc,#fdf7e4 63%,#e0f0d7);min-height:100vh}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:4px solid #e8a82c;outline-offset:3px}button:disabled{cursor:default}
+.hero{background:linear-gradient(90deg,rgba(16,54,30,.72),rgba(22,67,38,.44),rgba(16,54,30,.65)),url('images/forest-background.png') center 43%/cover;color:#fff;text-align:center;padding:18px 18px 22px;border-bottom:5px solid #9dbf70}.brand{display:inline-flex;align-items:center;gap:12px;font-size:15px;letter-spacing:.04em;font-weight:700;color:#fffde8}.brand img{width:53px;height:53px;border-radius:50%;object-fit:cover;border:2px solid #fff3cc}.hero h1{font-size:clamp(28px,4.2vw,43px);line-height:1.13;margin:9px 0 7px;text-shadow:0 2px 6px #193c20}.hero p{margin:0;color:#f6ffdf;font-weight:700}
+nav{display:flex;justify-content:center;gap:clamp(10px,4vw,36px);flex-wrap:wrap;background:#fffff9;padding:12px 16px;border-bottom:1px solid #d6e5c7}nav a{text-decoration:none;color:#37603e;font-weight:700;font-size:15px}nav a.current{color:#26723d;text-decoration:underline;text-underline-offset:5px}
+main{width:min(1190px,100%);margin:0 auto;padding:18px clamp(12px,3vw,26px) 25px}.progress-card{padding:13px 20px;background:#fffef6;border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 16px #43662a14;display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 22px;margin-bottom:16px}.progress-heading{display:flex;justify-content:space-between;font-size:16px;font-weight:700;gap:14px}.progress-track{height:10px;background:#e4eedb;border-radius:10px;overflow:hidden}.progress-fill{background:linear-gradient(90deg,#65b95c,#2c8a47);height:100%;width:0;transition:width .25s}.stars{grid-row:span 2;display:flex;align-items:center;gap:3px}.stars img{width:25px;height:25px;object-fit:contain;filter:grayscale(1);opacity:.28}.stars img.earned{filter:none;opacity:1}.star-score{font-size:15px;font-weight:700;margin-left:7px;white-space:nowrap}
+.game{display:grid;grid-template-columns:minmax(205px,245px) minmax(0,1fr);gap:18px;align-items:stretch}.guide{background:linear-gradient(180deg,#f6ffe9,#e2f1d0);border-radius:25px;border:2px solid #c5dfb2;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 15px;text-align:center;box-shadow:0 6px 21px #44642915}.guide img{width:96%;max-width:225px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(48,88,31,.13))}.guide h2{margin:14px 0 5px;font-size:24px}.guide p{font-size:16px;margin:0;color:#52735a}.helper{margin-top:20px;background:#fffdf4;border:1px solid #d1e5c3;border-radius:15px;padding:12px;font-weight:700;min-height:66px;width:100%}
+.play{background:var(--paper);border:2px solid #d4e4c5;border-radius:26px;box-shadow:0 7px 26px #44642915;overflow:hidden;padding:clamp(14px,2.4vw,25px);display:flex;flex-direction:column;align-items:center}.mode{font-size:15px;font-weight:700;color:#43804a;margin:0 0 6px;text-align:center}.story{font-size:clamp(19px,2.15vw,24px);text-align:center;line-height:1.4;margin:0 0 9px;max-width:780px}.question{font-size:clamp(22px,2.8vw,30px);text-align:center;line-height:1.2;margin:0 0 15px;color:#245e35}.visual{width:100%;min-height:200px;border:2px solid #bfd99e;border-radius:20px;background:linear-gradient(180deg,#e3f5de,#f4fce9 60%,#d1ebaf);padding:11px 10px 14px;display:flex;gap:9px;align-items:stretch;justify-content:center;position:relative;isolation:isolate}.visual:before{content:'';position:absolute;inset:0;border-radius:18px;opacity:.10;z-index:-1;background:url('images/forest-background.png') center/cover}
+.group{flex:1;min-width:0;background:#ffffffc9;border:1px solid #c5dfb1;border-radius:15px;padding:9px 8px;display:flex;flex-direction:column;justify-content:center;align-items:center}.group.single{max-width:680px}.group-title{font-size:16px;font-weight:700;text-align:center;margin:0 0 6px;color:#396a43}.group-title b{display:inline-block;font-size:21px;color:#865327}.pictures{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;align-content:center}.item{position:relative;width:min(30%,91px);aspect-ratio:1;display:grid;place-items:center}.single .item{width:min(18.5%,95px)}.item img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #33521c33);user-select:none;pointer-events:none}.item.removed img{opacity:.34;filter:grayscale(.45)}.item.removed::after{content:'×';position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(35px,5.5vw,75px);font-weight:700;line-height:1;color:#c73736;text-shadow:0 1px 3px white}.item.marked{border:2px solid #deb44f;background:#fff4cd;border-radius:13px}.operator{align-self:center;font-size:clamp(29px,4.2vw,43px);font-weight:800;color:#397848;flex-shrink:0}.unknown .pictures{max-width:95px;align-items:center;min-height:92px}.unknown-mark{font-size:66px;line-height:1;font-weight:bold;color:#a86a1d;display:grid;place-items:center;min-width:80px;aspect-ratio:1;border:3px dashed #dfb55d;border-radius:20px;background:#fff4ce}.together{font-size:16px;text-align:center;font-weight:700;color:#50714c;margin:8px 0 0}.part-label{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px;font-size:15px;font-weight:700}.part-label span{display:inline-flex;gap:5px;align-items:center}.key-known,.key-unknown{display:inline-block;width:17px;height:17px;border-radius:4px;border:2px solid #deb44f;background:#fff4cd}.key-unknown{background:#fff;border-color:#c5dfb1}
+.count-instruction{font-size:18px;font-weight:700;margin:15px 0 9px;text-align:center}.answers{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}.answer{font-size:34px;font-weight:800;min-width:80px;padding:9px 17px;background:white;border:3px solid #b5d4a0;border-radius:17px;box-shadow:0 4px 0 #c5dfb3;line-height:1.25}.answer.equation{font-size:clamp(20px,3vw,27px);min-width:0;white-space:nowrap}.answer:not(:disabled):hover{background:#e8f6dd;border-color:#76b568;transform:translateY(-2px)}.answer.right{background:#d9f3c9;border-color:#56a64d;box-shadow:0 4px 0 #a6d69d;color:#246437}.answer.wrong{background:#ffeadc;border-color:#e8a06a;color:#9e4e25;box-shadow:0 4px 0 #f6cbb0}.answer:disabled:not(.right){opacity:.6}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px;margin-top:15px;width:100%}.btn{border:2px solid transparent;border-radius:14px;font-weight:700;padding:10px 17px;min-height:45px}.btn.primary{background:#39834b;color:white;box-shadow:0 4px 0 #28683a}.btn.primary:hover{background:#2b743d}.btn.secondary{border-color:#c5dcb6;background:#eff7e6}.btn.secondary:hover{background:#ddefd1}.feedback{font-size:18px;font-weight:700;min-height:27px;margin:12px 0 0;text-align:center;color:#4b6c4c}.feedback.good{color:#237038}.feedback.retry{color:#925221}.solution{font-size:clamp(23px,3.8vw,33px);font-weight:800;color:#287445;background:#eaf7de;border-radius:13px;padding:5px 16px;margin:10px 0 0}
+.finish{background:linear-gradient(150deg,#fffbe5,#f5ffed);border:2px solid #b6d59e;border-radius:26px;box-shadow:0 7px 26px #44642915;text-align:center;padding:26px 18px}.finish .finish-art{display:flex;justify-content:center;align-items:center;gap:12px}.finish-art img{width:min(30%,190px);object-fit:contain}.finish-art .finish-star{width:min(22%,140px);filter:drop-shadow(0 6px 8px #f4cf6270)}.finish h2{font-size:clamp(28px,5vw,41px);margin:10px 0;color:#287445}.finish p{margin:5px 0 12px}.finish strong{font-size:24px;color:#8f5b1d}.bottom-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 0;font-size:15px}.bottom-bar a{font-weight:700;color:#3a7047;text-decoration:none}.plain{background:transparent;border:none;text-decoration:underline;text-underline-offset:3px;font-size:15px;font-weight:700;padding:10px}.plain:hover{color:#1b7939}.footer{text-align:center;padding:19px;color:#526e4e;font-size:14px;border-top:1px solid #c8dfb5}[hidden]{display:none!important}
+@media(min-width:1000px){.visual{min-height:210px}.group .item{max-width:85px}.group.single .item{max-width:87px}}
+@media(max-width:800px){.game{grid-template-columns:1fr;gap:12px}.guide{flex-direction:row;gap:14px;justify-content:flex-start;padding:12px;text-align:left}.guide img{width:104px;max-width:31%}.guide h2{margin:0;font-size:21px}.helper{display:none}.progress-card{padding:12px;grid-template-columns:1fr}.stars{grid-row:auto;justify-content:center}.progress-heading{grid-column:1}.progress-track{grid-column:1}.play{padding:14px}.visual{min-height:150px;padding:8px 6px;gap:5px}.group{padding:7px 5px}.group-title{font-size:14px}.group-title b{font-size:18px}.pictures{gap:3px}.hero{padding:13px 12px 17px}.brand img{width:42px;height:42px}.hero p{font-size:15px}.answer{min-width:68px;font-size:30px}.stars img{width:23px;height:23px}.count-instruction{font-size:17px}.unknown-mark{min-width:60px;font-size:48px}.unknown .pictures{min-height:75px}}
+@media(max-width:390px){.stars img{width:19px;height:19px}.stars{gap:2px}.star-score{font-size:13px}.answer{min-width:60px;padding:8px 10px}.btn{padding:9px 12px;font-size:16px}.answers{gap:8px}.part-label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-
 <body>
-
-<div class="container">
-
-  <h1>🌼 Математическая полянка 🌼</h1>
-
-  <div class="subtitle">
-    Приключения Лисёнка, Совушки и Медвежонка!
-  </div>
-
-  <div class="friends">🦊 🦉 🐻</div>
-
-  <button class="main" id="start" onclick="playIntroduction()">
-    🎤 Поздороваться с друзьями
-  </button>
-
-  <div class="progress">
-    <div id="bar"></div>
-  </div>
-
-  <div id="counter">Задание 1 из 10</div>
-
-  <div class="task">
-    <div id="question"></div>
-    <div id="picture"></div>
-    <div class="answers" id="answers"></div>
-    <div id="feedback" aria-live="polite"></div>
-  </div>
-
-  <div id="score">Правильных ответов: 0</div>
-
-  <button class="main" id="listen" onclick="speakQuestion()">
-    🔊 Послушать задание
-  </button>
-
-  <button class="main" id="next" onclick="nextTask()" disabled>
-    Следующее задание ➜
-  </button>
-
-  <button class="main" onclick="restart()">
-    🔄 Начать сначала
-  </button>
-
-  <div id="audioStatus" aria-live="polite"></div>
-
+<header class="hero">
+<div class="brand"><img src="images/logo.png" alt="">Учимся вместе</div>
+<h1>Лесные математические задачки</h1>
+<p>Лесная академия знаний · Решаем задачи в пределах 10</p>
+</header>
+<nav aria-label="Разделы сайта">
+<a href="index.html">Главная</a><a href="world.html">Наш мир</a><a href="games.html" class="current">Игры и задания</a><a href="parents.html">Родителям</a>
+</nav>
+<main>
+<section class="progress-card" aria-label="Успехи в игре">
+<div class="progress-heading"><span id="levelLabel">Задание 1 из 10</span><span id="progressLabel">Выполнено 0 из 10</span></div>
+<div class="stars" id="stars" role="img" aria-label="Собрано 0 звёзд"></div>
+<div class="progress-track" role="progressbar" aria-label="Выполненные задания" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress"><div class="progress-fill" id="progressFill"></div></div>
+</section>
+<div id="game" class="game">
+<aside class="guide">
+<img id="guideImage" src="images/fox.png" alt="Лисёнок">
+<div><h2 id="guideName">Лисёнок</h2><p id="guideText">Помоги мне решить лесную задачку!</p></div>
+<div class="helper" id="helper">Рассмотри картинки и реши задачу.</div>
+</aside>
+<section class="play" aria-labelledby="question">
+<p class="mode" id="mode"></p><p class="story" id="story"></p><h2 class="question" id="question"></h2>
+<div id="visual" class="visual" role="group" aria-label="Иллюстрация к задаче"></div>
+<div class="part-label" id="legend" hidden><span><i class="key-known"></i>Известная часть</span><span><i class="key-unknown"></i>Другая часть</span></div>
+<p class="count-instruction" id="instruction"></p><div class="answers" id="answers"></div>
+<div class="solution" id="solution" hidden></div>
+<div class="feedback" aria-live="polite" id="feedback"></div>
+<div class="actions">
+<button class="btn secondary" id="hint">Подсказка</button>
+<button class="btn primary" id="next" hidden>Следующее задание →</button>
 </div>
-
+</section>
+</div>
+<section class="finish" id="finish" hidden>
+<div class="finish-art"><img src="images/fox.png" alt="Лисёнок"><img class="finish-star" src="images/star.png" alt="Золотая звезда"><img src="images/owl.png.png" alt="Сова-профессор"></div>
+<h2>Ты — настоящий знаток задач!</h2><p>Ты помог лесным друзьям решить все 10 задач.</p><strong>10 из 10 золотых звёздочек!</strong><p>Ты учился складывать, вычитать и находить недостающую часть числа.</p>
+<button class="btn primary" id="playAgain">Играть ещё раз</button>
+</section>
+<div class="bottom-bar"><a href="games.html">← Вернуться к играм</a><button class="plain" id="restart">Начать сначала</button></div>
+</main>
+<footer class="footer">Учимся вместе — Лесная академия знаний</footer>
 <script>
-
-
-// Все аудиозаписи
-
-const audioFiles = {
-  hello: "audio/voice_1.mp3",
-  welcome: "audio/voice_2a.mp3",
-  invitation: "audio/voice_2b.mp3",
-  instruction: "audio/voice_4.mp3",
-
-  question1: "audio/voice_3.mp3",
-  question2: "audio/task-2.mp3.mp3",
-  question3: "audio/task-3.mp3.mp3",
-  question4: "audio/task-4.mp3.mp3",
-  question5: "audio/task-5.mp3.mp3",
-  question6: "audio/task-6.mp3.mp3",
-  question7: "audio/task-7.mp3.mp3",
-  question8: "audio/task-8.mp3.mp3",
-  question9: "audio/task-9.mp3.mp3",
-  question10: "audio/task-10.mp3.mp3",
-
-  praise: "audio/task-1.mp3.mp3",
-  finish: "audio/task-11.mp3.mp3"
+'use strict';
+const characters={
+ fox:{file:'fox.png',name:'Лисёнок'},bear:{file:'bear.png',name:'Медвежонок'},
+ rabbit:{file:'rabbit.png',name:'Зайчик'},squirrel:{file:'squirrel.png',name:'Белочка'},
+ owl:{file:'owl.png.png',name:'Сова-профессор'}
 };
-
-
-// Управление звуком
-
-
-const player = new Audio();
-player.preload = "auto";
-
-let audioVersion = 0;
-let cancelClip = null;
-
-function stopAudio() {
-  audioVersion++;
-
-  if (cancelClip) {
-    cancelClip(false);
-  }
-
-  player.pause();
-  player.removeAttribute("src");
-  player.load();
-
-  document.getElementById("audioStatus").textContent = "";
-}
-
-function playClip(name, version) {
-  return new Promise(resolve => {
-
-    if (version !== audioVersion || !audioFiles[name]) {
-      resolve(false);
-      return;
-    }
-
-    let settled = false;
-
-    function complete(success) {
-      if (settled) return;
-      settled = true;
-
-      player.removeEventListener("ended", onEnded);
-      player.removeEventListener("error", onError);
-
-      if (cancelClip === complete) {
-        cancelClip = null;
-      }
-
-      resolve(success);
-    }
-
-    function onEnded() {
-      complete(true);
-    }
-
-    function onError() {
-      if (version === audioVersion) {
-        document.getElementById("audioStatus").textContent =
-          "Не удалось воспроизвести запись: " + audioFiles[name];
-      }
-      complete(false);
-    }
-
-    cancelClip = complete;
-
-    player.addEventListener("ended", onEnded);
-    player.addEventListener("error", onError);
-
-    player.src = audioFiles[name];
-
-    player.play().catch(onError);
-  });
-}
-
-async function playSequence(names) {
-  stopAudio();
-
-  const version = audioVersion;
-
-  document.getElementById("audioStatus").textContent =
-    "🔊 Звучит запись...";
-
-  for (const name of names) {
-    if (version !== audioVersion) return;
-
-    const success = await playClip(name, version);
-
-    if (!success || version !== audioVersion) return;
-  }
-
-  if (version === audioVersion) {
-    document.getElementById("audioStatus").textContent = "";
-  }
-}
-
-
-// Приветствие
-
-function playIntroduction() {
-  if (finished) return;
-
-  playSequence([
-    "hello",
-    "welcome",
-    "invitation",
-    "instruction",
-    "question" + (current + 1)
-  ]);
-}
-
-
-// Озвучивание текущего задания
-
-function speakQuestion() {
-  if (finished) return;
-
-  playSequence([
-    "question" + (current + 1)
-  ]);
-}
-
-
-// Десять заданий
-
-const tasks = [
- {
-  q:"Посчитай цветочки на полянке!",
-  p:"🌼 🌼 🌼",
-  a:["2","3","4"],
-  correct:"3"
- },
- {
-  q:"Совушка загадала цифру. Найди цифру пять!",
-  p:"🦉 💫",
-  a:["3","5","7"],
-  correct:"5"
- },
- {
-  q:"Сколько грибочков нашёл Медвежонок?",
-  p:"🍄 🍄 🍄 🍄",
-  a:["3","4","5"],
-  correct:"4"
- },
- {
-  q:"Какая цифра должна стоять после четвёрки?",
-  p:"1️⃣ 2️⃣ 3️⃣ 4️⃣ ❓ 6️⃣",
-  a:["3","5","7"],
-  correct:"5"
- },
- {
-  q:"Сколько яблок собрал Лисёнок?",
-  p:"🍎 🍎 🍎 🍎 🍎",
-  a:["4","5","6"],
-  correct:"5"
- },
- {
-  q:"Найди пропущенную цифру!",
-  p:"2️⃣ 3️⃣ ❓ 5️⃣",
-  a:["1","4","6"],
-  correct:"4"
- },
- {
-  q:"Чего больше: цветочков или бабочек?",
-  p:"🌸 🌸 🌸 🌸<br>🦋 🦋",
-  a:["🌸 Цветочков","🦋 Бабочек","⚖️ Поровну"],
-  correct:"🌸 Цветочков"
- },
- {
-  q:"Посчитай зайчиков и выбери правильную цифру!",
-  p:"🐰 🐰 🐰 🐰 🐰 🐰",
-  a:["5","6","7"],
-  correct:"6"
- },
- {
-  q:"Продолжи числовой ряд!",
-  p:"1️⃣ 3️⃣ 5️⃣ ❓",
-  a:["6","7","8"],
-  correct:"7"
- },
- {
-  q:"Сколько орешков приготовила Совушка?",
-  p:"🌰 🌰 🌰 🌰 🌰 🌰 🌰",
-  a:["6","7","8"],
-  correct:"7"
- }
+const tasks=[
+ {kind:'add',hero:'fox',a:2,b:3,img:'apple.png',item:'яблоко',story:'Лисёнок нашёл 2 яблока, а потом ещё 3 яблока.',question:'Сколько яблок стало у Лисёнка?',choices:[4,5,6],correct:5,solution:'2 + 3 = 5'},
+ {kind:'sub',hero:'rabbit',a:5,b:2,img:'carrot.png',item:'морковка',story:'У Зайчика было 5 морковок. Он отдал другу 2 морковки.',question:'Сколько морковок осталось у Зайчика?',choices:[3,2,4],correct:3,solution:'5 − 2 = 3'},
+ {kind:'add',hero:'bear',a:3,b:4,img:'mushroom.png',item:'гриб',story:'Медвежонок собрал 3 гриба, затем нашёл ещё 4 гриба.',question:'Какой пример подходит к задаче?',choices:['3 + 4 = 6','4 − 3 = 1','3 + 4 = 7'],correct:'3 + 4 = 7',solution:'3 + 4 = 7'},
+ {kind:'sub',hero:'squirrel',a:7,b:3,img:'pear.png',item:'груша',story:'У Белочки было 7 груш. Она угостила друзей 3 грушами.',question:'Сколько груш осталось?',choices:[5,4,3],correct:4,solution:'7 − 3 = 4'},
+ {kind:'part',hero:'owl',a:6,b:4,img:'star.png',item:'звёздочка',story:'Совушка приготовила 6 звёздочек. 4 звёздочки она положила в первую коробочку, остальные — во вторую.',question:'Сколько звёздочек во второй коробочке?',choices:[2,3,1],correct:2,solution:'4 + 2 = 6'},
+ {kind:'add',hero:'fox',a:4,b:4,img:'flower-red.png',img2:'flower-yellow.png',item:'цветок',story:'Лисёнок увидел 4 красных цветка и 4 жёлтых цветка.',question:'Сколько всего цветков на полянке?',choices:[7,9,8],correct:8,solution:'4 + 4 = 8',titleA:'Красные',titleB:'Жёлтые'},
+ {kind:'sub',hero:'bear',a:8,b:2,img:'honey.png',item:'горшочек мёда',story:'Медвежонок приготовил 8 горшочков мёда. Два горшочка он подарил друзьям.',question:'Какой пример подходит к задаче?',choices:['8 − 2 = 6','8 + 2 = 10','8 − 2 = 5'],correct:'8 − 2 = 6',solution:'8 − 2 = 6'},
+ {kind:'part',hero:'rabbit',a:9,b:5,img:'carrot.png',item:'морковка',story:'Зайчик собрал 9 морковок. В первую корзинку он положил 5 морковок, остальные — во вторую.',question:'Сколько морковок во второй корзинке?',choices:[3,4,5],correct:4,solution:'5 + 4 = 9'},
+ {kind:'sub',hero:'squirrel',a:9,b:2,img:'mushroom.png',item:'гриб',story:'Белочка нашла 9 грибов. Два гриба она подарила Ёжику.',question:'Сколько грибов осталось у Белочки?',choices:[8,6,7],correct:7,solution:'9 − 2 = 7'},
+ {kind:'add',hero:'owl',a:6,b:4,img:'star.png',item:'звёздочка',story:'Совушка положила на полянку 6 золотых звёздочек, а затем добавила ещё 4.',question:'Сколько звёздочек стало на полянке?',choices:[10,9,8],correct:10,solution:'6 + 4 = 10'}
 ];
-
-let current = 0;
-let score = 0;
-let answered = false;
-let finished = false;
-
-
-// Показываем задание
-
-function showTask() {
-  const task = tasks[current];
-
-  answered = false;
-
-  document.getElementById("counter").textContent =
-    "Задание " + (current + 1) + " из " + tasks.length;
-
-  document.getElementById("bar").style.width =
-    (current / tasks.length * 100) + "%";
-
-  document.getElementById("question").textContent = task.q;
-
-  document.getElementById("picture").innerHTML = task.p;
-
-  document.getElementById("feedback").textContent = "";
-
-  document.getElementById("next").disabled = true;
-
-  document.getElementById("next").textContent =
-    "Следующее задание ➜";
-
-  document.getElementById("listen").disabled = false;
-
-  const area = document.getElementById("answers");
-  area.innerHTML = "";
-
-  task.a.forEach(answer => {
-    const button = document.createElement("button");
-
-    button.className = "answer";
-    button.textContent = answer;
-
-    button.onclick = () => checkAnswer(answer, button);
-
-    area.appendChild(button);
-  });
+const $=id=>document.getElementById(id);
+let index=0,earned=0,done=false;
+function pic(file,alt=''){const im=document.createElement('img');im.src='images/'+file;im.alt=alt;im.draggable=false;return im}
+function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node}
+function feedback(text,type=''){const f=$('feedback');f.textContent=text;f.className='feedback'+(type?' '+type:'')}
+function progress(){
+ $('levelLabel').textContent=earned===tasks.length?'Все задания пройдены!':'Задание '+(index+1)+' из '+tasks.length;
+ $('progressLabel').textContent='Выполнено '+earned+' из '+tasks.length;
+ $('progressFill').style.width=100*earned/tasks.length+'%';$('progress').setAttribute('aria-valuenow',String(earned));
+ const stars=$('stars');stars.replaceChildren();stars.setAttribute('aria-label','Собрано '+earned+' из 10 звёзд');
+ for(let i=0;i<tasks.length;i++){const im=pic('star.png');im.classList.toggle('earned',i<earned);stars.append(im)}
+ stars.append(el('span','star-score',earned+'/10'));
 }
-
-
-// Проверяем ответ
-
-function checkAnswer(answer, button) {
-  if (answered || finished) return;
-
-  stopAudio();
-
-  answered = true;
-
-  const task = tasks[current];
-
-  const buttons = document.querySelectorAll(".answer");
-
-  buttons.forEach(b => b.disabled = true);
-
-  if (answer === task.correct) {
-
-    score++;
-
-    button.style.background = "#c9f0cf";
-    button.style.borderColor = "#62b77a";
-
-    document.getElementById("feedback").textContent =
-      "🌟 Молодец! Совершенно верно!";
-
-    playSequence(["praise"]);
-
-  } else {
-
-    button.style.background = "#ffe1d9";
-
-    document.getElementById("feedback").textContent =
-      "🌷 Ничего страшного! Правильный ответ: " + task.correct;
-
-    buttons.forEach(b => {
-      if (b.textContent === task.correct) {
-        b.style.background = "#c9f0cf";
-      }
-    });
-  }
-
-  document.getElementById("score").textContent =
-    "Правильных ответов: " + score;
-
-  document.getElementById("bar").style.width =
-    ((current + 1) / tasks.length * 100) + "%";
-
-  document.getElementById("next").disabled = false;
-
-  document.getElementById("next").textContent =
-    current === tasks.length - 1
-      ? "Узнать результат 🏆"
-      : "Следующее задание ➜";
+function group({title,n,file,item,removed=0,marked=0,single=false}){
+ const box=el('div','group'+(single?' single':''));box.setAttribute('role','group');
+ let label=title;if(removed)label+='; убираем '+removed;box.setAttribute('aria-label',label);
+ box.append(el('p','group-title',title));const pictures=el('div','pictures');
+ for(let i=0;i<n;i++){const gone=removed>0&&i>=n-removed,known=marked>0&&i<marked;
+  const cell=el('div','item'+(gone?' removed':'')+(known?' marked':''));
+  cell.append(pic(file,item+(gone?' — отдали':known?' — известная часть':'')));pictures.append(cell)}
+ box.append(pictures);return box;
 }
-
-
-// Переход к следующему заданию
-
-function nextTask() {
-  if (!answered || finished) return;
-
-  stopAudio();
-
-  if (current < tasks.length - 1) {
-
-    current++;
-
-    showTask();
-
-    // Автоматическая озвучка нового задания
-    speakQuestion();
-
-  } else {
-
-    finish();
-  }
+function renderVisual(t){
+ const v=$('visual');v.replaceChildren();$('legend').hidden=t.kind!=='part';
+ if(t.kind==='add'){
+  v.append(group({title:(t.titleA||'Было')+': '+t.a,n:t.a,file:t.img,item:t.item}),el('span','operator','+'),group({title:(t.titleB||'Добавили')+': '+t.b,n:t.b,file:t.img2||t.img,item:t.item}));
+ }else if(t.kind==='sub'){
+  v.append(group({title:'Было '+t.a+' · Отдали '+t.b,n:t.a,file:t.img,item:t.item,removed:t.b,single:true}));
+ }else{
+  v.append(group({title:'Всего '+t.a+' · Известная часть '+t.b,n:t.a,file:t.img,item:t.item,marked:t.b,single:true}));
+ }
 }
-
-
-// Завершение игры
-
-function finish() {
-  stopAudio();
-
-  finished = true;
-
-  document.getElementById("bar").style.width = "100%";
-
-  document.getElementById("counter").textContent =
-    "Все задания выполнены!";
-
-  document.getElementById("question").textContent =
-    "🎉 Наши поздравления!";
-
-  document.getElementById("picture").innerHTML =
-    "🦊 🦉 🐻 🌈 🏆";
-
-  document.getElementById("answers").innerHTML = "";
-
-  document.getElementById("feedback").textContent =
-    "Ты прошёл математическую полянку, умничка!";
-
-  document.getElementById("score").textContent =
-    "Твой результат: " + score + " из " + tasks.length + " ⭐";
-
-  document.getElementById("next").disabled = true;
-  document.getElementById("listen").disabled = true;
-  document.getElementById("start").disabled = true;
-
-  playSequence(["finish"]);
+function showTask(){
+ done=false;progress();$('finish').hidden=true;$('game').hidden=false;$('next').hidden=true;$('hint').hidden=false;
+ $('next').textContent=index===tasks.length-1?'Посмотреть результат →':'Следующее задание →';
+ $('solution').hidden=true;
+ const t=tasks[index],h=characters[t.hero];
+ $('guideImage').src='images/'+h.file;$('guideImage').alt=h.name;$('guideName').textContent=h.name;
+ $('guideText').textContent='Помоги мне решить лесную задачку!';
+ $('helper').textContent=t.kind==='add'?'Две группы объединяются.':t.kind==='sub'?'Зачёркнутые предметы уже отдали.':'Целое состоит из двух частей.';
+ $('mode').textContent=t.kind==='add'?'Сложение':t.kind==='sub'?'Вычитание':'Состав числа';
+ $('story').textContent=t.story;$('question').textContent=t.question;renderVisual(t);
+ const formula=typeof t.correct==='string';$('instruction').textContent=formula?'Выбери правильный пример:':'Выбери правильное число:';
+ const answers=$('answers');answers.replaceChildren();
+ for(const choice of t.choices){
+  const button=el('button','answer'+(formula?' equation':''),String(choice));button.type='button';
+  button.onclick=()=>{
+   if(done)return;for(const b of answers.children)b.classList.remove('wrong');
+   if(choice===t.correct){button.classList.add('right');complete()}
+   else{button.classList.add('wrong');feedback('Попробуй ещё раз! Посмотри внимательно на рисунок.','retry')}
+  };answers.append(button);
+ }
+ feedback('Рассмотри рисунок и выбери ответ.');
 }
-
-
-// Начать игру сначала
-
-function restart() {
-  stopAudio();
-
-  current = 0;
-  score = 0;
-  answered = false;
-  finished = false;
-
-  document.getElementById("score").textContent =
-    "Правильных ответов: 0";
-
-  document.getElementById("start").disabled = false;
-
-  showTask();
-
-  playIntroduction();
+function complete(){
+ if(done)return;done=true;earned++;progress();const t=tasks[index];
+ $('solution').textContent=t.solution;$('solution').hidden=false;feedback('Верно! Ты получаешь золотую звёздочку!','good');
+ $('helper').textContent='Молодец! У тебя получилось!';
+ for(const b of $('answers').children)b.disabled=true;$('hint').hidden=true;$('next').hidden=false;
+ $('next').focus({preventScroll:true});
 }
-
-
-// Первоначальный запуск
-
+$('hint').onclick=()=>{
+ if(done)return;const t=tasks[index];
+ feedback(t.kind==='add'?'Посчитай предметы в обеих группах вместе.':t.kind==='sub'?'Считай только те предметы, которые не зачёркнуты.':'Найди предметы без жёлтой рамочки — это недостающая часть.');
+};
+$('next').onclick=()=>{if(!done)return;if(index===tasks.length-1){$('game').hidden=true;$('finish').hidden=false;$('restart').hidden=true;progress();$('playAgain').focus({preventScroll:true})}else{index++;showTask()}};
+function restart(){index=0;earned=0;$('restart').hidden=false;showTask()}
+$('restart').onclick=()=>{if(earned&&!confirm('Начать игру сначала?'))return;restart()};
+$('playAgain').onclick=restart;
 showTask();
-
 </script>
-
 </body>
 </html>
